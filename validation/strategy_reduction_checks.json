@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-26",
+  "status": "passed",
+  "scope": "current local macOS standalone source",
+  "tests": {
+    "total": 238,
+    "failures": 0,
+    "errors": 0,
+    "log": "/Users/shourong/Documents/work/my_work/科研/2026/PQCDmaster/计算结果/standalone_strategy_reduction_20261126/tests.log"
+  },
+  "plan_unchanged": {
+    "template_bytes": true,
+    "schema_bytes": true,
+    "model_schema_bytes": true,
+    "same_generated_physical_plan": true
+  },
+  "definitions": [
+    "P→P Fplus/F0/FT",
+    "P-wave pair seven coefficients; regular Q→0 combinations"
+  ],
+  "physical_checks": [
+    "paper vector/axial/pseudotensor maps recovered from independent synthetic currents",
+    "complete component reconstruction and shared P→P normalization checks"
+  ],
+  "reduction": {
+    "actual_PP_graphs": 144,
+    "matched_pairs": 40,
+    "single_current_transition": "not applicable, original calculation retained",
+    "native_graph_match_imported_sympy": false
+  },
+  "native_projection_reader": "complete vector/tensor bases accepted",
+  "sympy_projection_reader": "all seven generated observable expressions accepted",
+  "external_model_requests": 0,
+  "new_decay_integration_performed": false,
+  "distribution_archives_updated": false
+}

@@ -1,0 +1,13 @@
+# 独立版：此文件展示策略约化工具的输出格式，AI 不填写本文件。
+# 初末态及流/哈密顿量直接读取原 plan.yaml，不新增计划字段。
+# 纯双线性流：按实际投影选择内置形状因子定义及抽取方式。
+# 弱哈密顿量/四夸克算符：保留完整振幅，下面两项为 null。
+# 实际生成的策略保存在会话及运行目录；它仍接受共享检查和独立审查。
+matrix_element_definitions: null
+extraction_method: null
+
+# 固定打开；X-amplitude 内原有程序根据实际 CXZ 图及算符判据判断适用性。
+# 未匹配的图保留原计算；不额外乘二，不改变各图弱系数或物理 LCDA。
+pqcd_reduction:
+  enabled: true
+  exchange_topologies: true

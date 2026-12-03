@@ -1,0 +1,68 @@
+task:
+  name: Lambdab_Lambdac_pi_raw
+  task_mode: standard
+  description:
+    process:
+      initial: Lambda_b
+      finals:
+      - id: final1
+        name: Lambda_c
+      - id: final2
+        name: pi
+    observable: raw three-quark external-state amplitude
+  matrix_element:
+    definition: <Lambda_c pi|X|Lambda_b>
+    coefficient_policy: library
+    insertion_factor: -I
+interaction:
+  kind: operator
+  names:
+  - O1_cu
+  bindings:
+    q: d
+kinematics:
+  coordinates: light_cone
+  component_order:
+  - plus
+  - minus
+  - x
+  - y
+  states:
+  - state: initial
+    momentum: Pb
+    partons:
+    - constituent: u
+      momentum: ku_in
+    - constituent: d
+      momentum: kd_in
+    - constituent: b
+      momentum: kb
+  - state: final1
+    momentum: Pc
+    partons:
+    - constituent: u
+      momentum: ku_out
+    - constituent: d
+      momentum: kd_out
+    - constituent: c
+      momentum: kc
+  - state: final2
+    momentum: Ppi
+    partons:
+    - constituent: d
+      momentum: kd_pi
+    - constituent: anti_u
+      momentum: kubar_pi
+calculation:
+  order: LO
+  gs_power: 4
+  loops: 0
+  twists:
+  - twist-unclassified
+  - 2
+  - 3
+  - 4
+  approximations: []
+output:
+  items:
+  - amplitude

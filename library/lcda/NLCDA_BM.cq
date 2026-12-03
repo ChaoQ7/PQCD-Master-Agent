@@ -1,0 +1,326 @@
+[
+  {
+    "name": "B",
+    "source": "10.1140/epjc/s10052-025-14130-z; B/Bs scalar model inputs; original field and projector conventions retained",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x",
+      "b"
+    ],
+    "domain": [
+      "0 < x < 1",
+      "b >= 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_b": {
+        "value": 5.28,
+        "unit": "GeV",
+        "error_plus": null,
+        "error_minus": null,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "50"
+          ],
+          "updated_at": "2026-11-19"
+        }
+      },
+      "f_b": {
+        "value": 0.21,
+        "unit": "GeV",
+        "error_plus": null,
+        "error_minus": null,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        }
+      },
+      "omega_b": {
+        "value": 0.4,
+        "unit": "GeV",
+        "error_plus": 0.04,
+        "error_minus": 0.04,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 3,
+          "equations": [
+            "12"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_kind": "symmetric_10_percent_model_variation"
+      },
+      "m_bu": {
+        "value": 5.279,
+        "unit": "GeV",
+        "source": "PDG",
+        "file": "LCDA 2/heavy_meson_masses.png"
+      },
+      "m_bd": {
+        "value": 5.28,
+        "unit": "GeV",
+        "source": "PDG",
+        "file": "LCDA 2/heavy_meson_masses.png"
+      }
+    },
+    "auxiliary": {
+      "shape": "x**2 * (1 - x)**2 * Exp(-m_b**2 * x**2 / (2 * omega_b**2) - omega_b**2 * b**2 / 2)"
+    },
+    "derived": {
+      "n_b": {
+        "kind": "normalization_integral",
+        "variable": "x",
+        "bounds": [
+          0,
+          1
+        ],
+        "fixed": {
+          "b": 0
+        },
+        "integrand": "shape",
+        "target": "f_b / (2 * Sqrt(6))",
+        "unit": "GeV"
+      }
+    },
+    "distributions": {
+      "phi_b": {
+        "expression": "n_b * shape",
+        "unit": "GeV",
+        "twist": null
+      }
+    },
+    "notes": [
+      "2026-11-19: EPJC85:444 (2025), p3 (11),(12), p6 (50),(51). omega has the stated 10% model variation; f_B/f_Bs errors are unspecified. The B record m_b is the meson mass in its DA, not the paper quark mass m_b=4.8 GeV."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "B",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "q_light"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "b"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Single-meson scalar model, parameters and errors use the supplied 1.0.2 record.",
+        "Field-slot fractions and projector bindings are retained.",
+        "Explicit charge-state source-moment conversion and complete argument binding remain separate."
+      ],
+      "fraction_reflection": {
+        "phi_b": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "parameter_update": {
+      "doi": "10.1140/epjc/s10052-025-14130-z",
+      "file": "sources/EPJC85-444(2025).pdf",
+      "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+      "page": 3,
+      "equations": [
+        "11",
+        "12"
+      ],
+      "updated_at": "2026-11-19",
+      "scope": "B/Bs scalar model inputs; original field and projector conventions retained",
+      "previous_model_source": "B-Ktest numerical script, fphib"
+    }
+  },
+  {
+    "name": "Bs",
+    "source": "10.1140/epjc/s10052-025-14130-z; B/Bs scalar model inputs; original field and projector conventions retained",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x",
+      "b"
+    ],
+    "domain": [
+      "0 < x < 1",
+      "b >= 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_bs": {
+        "value": 5.367,
+        "unit": "GeV",
+        "error_plus": null,
+        "error_minus": null,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "50"
+          ],
+          "updated_at": "2026-11-19"
+        }
+      },
+      "f_bs": {
+        "value": 0.24,
+        "unit": "GeV",
+        "error_plus": null,
+        "error_minus": null,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        }
+      },
+      "omega_bs": {
+        "value": 0.48,
+        "unit": "GeV",
+        "error_plus": 0.048,
+        "error_minus": 0.048,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 3,
+          "equations": [
+            "12"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_kind": "symmetric_10_percent_model_variation"
+      }
+    },
+    "auxiliary": {
+      "shape": "x**2 * (1 - x)**2 * Exp(-m_bs**2 * x**2 / (2 * omega_bs**2) - omega_bs**2 * b**2 / 2)"
+    },
+    "derived": {
+      "n_bs": {
+        "kind": "normalization_integral",
+        "variable": "x",
+        "bounds": [
+          0,
+          1
+        ],
+        "fixed": {
+          "b": 0
+        },
+        "integrand": "shape",
+        "target": "f_bs / (2 * Sqrt(6))",
+        "unit": "GeV"
+      }
+    },
+    "distributions": {
+      "phi_bs": {
+        "expression": "n_bs * shape",
+        "unit": "GeV",
+        "twist": null
+      }
+    },
+    "notes": [
+      "2026-11-19: EPJC85:444 (2025), p3 (11),(12), p6 (50),(51). omega has the stated 10% model variation; f_B/f_Bs errors are unspecified. The B record m_b is the meson mass in its DA, not the paper quark mass m_b=4.8 GeV."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Bs",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "q_light"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "b"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Single-meson scalar model, parameters and errors use the supplied 1.0.2 record.",
+        "Field-slot fractions and projector bindings are retained.",
+        "Explicit charge-state source-moment conversion and complete argument binding remain separate."
+      ],
+      "fraction_reflection": {
+        "phi_bs": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "parameter_update": {
+      "doi": "10.1140/epjc/s10052-025-14130-z",
+      "file": "sources/EPJC85-444(2025).pdf",
+      "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+      "page": 3,
+      "equations": [
+        "11",
+        "12"
+      ],
+      "updated_at": "2026-11-19",
+      "scope": "B/Bs scalar model inputs; original field and projector conventions retained",
+      "previous_model_source": "10.1103/PhysRevD.76.074018"
+    }
+  }
+]

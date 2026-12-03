@@ -1,0 +1,33 @@
+{
+  "scheme": "b2pik_lo_nf5_nf4",
+  "operators": "four-quark Q1...Q10 only; not Q7gamma/Q8g or semileptonic coefficients",
+  "threshold_GeV": 4.8,
+  "nf_low": 4,
+  "nf_high": 5,
+  "lambda4_GeV": 0.25,
+  "lambda5_running_GeV": 0.193351984,
+  "MW_running_GeV": 80.42,
+  "MW_matching_GeV": 80.41,
+  "mt_matching_GeV": 173.8,
+  "lambda5_matching_GeV": 0.193,
+  "alpha_em": 0.007575757575757576,
+  "sin2_thetaW": 0.23124,
+  "pi_literal": 3.1415926,
+  "boundary_C1_to_C10": [
+    -0.27033535,
+    1.11879098,
+    0.0126053,
+    -0.02694983,
+    0.00847361,
+    -0.03259826,
+    0.00108502,
+    0.00039601,
+    -0.00894514,
+    0.00216143
+  ],
+  "qualification": "Archived LO running with the original weak matching/EW inputs; not full NLO or full QED RG. Finite-decimal formulas have a threshold mismatch up to about 1.1e-4. No low-scale freezing at 4.8 GeV. The original aa>=1 prescription is retained.",
+  "sources": {
+    "/Users/shourong/Documents/work/my_work/科研/2026/RDLambda/PQCD资料/PQCD/B2pik/Bdecay5.0/wilson/wilson.h": "f9a40b28dd0b16cbd07133cf2a7e4d12be7a7029615f910e2d4df6521996a54e",
+    "/Users/shourong/Documents/work/my_work/科研/2026/RDLambda/PQCD资料/PQCD/B2pik/Bdecay5.0/wilson/wilson.cpp": "45be4081242e7c4a995d2986a13e9979a96d59d1f8abf1c6a31302b7b7e26d32"
+  }
+}

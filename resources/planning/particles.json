@@ -1,0 +1,770 @@
+{
+  "schema": "pqcd.particles.v1",
+  "convention": "PDG particle identities; physical names separate from LCDA model identifiers; explicitly declared leading valence sector",
+  "particles": [
+    {
+      "name": "B-",
+      "aliases": [
+        "B_minus"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "b",
+        "anti_u"
+      ],
+      "lcda_candidates": [
+        "B"
+      ]
+    },
+    {
+      "name": "B+",
+      "aliases": [
+        "B_plus"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "anti_b",
+        "u"
+      ],
+      "lcda_candidates": [
+        "B"
+      ]
+    },
+    {
+      "name": "B0",
+      "aliases": [
+        "B_zero"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "anti_b",
+        "d"
+      ],
+      "lcda_candidates": [
+        "B"
+      ]
+    },
+    {
+      "name": "Bbar0",
+      "aliases": [
+        "B0bar",
+        "anti_B0"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "b",
+        "anti_d"
+      ],
+      "lcda_candidates": [
+        "B"
+      ]
+    },
+    {
+      "name": "Bs0",
+      "aliases": [
+        "B_s0",
+        "Bs_zero"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "anti_b",
+        "s"
+      ],
+      "lcda_candidates": [
+        "Bs"
+      ]
+    },
+    {
+      "name": "Bsbar0",
+      "aliases": [
+        "Bs0bar",
+        "anti_Bs0"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "b",
+        "anti_s"
+      ],
+      "lcda_candidates": [
+        "Bs"
+      ]
+    },
+    {
+      "name": "Bc-",
+      "aliases": [
+        "Bc_minus"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "b",
+        "anti_c"
+      ],
+      "lcda_candidates": [
+        "Bc"
+      ]
+    },
+    {
+      "name": "Bc+",
+      "aliases": [
+        "Bc_plus"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "anti_b",
+        "c"
+      ],
+      "lcda_candidates": [
+        "Bc"
+      ]
+    },
+    {
+      "name": "D0",
+      "aliases": [
+        "D_zero"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "c",
+        "anti_u"
+      ],
+      "lcda_candidates": [
+        "D"
+      ]
+    },
+    {
+      "name": "Dbar0",
+      "aliases": [
+        "D0bar",
+        "anti_D0"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "anti_c",
+        "u"
+      ],
+      "lcda_candidates": [
+        "D"
+      ]
+    },
+    {
+      "name": "D+",
+      "aliases": [
+        "D_plus"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "c",
+        "anti_d"
+      ],
+      "lcda_candidates": [
+        "D"
+      ]
+    },
+    {
+      "name": "D-",
+      "aliases": [
+        "D_minus"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "anti_c",
+        "d"
+      ],
+      "lcda_candidates": [
+        "D"
+      ]
+    },
+    {
+      "name": "Ds+",
+      "aliases": [
+        "D_s+",
+        "Ds_plus"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "c",
+        "anti_s"
+      ],
+      "lcda_candidates": [
+        "Ds"
+      ]
+    },
+    {
+      "name": "Ds-",
+      "aliases": [
+        "D_s-",
+        "Ds_minus"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "anti_c",
+        "s"
+      ],
+      "lcda_candidates": [
+        "Ds"
+      ]
+    },
+    {
+      "name": "pi+",
+      "aliases": [
+        "pi_plus"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "u",
+        "anti_d"
+      ],
+      "lcda_candidates": [
+        "pi"
+      ]
+    },
+    {
+      "name": "pi-",
+      "aliases": [
+        "pi_minus"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "d",
+        "anti_u"
+      ],
+      "lcda_candidates": [
+        "pi"
+      ]
+    },
+    {
+      "name": "K+",
+      "aliases": [
+        "K_plus"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "u",
+        "anti_s"
+      ],
+      "lcda_candidates": [
+        "K_plus"
+      ]
+    },
+    {
+      "name": "K-",
+      "aliases": [
+        "K_minus"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "s",
+        "anti_u"
+      ],
+      "lcda_candidates": [
+        "K_minus"
+      ]
+    },
+    {
+      "name": "K0",
+      "aliases": [
+        "K_zero"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "d",
+        "anti_s"
+      ],
+      "lcda_candidates": [
+        "K_zero"
+      ]
+    },
+    {
+      "name": "Kbar0",
+      "aliases": [
+        "K0bar",
+        "K_bar_zero",
+        "anti_K0"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "s",
+        "anti_d"
+      ],
+      "lcda_candidates": [
+        "K_bar_zero"
+      ]
+    },
+    {
+      "name": "rho+",
+      "aliases": [
+        "rho_plus"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "u",
+        "anti_d"
+      ],
+      "lcda_candidates": [
+        "rho_L",
+        "rho_T"
+      ]
+    },
+    {
+      "name": "rho-",
+      "aliases": [
+        "rho_minus"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "d",
+        "anti_u"
+      ],
+      "lcda_candidates": [
+        "rho_L",
+        "rho_T"
+      ]
+    },
+    {
+      "name": "Kstar+",
+      "aliases": [
+        "K*+"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "u",
+        "anti_s"
+      ],
+      "lcda_candidates": [
+        "Kstar_plus_L",
+        "Kstar_plus_T"
+      ]
+    },
+    {
+      "name": "Kstar-",
+      "aliases": [
+        "K*-"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "s",
+        "anti_u"
+      ],
+      "lcda_candidates": [
+        "Kstar_minus_L",
+        "Kstar_minus_T"
+      ]
+    },
+    {
+      "name": "Kstar0",
+      "aliases": [
+        "K*0"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "d",
+        "anti_s"
+      ],
+      "lcda_candidates": [
+        "Kstar_zero_L",
+        "Kstar_zero_T"
+      ]
+    },
+    {
+      "name": "Kstarbar0",
+      "aliases": [
+        "Kstar0bar",
+        "K*0bar"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "s",
+        "anti_d"
+      ],
+      "lcda_candidates": [
+        "Kstar_bar_zero_L",
+        "Kstar_bar_zero_T"
+      ]
+    },
+    {
+      "name": "phi",
+      "aliases": [],
+      "kind": "hadron",
+      "constituents": [
+        "s",
+        "anti_s"
+      ],
+      "lcda_candidates": [
+        "phi_L",
+        "phi_T"
+      ]
+    },
+    {
+      "name": "Jpsi",
+      "aliases": [
+        "J/psi"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "c",
+        "anti_c"
+      ],
+      "lcda_candidates": [
+        "Jpsi_L",
+        "Jpsi_T"
+      ]
+    },
+    {
+      "name": "p",
+      "aliases": [
+        "proton"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "u",
+        "u",
+        "d"
+      ],
+      "lcda_candidates": [
+        "p"
+      ]
+    },
+    {
+      "name": "anti_p",
+      "aliases": [
+        "pbar"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "anti_u",
+        "anti_u",
+        "anti_d"
+      ]
+    },
+    {
+      "name": "Lambda",
+      "aliases": [
+        "Lambda0"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "u",
+        "d",
+        "s"
+      ],
+      "lcda_candidates": [
+        "Lambda"
+      ]
+    },
+    {
+      "name": "anti_Lambda",
+      "aliases": [
+        "Lambdabar",
+        "anti_Lambda0"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "anti_u",
+        "anti_d",
+        "anti_s"
+      ]
+    },
+    {
+      "name": "Lambda_b",
+      "aliases": [
+        "Lambda_b0",
+        "Lambdab"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "b",
+        "u",
+        "d"
+      ],
+      "lcda_candidates": [
+        "Lambda_b"
+      ]
+    },
+    {
+      "name": "anti_Lambda_b",
+      "aliases": [
+        "Lambdabbar",
+        "Lambda_bbar"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "anti_b",
+        "anti_u",
+        "anti_d"
+      ]
+    },
+    {
+      "name": "Lambda_c",
+      "aliases": [
+        "Lambda_c+",
+        "Lambdac"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "c",
+        "u",
+        "d"
+      ],
+      "lcda_candidates": [
+        "Lambda_c"
+      ]
+    },
+    {
+      "name": "anti_Lambda_c",
+      "aliases": [
+        "Lambda_c-",
+        "Lambdacbar"
+      ],
+      "kind": "hadron",
+      "constituents": [
+        "anti_c",
+        "anti_u",
+        "anti_d"
+      ],
+      "lcda_candidates": [
+        "anti_Lambda_c"
+      ]
+    },
+    {
+      "name": "Xi_b0",
+      "aliases": [],
+      "kind": "hadron",
+      "constituents": [
+        "b",
+        "u",
+        "s"
+      ],
+      "lcda_candidates": [
+        "Xi_b"
+      ]
+    },
+    {
+      "name": "Xi_b-",
+      "aliases": [],
+      "kind": "hadron",
+      "constituents": [
+        "b",
+        "d",
+        "s"
+      ],
+      "lcda_candidates": [
+        "Xi_b"
+      ]
+    },
+    {
+      "name": "Xi_c+",
+      "aliases": [],
+      "kind": "hadron",
+      "constituents": [
+        "c",
+        "u",
+        "s"
+      ],
+      "lcda_candidates": [
+        "Xi_c"
+      ]
+    },
+    {
+      "name": "Xi_c0",
+      "aliases": [],
+      "kind": "hadron",
+      "constituents": [
+        "c",
+        "d",
+        "s"
+      ],
+      "lcda_candidates": [
+        "Xi_c"
+      ]
+    },
+    {
+      "name": "pi0",
+      "aliases": [
+        "pi_zero"
+      ],
+      "kind": "hadron",
+      "flavor_components": [
+        [
+          "1/Sqrt(2)",
+          "u",
+          "anti_u"
+        ],
+        [
+          "-1/Sqrt(2)",
+          "d",
+          "anti_d"
+        ]
+      ],
+      "lcda_candidates": [
+        "pi"
+      ]
+    },
+    {
+      "name": "rho0",
+      "aliases": [
+        "rho_zero"
+      ],
+      "kind": "hadron",
+      "flavor_components": [
+        [
+          "1/Sqrt(2)",
+          "u",
+          "anti_u"
+        ],
+        [
+          "-1/Sqrt(2)",
+          "d",
+          "anti_d"
+        ]
+      ],
+      "lcda_candidates": [
+        "rho_L",
+        "rho_T"
+      ]
+    },
+    {
+      "name": "omega",
+      "aliases": [],
+      "kind": "hadron",
+      "flavor_components": [
+        [
+          "1/Sqrt(2)",
+          "u",
+          "anti_u"
+        ],
+        [
+          "1/Sqrt(2)",
+          "d",
+          "anti_d"
+        ]
+      ],
+      "lcda_candidates": [
+        "omega_L",
+        "omega_T"
+      ]
+    },
+    {
+      "name": "e-",
+      "aliases": [],
+      "kind": "charged_lepton",
+      "constituents": [
+        "e"
+      ]
+    },
+    {
+      "name": "e+",
+      "aliases": [],
+      "kind": "charged_lepton",
+      "constituents": [
+        "anti_e"
+      ]
+    },
+    {
+      "name": "mu-",
+      "aliases": [],
+      "kind": "charged_lepton",
+      "constituents": [
+        "mu"
+      ]
+    },
+    {
+      "name": "mu+",
+      "aliases": [],
+      "kind": "charged_lepton",
+      "constituents": [
+        "anti_mu"
+      ]
+    },
+    {
+      "name": "tau-",
+      "aliases": [],
+      "kind": "charged_lepton",
+      "constituents": [
+        "tau"
+      ]
+    },
+    {
+      "name": "tau+",
+      "aliases": [],
+      "kind": "charged_lepton",
+      "constituents": [
+        "anti_tau"
+      ]
+    },
+    {
+      "name": "nu_e",
+      "aliases": [],
+      "kind": "neutrino",
+      "constituents": [
+        "nu_e"
+      ]
+    },
+    {
+      "name": "anti_nu_e",
+      "aliases": [
+        "nubar_e"
+      ],
+      "kind": "neutrino",
+      "constituents": [
+        "anti_nu_e"
+      ]
+    },
+    {
+      "name": "nu_mu",
+      "aliases": [],
+      "kind": "neutrino",
+      "constituents": [
+        "nu_mu"
+      ]
+    },
+    {
+      "name": "anti_nu_mu",
+      "aliases": [
+        "nubar_mu"
+      ],
+      "kind": "neutrino",
+      "constituents": [
+        "anti_nu_mu"
+      ]
+    },
+    {
+      "name": "nu_tau",
+      "aliases": [],
+      "kind": "neutrino",
+      "constituents": [
+        "nu_tau"
+      ]
+    },
+    {
+      "name": "anti_nu_tau",
+      "aliases": [
+        "nubar_tau"
+      ],
+      "kind": "neutrino",
+      "constituents": [
+        "anti_nu_tau"
+      ]
+    },
+    {
+      "name": "pipi_charged_P",
+      "aliases": ["piplus_piminus_P"],
+      "kind": "hadron",
+      "daughters": ["pi+", "pi-"],
+      "partial_wave": "P",
+      "constituents": ["d", "anti_d"],
+      "lcda_candidates": ["piplus_piminus_P_L", "piplus_piminus_P_T", "piplus_piminus_P_LT"],
+      "reduced_form_factor_lcda": "piplus_piminus_P_LT",
+      "description": "Ordered pi+(p1) pi-(p2) P-wave in the neutral d-current component convention. The charge-specific CQ contains the charge normalization."
+    },
+    {
+      "name": "photon",
+      "aliases": [
+        "gamma"
+      ],
+      "kind": "photon",
+      "constituents": [
+        "photon"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+task:
+  name: Bminus_Kpi_S_input_handoff
+  description:
+    process:
+      initial: B
+      finals:
+      - id: final1
+        name: kminus_pi0_S
+    observable: S-wave LCDA and axial-current pipeline handoff; no transition form
+      factors extracted
+  task_mode: standard
+  matrix_element:
+    definition: <(K-pi0)_S|bar_s gamma^mu gamma5 b|B->
+    coefficient_policy: unit
+    insertion_factor: '1'
+interaction:
+  kind: operator
+  names:
+  - axial_current
+  bindings:
+    q_in: b
+    q_out: s
+kinematics:
+  coordinates: light_cone
+  component_order:
+  - plus
+  - minus
+  - x
+  - y
+  states:
+  - state: initial
+    momentum: p
+    partons:
+    - constituent: anti_u
+      momentum: spectator
+      components:
+      - m*x1/Sqrt(2)
+      - 0
+      - k1x
+      - k1y
+    - constituent: b
+      momentum: active
+      components:
+      - m*(1-x1)/Sqrt(2)
+      - m/Sqrt(2)
+      - -k1x
+      - -k1y
+    lcda_symbols:
+      m_b: m
+  - state: final1
+    momentum: p_prime
+    partons:
+    - constituent: anti_u
+      momentum: spectator_prime
+      components:
+      - 0
+      - m*eta*x2/Sqrt(2)
+      - k2x
+      - k2y
+    - constituent: s
+      momentum: active_prime
+      components:
+      - 0
+      - m*eta*(1-x2)/Sqrt(2)
+      - -k2x
+      - -k2y
+    lcda_symbols:
+      p: p_prime
+      n: n_s
+      v: v_s
+      omega: omega
+  vectors:
+  - id: n_s
+    coordinates: light_cone
+    components:
+    - 0
+    - 1
+    - 0
+    - 0
+  - id: v_s
+    coordinates: light_cone
+    components:
+    - 1
+    - 0
+    - 0
+    - 0
+calculation:
+  order: LO
+  twists:
+  - 2
+  - 3
+  - twist-unclassified
+  approximations:
+  - 'numerator: k1x=0,k1y=0,k2x=0,k2y=0; numerator: mb=m,ms=0; numerator: x1=0; denominator:
+    mb=m,ms=0'
+  gs_power: 2
+  loops: 0
+output:
+  items:
+  - numerical_program
+  numeric_parameters:
+    symbols:
+      m: 5.28
+      eta: 1
+      omega: 1.425
+      mb: 5.28
+      ms: 0
+      m_b: 5.28
+      m_s: 0
+      m_u: 0
+      epsilon: 0

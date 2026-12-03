@@ -1,0 +1,3291 @@
+[
+  {
+    "name": "kplus_piminus_S",
+    "source": "10.1140/epjc/s10052-021-09608-5",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "omega"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "omega >= sum of physical daughter masses; omega > 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_f": {
+        "value": 1.425,
+        "unit": "GeV",
+        "error_plus": 0.05,
+        "error_minus": 0.05,
+        "source": "EPJC81_806_Table3"
+      },
+      "width": {
+        "value": 0.27,
+        "unit": "GeV",
+        "error_plus": 0.08,
+        "error_minus": 0.08,
+        "source": "EPJC81_806_Table3"
+      },
+      "a_lass": {
+        "value": 3.1,
+        "unit": "GeV**-1",
+        "error_plus": 1.0,
+        "error_minus": 1.0,
+        "source": "EPJC81_806"
+      },
+      "r_lass": {
+        "value": 7.0,
+        "unit": "GeV**-1",
+        "error_plus": 2.4,
+        "error_minus": 2.4,
+        "source": "EPJC81_806"
+      },
+      "cutoff": {
+        "value": 1.7,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "m_one": {
+        "value": 0.494,
+        "unit": "GeV",
+        "source": "plugin_mass_input"
+      },
+      "m_two": {
+        "value": 0.14,
+        "unit": "GeV",
+        "source": "plugin_mass_input"
+      },
+      "b1": {
+        "value": -0.57,
+        "unit": "1",
+        "error_plus": 0.13,
+        "error_minus": 0.13
+      },
+      "b3": {
+        "value": -0.42,
+        "unit": "1",
+        "error_plus": 0.22,
+        "error_minus": 0.22
+      },
+      "delta_m": {
+        "value": 0.119,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "mass_sign": {
+        "value": -1,
+        "unit": "1",
+        "allowed_values": [
+          -1
+        ]
+      }
+    },
+    "auxiliary": {
+      "t": "2*z-1",
+      "c1": "3*t",
+      "c3": "5*t*(7*t**2-3)/2"
+    },
+    "derived": {
+      "f_s": {
+        "kind": "s_wave_form_factor",
+        "model": "lass_epjc2021",
+        "recipe": {
+          "auxiliary": {
+            "s": "omega**2",
+            "q": "Select(omega<=m_one+m_two,0,Sqrt(Max((s-(m_one+m_two)**2)*(s-(m_one-m_two)**2),0))/(2*omega))",
+            "q0": "Sqrt((m_f**2-(m_one+m_two)**2)*(m_f**2-(m_one-m_two)**2))/(2*m_f)",
+            "aq": "1/a_lass+r_lass*q**2/2",
+            "phase": "(aq+I*q)/(aq-I*q)",
+            "nr": "Select(omega<=cutoff,omega/(aq-I*q),0)",
+            "resonance": "phase*m_f**2*width/q0/(m_f**2-s-I*m_f**2*width/omega*q/q0)"
+          },
+          "expression": "nr+resonance"
+        }
+      }
+    },
+    "distributions": {
+      "phi_pair_s_0": {
+        "expression": "3*f_s/Sqrt(2*nc)*z*(1-z)*(mass_sign*delta_m/omega+b1*c1+b3*c3)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pair_s_s": {
+        "expression": "f_s/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pair_s_t": {
+        "expression": "-f_s*t/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_S.cq",
+      "projector_record": "kplus_piminus_S",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "d"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "s"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Whole-model coordinate substitution only; source B1/B3/aS are unchanged.",
+        "The stored physical line shape is applied once; the projector carries only the relative charge coefficient."
+      ]
+    },
+    "pair_charge_channel": {
+      "label": "kplus_piminus",
+      "pair": "kpi",
+      "wave": "S",
+      "daughters": [
+        "K+",
+        "pi-"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_pion_reference",
+      "factor_included_in_form_factors": true,
+      "model": "lass_epjc2021",
+      "reference_channel": "kplus_piminus",
+      "coefficient_kind": "relative_charge_amplitude",
+      "reference_convention": "F_S is explicitly defined here in the physical charged-pion reference convention; no additional sqrt(2/3). The isolated LHCb line shape does not fix an absolute scalar-current normalization.",
+      "phase_convention": "charged-pion reference amplitude +1; neutral-pion partner -1/sqrt(2); conjugates use the same real convention",
+      "mass_treatment": "each charge channel retains its own daughter masses; relative coefficient is an isospin amplitude convention, not an exact rate ratio",
+      "source": "user_physical_reference_choice_2026-11-23; LHCb_EPJC78_1019_Eqs4_6_9_10"
+    },
+    "s_wave": {
+      "model": "lass_epjc2021",
+      "real_coordinates": [
+        "z",
+        "omega"
+      ],
+      "threshold_expression": "m_one+m_two"
+    },
+    "notes": [
+      "Only relative charge coefficients are in the projector; the physical reference normalization is already in F_S. No numerical_conversion or runtime moment sign changes.",
+      "f980_pipi and f980_kk have independently selected complex coefficients."
+    ]
+  },
+  {
+    "name": "kzero_pi0_S",
+    "source": "10.1140/epjc/s10052-021-09608-5",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "omega"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "omega >= sum of physical daughter masses; omega > 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_f": {
+        "value": 1.425,
+        "unit": "GeV",
+        "error_plus": 0.05,
+        "error_minus": 0.05,
+        "source": "EPJC81_806_Table3"
+      },
+      "width": {
+        "value": 0.27,
+        "unit": "GeV",
+        "error_plus": 0.08,
+        "error_minus": 0.08,
+        "source": "EPJC81_806_Table3"
+      },
+      "a_lass": {
+        "value": 3.1,
+        "unit": "GeV**-1",
+        "error_plus": 1.0,
+        "error_minus": 1.0,
+        "source": "EPJC81_806"
+      },
+      "r_lass": {
+        "value": 7.0,
+        "unit": "GeV**-1",
+        "error_plus": 2.4,
+        "error_minus": 2.4,
+        "source": "EPJC81_806"
+      },
+      "cutoff": {
+        "value": 1.7,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "m_one": {
+        "value": 0.498,
+        "unit": "GeV",
+        "source": "plugin_mass_input"
+      },
+      "m_two": {
+        "value": 0.135,
+        "unit": "GeV",
+        "source": "plugin_mass_input"
+      },
+      "b1": {
+        "value": -0.57,
+        "unit": "1",
+        "error_plus": 0.13,
+        "error_minus": 0.13
+      },
+      "b3": {
+        "value": -0.42,
+        "unit": "1",
+        "error_plus": 0.22,
+        "error_minus": 0.22
+      },
+      "delta_m": {
+        "value": 0.119,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "mass_sign": {
+        "value": -1,
+        "unit": "1",
+        "allowed_values": [
+          -1
+        ]
+      }
+    },
+    "auxiliary": {
+      "t": "2*z-1",
+      "c1": "3*t",
+      "c3": "5*t*(7*t**2-3)/2"
+    },
+    "derived": {
+      "f_s": {
+        "kind": "s_wave_form_factor",
+        "model": "lass_epjc2021",
+        "recipe": {
+          "auxiliary": {
+            "s": "omega**2",
+            "q": "Select(omega<=m_one+m_two,0,Sqrt(Max((s-(m_one+m_two)**2)*(s-(m_one-m_two)**2),0))/(2*omega))",
+            "q0": "Sqrt((m_f**2-(m_one+m_two)**2)*(m_f**2-(m_one-m_two)**2))/(2*m_f)",
+            "aq": "1/a_lass+r_lass*q**2/2",
+            "phase": "(aq+I*q)/(aq-I*q)",
+            "nr": "Select(omega<=cutoff,omega/(aq-I*q),0)",
+            "resonance": "phase*m_f**2*width/q0/(m_f**2-s-I*m_f**2*width/omega*q/q0)"
+          },
+          "expression": "nr+resonance"
+        }
+      }
+    },
+    "distributions": {
+      "phi_pair_s_0": {
+        "expression": "3*f_s/Sqrt(2*nc)*z*(1-z)*(mass_sign*delta_m/omega+b1*c1+b3*c3)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pair_s_s": {
+        "expression": "f_s/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pair_s_t": {
+        "expression": "-f_s*t/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_S.cq",
+      "projector_record": "kzero_pi0_S",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "d"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "s"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Whole-model coordinate substitution only; source B1/B3/aS are unchanged.",
+        "The stored physical line shape is applied once; the projector carries only the relative charge coefficient."
+      ]
+    },
+    "pair_charge_channel": {
+      "label": "kzero_pi0",
+      "pair": "kpi",
+      "wave": "S",
+      "daughters": [
+        "K0",
+        "pi0"
+      ],
+      "coefficient": "-1/Sqrt(2)",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_pion_reference",
+      "factor_included_in_form_factors": true,
+      "model": "lass_epjc2021",
+      "reference_channel": "kplus_piminus",
+      "coefficient_kind": "relative_charge_amplitude",
+      "reference_convention": "F_S is explicitly defined here in the physical charged-pion reference convention; no additional sqrt(2/3). The isolated LHCb line shape does not fix an absolute scalar-current normalization.",
+      "phase_convention": "charged-pion reference amplitude +1; neutral-pion partner -1/sqrt(2); conjugates use the same real convention",
+      "mass_treatment": "each charge channel retains its own daughter masses; relative coefficient is an isospin amplitude convention, not an exact rate ratio",
+      "source": "user_physical_reference_choice_2026-11-23; LHCb_EPJC78_1019_Eqs4_6_9_10"
+    },
+    "s_wave": {
+      "model": "lass_epjc2021",
+      "real_coordinates": [
+        "z",
+        "omega"
+      ],
+      "threshold_expression": "m_one+m_two"
+    },
+    "notes": [
+      "Only relative charge coefficients are in the projector; the physical reference normalization is already in F_S. No numerical_conversion or runtime moment sign changes.",
+      "f980_pipi and f980_kk have independently selected complex coefficients."
+    ]
+  },
+  {
+    "name": "kplus_pi0_S",
+    "source": "10.1140/epjc/s10052-021-09608-5",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "omega"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "omega >= sum of physical daughter masses; omega > 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_f": {
+        "value": 1.425,
+        "unit": "GeV",
+        "error_plus": 0.05,
+        "error_minus": 0.05,
+        "source": "EPJC81_806_Table3"
+      },
+      "width": {
+        "value": 0.27,
+        "unit": "GeV",
+        "error_plus": 0.08,
+        "error_minus": 0.08,
+        "source": "EPJC81_806_Table3"
+      },
+      "a_lass": {
+        "value": 3.1,
+        "unit": "GeV**-1",
+        "error_plus": 1.0,
+        "error_minus": 1.0,
+        "source": "EPJC81_806"
+      },
+      "r_lass": {
+        "value": 7.0,
+        "unit": "GeV**-1",
+        "error_plus": 2.4,
+        "error_minus": 2.4,
+        "source": "EPJC81_806"
+      },
+      "cutoff": {
+        "value": 1.7,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "m_one": {
+        "value": 0.494,
+        "unit": "GeV",
+        "source": "plugin_mass_input"
+      },
+      "m_two": {
+        "value": 0.135,
+        "unit": "GeV",
+        "source": "plugin_mass_input"
+      },
+      "b1": {
+        "value": -0.57,
+        "unit": "1",
+        "error_plus": 0.13,
+        "error_minus": 0.13
+      },
+      "b3": {
+        "value": -0.42,
+        "unit": "1",
+        "error_plus": 0.22,
+        "error_minus": 0.22
+      },
+      "delta_m": {
+        "value": 0.119,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "mass_sign": {
+        "value": -1,
+        "unit": "1",
+        "allowed_values": [
+          -1
+        ]
+      }
+    },
+    "auxiliary": {
+      "t": "2*z-1",
+      "c1": "3*t",
+      "c3": "5*t*(7*t**2-3)/2"
+    },
+    "derived": {
+      "f_s": {
+        "kind": "s_wave_form_factor",
+        "model": "lass_epjc2021",
+        "recipe": {
+          "auxiliary": {
+            "s": "omega**2",
+            "q": "Select(omega<=m_one+m_two,0,Sqrt(Max((s-(m_one+m_two)**2)*(s-(m_one-m_two)**2),0))/(2*omega))",
+            "q0": "Sqrt((m_f**2-(m_one+m_two)**2)*(m_f**2-(m_one-m_two)**2))/(2*m_f)",
+            "aq": "1/a_lass+r_lass*q**2/2",
+            "phase": "(aq+I*q)/(aq-I*q)",
+            "nr": "Select(omega<=cutoff,omega/(aq-I*q),0)",
+            "resonance": "phase*m_f**2*width/q0/(m_f**2-s-I*m_f**2*width/omega*q/q0)"
+          },
+          "expression": "nr+resonance"
+        }
+      }
+    },
+    "distributions": {
+      "phi_pair_s_0": {
+        "expression": "3*f_s/Sqrt(2*nc)*z*(1-z)*(mass_sign*delta_m/omega+b1*c1+b3*c3)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pair_s_s": {
+        "expression": "f_s/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pair_s_t": {
+        "expression": "-f_s*t/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_S.cq",
+      "projector_record": "kplus_pi0_S",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "u"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "s"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Whole-model coordinate substitution only; source B1/B3/aS are unchanged.",
+        "The stored physical line shape is applied once; the projector carries only the relative charge coefficient."
+      ]
+    },
+    "pair_charge_channel": {
+      "label": "kplus_pi0",
+      "pair": "kpi",
+      "wave": "S",
+      "daughters": [
+        "K+",
+        "pi0"
+      ],
+      "coefficient": "-1/Sqrt(2)",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_pion_reference",
+      "factor_included_in_form_factors": true,
+      "model": "lass_epjc2021",
+      "reference_channel": "kzero_piplus",
+      "coefficient_kind": "relative_charge_amplitude",
+      "reference_convention": "F_S is explicitly defined here in the physical charged-pion reference convention; no additional sqrt(2/3). The isolated LHCb line shape does not fix an absolute scalar-current normalization.",
+      "phase_convention": "charged-pion reference amplitude +1; neutral-pion partner -1/sqrt(2); conjugates use the same real convention",
+      "mass_treatment": "each charge channel retains its own daughter masses; relative coefficient is an isospin amplitude convention, not an exact rate ratio",
+      "source": "user_physical_reference_choice_2026-11-23; LHCb_EPJC78_1019_Eqs4_6_9_10"
+    },
+    "s_wave": {
+      "model": "lass_epjc2021",
+      "real_coordinates": [
+        "z",
+        "omega"
+      ],
+      "threshold_expression": "m_one+m_two"
+    },
+    "notes": [
+      "Only relative charge coefficients are in the projector; the physical reference normalization is already in F_S. No numerical_conversion or runtime moment sign changes.",
+      "f980_pipi and f980_kk have independently selected complex coefficients."
+    ]
+  },
+  {
+    "name": "kzero_piplus_S",
+    "source": "10.1140/epjc/s10052-021-09608-5",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "omega"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "omega >= sum of physical daughter masses; omega > 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_f": {
+        "value": 1.425,
+        "unit": "GeV",
+        "error_plus": 0.05,
+        "error_minus": 0.05,
+        "source": "EPJC81_806_Table3"
+      },
+      "width": {
+        "value": 0.27,
+        "unit": "GeV",
+        "error_plus": 0.08,
+        "error_minus": 0.08,
+        "source": "EPJC81_806_Table3"
+      },
+      "a_lass": {
+        "value": 3.1,
+        "unit": "GeV**-1",
+        "error_plus": 1.0,
+        "error_minus": 1.0,
+        "source": "EPJC81_806"
+      },
+      "r_lass": {
+        "value": 7.0,
+        "unit": "GeV**-1",
+        "error_plus": 2.4,
+        "error_minus": 2.4,
+        "source": "EPJC81_806"
+      },
+      "cutoff": {
+        "value": 1.7,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "m_one": {
+        "value": 0.498,
+        "unit": "GeV",
+        "source": "plugin_mass_input"
+      },
+      "m_two": {
+        "value": 0.14,
+        "unit": "GeV",
+        "source": "plugin_mass_input"
+      },
+      "b1": {
+        "value": -0.57,
+        "unit": "1",
+        "error_plus": 0.13,
+        "error_minus": 0.13
+      },
+      "b3": {
+        "value": -0.42,
+        "unit": "1",
+        "error_plus": 0.22,
+        "error_minus": 0.22
+      },
+      "delta_m": {
+        "value": 0.119,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "mass_sign": {
+        "value": -1,
+        "unit": "1",
+        "allowed_values": [
+          -1
+        ]
+      }
+    },
+    "auxiliary": {
+      "t": "2*z-1",
+      "c1": "3*t",
+      "c3": "5*t*(7*t**2-3)/2"
+    },
+    "derived": {
+      "f_s": {
+        "kind": "s_wave_form_factor",
+        "model": "lass_epjc2021",
+        "recipe": {
+          "auxiliary": {
+            "s": "omega**2",
+            "q": "Select(omega<=m_one+m_two,0,Sqrt(Max((s-(m_one+m_two)**2)*(s-(m_one-m_two)**2),0))/(2*omega))",
+            "q0": "Sqrt((m_f**2-(m_one+m_two)**2)*(m_f**2-(m_one-m_two)**2))/(2*m_f)",
+            "aq": "1/a_lass+r_lass*q**2/2",
+            "phase": "(aq+I*q)/(aq-I*q)",
+            "nr": "Select(omega<=cutoff,omega/(aq-I*q),0)",
+            "resonance": "phase*m_f**2*width/q0/(m_f**2-s-I*m_f**2*width/omega*q/q0)"
+          },
+          "expression": "nr+resonance"
+        }
+      }
+    },
+    "distributions": {
+      "phi_pair_s_0": {
+        "expression": "3*f_s/Sqrt(2*nc)*z*(1-z)*(mass_sign*delta_m/omega+b1*c1+b3*c3)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pair_s_s": {
+        "expression": "f_s/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pair_s_t": {
+        "expression": "-f_s*t/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_S.cq",
+      "projector_record": "kzero_piplus_S",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "u"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "s"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Whole-model coordinate substitution only; source B1/B3/aS are unchanged.",
+        "The stored physical line shape is applied once; the projector carries only the relative charge coefficient."
+      ]
+    },
+    "pair_charge_channel": {
+      "label": "kzero_piplus",
+      "pair": "kpi",
+      "wave": "S",
+      "daughters": [
+        "K0",
+        "pi+"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_pion_reference",
+      "factor_included_in_form_factors": true,
+      "model": "lass_epjc2021",
+      "reference_channel": "kzero_piplus",
+      "coefficient_kind": "relative_charge_amplitude",
+      "reference_convention": "F_S is explicitly defined here in the physical charged-pion reference convention; no additional sqrt(2/3). The isolated LHCb line shape does not fix an absolute scalar-current normalization.",
+      "phase_convention": "charged-pion reference amplitude +1; neutral-pion partner -1/sqrt(2); conjugates use the same real convention",
+      "mass_treatment": "each charge channel retains its own daughter masses; relative coefficient is an isospin amplitude convention, not an exact rate ratio",
+      "source": "user_physical_reference_choice_2026-11-23; LHCb_EPJC78_1019_Eqs4_6_9_10"
+    },
+    "s_wave": {
+      "model": "lass_epjc2021",
+      "real_coordinates": [
+        "z",
+        "omega"
+      ],
+      "threshold_expression": "m_one+m_two"
+    },
+    "notes": [
+      "Only relative charge coefficients are in the projector; the physical reference normalization is already in F_S. No numerical_conversion or runtime moment sign changes.",
+      "f980_pipi and f980_kk have independently selected complex coefficients."
+    ]
+  },
+  {
+    "name": "kminus_piplus_S",
+    "source": "10.1140/epjc/s10052-021-09608-5",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "omega"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "omega >= sum of physical daughter masses; omega > 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_f": {
+        "value": 1.425,
+        "unit": "GeV",
+        "error_plus": 0.05,
+        "error_minus": 0.05,
+        "source": "EPJC81_806_Table3"
+      },
+      "width": {
+        "value": 0.27,
+        "unit": "GeV",
+        "error_plus": 0.08,
+        "error_minus": 0.08,
+        "source": "EPJC81_806_Table3"
+      },
+      "a_lass": {
+        "value": 3.1,
+        "unit": "GeV**-1",
+        "error_plus": 1.0,
+        "error_minus": 1.0,
+        "source": "EPJC81_806"
+      },
+      "r_lass": {
+        "value": 7.0,
+        "unit": "GeV**-1",
+        "error_plus": 2.4,
+        "error_minus": 2.4,
+        "source": "EPJC81_806"
+      },
+      "cutoff": {
+        "value": 1.7,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "m_one": {
+        "value": 0.494,
+        "unit": "GeV",
+        "source": "plugin_mass_input"
+      },
+      "m_two": {
+        "value": 0.14,
+        "unit": "GeV",
+        "source": "plugin_mass_input"
+      },
+      "b1": {
+        "value": -0.57,
+        "unit": "1",
+        "error_plus": 0.13,
+        "error_minus": 0.13
+      },
+      "b3": {
+        "value": -0.42,
+        "unit": "1",
+        "error_plus": 0.22,
+        "error_minus": 0.22
+      },
+      "delta_m": {
+        "value": 0.119,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "mass_sign": {
+        "value": 1,
+        "unit": "1",
+        "allowed_values": [
+          1
+        ]
+      }
+    },
+    "auxiliary": {
+      "t": "2*z-1",
+      "c1": "3*t",
+      "c3": "5*t*(7*t**2-3)/2"
+    },
+    "derived": {
+      "f_s": {
+        "kind": "s_wave_form_factor",
+        "model": "lass_epjc2021",
+        "recipe": {
+          "auxiliary": {
+            "s": "omega**2",
+            "q": "Select(omega<=m_one+m_two,0,Sqrt(Max((s-(m_one+m_two)**2)*(s-(m_one-m_two)**2),0))/(2*omega))",
+            "q0": "Sqrt((m_f**2-(m_one+m_two)**2)*(m_f**2-(m_one-m_two)**2))/(2*m_f)",
+            "aq": "1/a_lass+r_lass*q**2/2",
+            "phase": "(aq+I*q)/(aq-I*q)",
+            "nr": "Select(omega<=cutoff,omega/(aq-I*q),0)",
+            "resonance": "phase*m_f**2*width/q0/(m_f**2-s-I*m_f**2*width/omega*q/q0)"
+          },
+          "expression": "nr+resonance"
+        }
+      }
+    },
+    "distributions": {
+      "phi_pair_s_0": {
+        "expression": "3*f_s/Sqrt(2*nc)*z*(1-z)*(mass_sign*delta_m/omega+b1*c1+b3*c3)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pair_s_s": {
+        "expression": "f_s/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pair_s_t": {
+        "expression": "-f_s*t/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_S.cq",
+      "projector_record": "kminus_piplus_S",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "s"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "d"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Whole-model coordinate substitution only; source B1/B3/aS are unchanged.",
+        "The stored physical line shape is applied once; the projector carries only the relative charge coefficient."
+      ]
+    },
+    "pair_charge_channel": {
+      "label": "kminus_piplus",
+      "pair": "kpi",
+      "wave": "S",
+      "daughters": [
+        "K-",
+        "pi+"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_pion_reference",
+      "factor_included_in_form_factors": true,
+      "model": "lass_epjc2021",
+      "reference_channel": "kminus_piplus",
+      "coefficient_kind": "relative_charge_amplitude",
+      "reference_convention": "F_S is explicitly defined here in the physical charged-pion reference convention; no additional sqrt(2/3). The isolated LHCb line shape does not fix an absolute scalar-current normalization.",
+      "phase_convention": "charged-pion reference amplitude +1; neutral-pion partner -1/sqrt(2); conjugates use the same real convention",
+      "mass_treatment": "each charge channel retains its own daughter masses; relative coefficient is an isospin amplitude convention, not an exact rate ratio",
+      "source": "user_physical_reference_choice_2026-11-23; LHCb_EPJC78_1019_Eqs4_6_9_10"
+    },
+    "s_wave": {
+      "model": "lass_epjc2021",
+      "real_coordinates": [
+        "z",
+        "omega"
+      ],
+      "threshold_expression": "m_one+m_two"
+    },
+    "notes": [
+      "Only relative charge coefficients are in the projector; the physical reference normalization is already in F_S. No numerical_conversion or runtime moment sign changes.",
+      "f980_pipi and f980_kk have independently selected complex coefficients."
+    ]
+  },
+  {
+    "name": "kbarzero_pi0_S",
+    "source": "10.1140/epjc/s10052-021-09608-5",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "omega"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "omega >= sum of physical daughter masses; omega > 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_f": {
+        "value": 1.425,
+        "unit": "GeV",
+        "error_plus": 0.05,
+        "error_minus": 0.05,
+        "source": "EPJC81_806_Table3"
+      },
+      "width": {
+        "value": 0.27,
+        "unit": "GeV",
+        "error_plus": 0.08,
+        "error_minus": 0.08,
+        "source": "EPJC81_806_Table3"
+      },
+      "a_lass": {
+        "value": 3.1,
+        "unit": "GeV**-1",
+        "error_plus": 1.0,
+        "error_minus": 1.0,
+        "source": "EPJC81_806"
+      },
+      "r_lass": {
+        "value": 7.0,
+        "unit": "GeV**-1",
+        "error_plus": 2.4,
+        "error_minus": 2.4,
+        "source": "EPJC81_806"
+      },
+      "cutoff": {
+        "value": 1.7,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "m_one": {
+        "value": 0.498,
+        "unit": "GeV",
+        "source": "plugin_mass_input"
+      },
+      "m_two": {
+        "value": 0.135,
+        "unit": "GeV",
+        "source": "plugin_mass_input"
+      },
+      "b1": {
+        "value": -0.57,
+        "unit": "1",
+        "error_plus": 0.13,
+        "error_minus": 0.13
+      },
+      "b3": {
+        "value": -0.42,
+        "unit": "1",
+        "error_plus": 0.22,
+        "error_minus": 0.22
+      },
+      "delta_m": {
+        "value": 0.119,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "mass_sign": {
+        "value": 1,
+        "unit": "1",
+        "allowed_values": [
+          1
+        ]
+      }
+    },
+    "auxiliary": {
+      "t": "2*z-1",
+      "c1": "3*t",
+      "c3": "5*t*(7*t**2-3)/2"
+    },
+    "derived": {
+      "f_s": {
+        "kind": "s_wave_form_factor",
+        "model": "lass_epjc2021",
+        "recipe": {
+          "auxiliary": {
+            "s": "omega**2",
+            "q": "Select(omega<=m_one+m_two,0,Sqrt(Max((s-(m_one+m_two)**2)*(s-(m_one-m_two)**2),0))/(2*omega))",
+            "q0": "Sqrt((m_f**2-(m_one+m_two)**2)*(m_f**2-(m_one-m_two)**2))/(2*m_f)",
+            "aq": "1/a_lass+r_lass*q**2/2",
+            "phase": "(aq+I*q)/(aq-I*q)",
+            "nr": "Select(omega<=cutoff,omega/(aq-I*q),0)",
+            "resonance": "phase*m_f**2*width/q0/(m_f**2-s-I*m_f**2*width/omega*q/q0)"
+          },
+          "expression": "nr+resonance"
+        }
+      }
+    },
+    "distributions": {
+      "phi_pair_s_0": {
+        "expression": "3*f_s/Sqrt(2*nc)*z*(1-z)*(mass_sign*delta_m/omega+b1*c1+b3*c3)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pair_s_s": {
+        "expression": "f_s/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pair_s_t": {
+        "expression": "-f_s*t/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_S.cq",
+      "projector_record": "kbarzero_pi0_S",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "s"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "d"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Whole-model coordinate substitution only; source B1/B3/aS are unchanged.",
+        "The stored physical line shape is applied once; the projector carries only the relative charge coefficient."
+      ]
+    },
+    "pair_charge_channel": {
+      "label": "kbarzero_pi0",
+      "pair": "kpi",
+      "wave": "S",
+      "daughters": [
+        "Kbar0",
+        "pi0"
+      ],
+      "coefficient": "-1/Sqrt(2)",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_pion_reference",
+      "factor_included_in_form_factors": true,
+      "model": "lass_epjc2021",
+      "reference_channel": "kminus_piplus",
+      "coefficient_kind": "relative_charge_amplitude",
+      "reference_convention": "F_S is explicitly defined here in the physical charged-pion reference convention; no additional sqrt(2/3). The isolated LHCb line shape does not fix an absolute scalar-current normalization.",
+      "phase_convention": "charged-pion reference amplitude +1; neutral-pion partner -1/sqrt(2); conjugates use the same real convention",
+      "mass_treatment": "each charge channel retains its own daughter masses; relative coefficient is an isospin amplitude convention, not an exact rate ratio",
+      "source": "user_physical_reference_choice_2026-11-23; LHCb_EPJC78_1019_Eqs4_6_9_10"
+    },
+    "s_wave": {
+      "model": "lass_epjc2021",
+      "real_coordinates": [
+        "z",
+        "omega"
+      ],
+      "threshold_expression": "m_one+m_two"
+    },
+    "notes": [
+      "Only relative charge coefficients are in the projector; the physical reference normalization is already in F_S. No numerical_conversion or runtime moment sign changes.",
+      "f980_pipi and f980_kk have independently selected complex coefficients."
+    ]
+  },
+  {
+    "name": "kminus_pi0_S",
+    "source": "10.1140/epjc/s10052-021-09608-5",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "omega"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "omega >= sum of physical daughter masses; omega > 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_f": {
+        "value": 1.425,
+        "unit": "GeV",
+        "error_plus": 0.05,
+        "error_minus": 0.05,
+        "source": "EPJC81_806_Table3"
+      },
+      "width": {
+        "value": 0.27,
+        "unit": "GeV",
+        "error_plus": 0.08,
+        "error_minus": 0.08,
+        "source": "EPJC81_806_Table3"
+      },
+      "a_lass": {
+        "value": 3.1,
+        "unit": "GeV**-1",
+        "error_plus": 1.0,
+        "error_minus": 1.0,
+        "source": "EPJC81_806"
+      },
+      "r_lass": {
+        "value": 7.0,
+        "unit": "GeV**-1",
+        "error_plus": 2.4,
+        "error_minus": 2.4,
+        "source": "EPJC81_806"
+      },
+      "cutoff": {
+        "value": 1.7,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "m_one": {
+        "value": 0.494,
+        "unit": "GeV",
+        "source": "plugin_mass_input"
+      },
+      "m_two": {
+        "value": 0.135,
+        "unit": "GeV",
+        "source": "plugin_mass_input"
+      },
+      "b1": {
+        "value": -0.57,
+        "unit": "1",
+        "error_plus": 0.13,
+        "error_minus": 0.13
+      },
+      "b3": {
+        "value": -0.42,
+        "unit": "1",
+        "error_plus": 0.22,
+        "error_minus": 0.22
+      },
+      "delta_m": {
+        "value": 0.119,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "mass_sign": {
+        "value": 1,
+        "unit": "1",
+        "allowed_values": [
+          1
+        ]
+      }
+    },
+    "auxiliary": {
+      "t": "2*z-1",
+      "c1": "3*t",
+      "c3": "5*t*(7*t**2-3)/2"
+    },
+    "derived": {
+      "f_s": {
+        "kind": "s_wave_form_factor",
+        "model": "lass_epjc2021",
+        "recipe": {
+          "auxiliary": {
+            "s": "omega**2",
+            "q": "Select(omega<=m_one+m_two,0,Sqrt(Max((s-(m_one+m_two)**2)*(s-(m_one-m_two)**2),0))/(2*omega))",
+            "q0": "Sqrt((m_f**2-(m_one+m_two)**2)*(m_f**2-(m_one-m_two)**2))/(2*m_f)",
+            "aq": "1/a_lass+r_lass*q**2/2",
+            "phase": "(aq+I*q)/(aq-I*q)",
+            "nr": "Select(omega<=cutoff,omega/(aq-I*q),0)",
+            "resonance": "phase*m_f**2*width/q0/(m_f**2-s-I*m_f**2*width/omega*q/q0)"
+          },
+          "expression": "nr+resonance"
+        }
+      }
+    },
+    "distributions": {
+      "phi_pair_s_0": {
+        "expression": "3*f_s/Sqrt(2*nc)*z*(1-z)*(mass_sign*delta_m/omega+b1*c1+b3*c3)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pair_s_s": {
+        "expression": "f_s/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pair_s_t": {
+        "expression": "-f_s*t/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_S.cq",
+      "projector_record": "kminus_pi0_S",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "s"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "u"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Whole-model coordinate substitution only; source B1/B3/aS are unchanged.",
+        "The stored physical line shape is applied once; the projector carries only the relative charge coefficient."
+      ]
+    },
+    "pair_charge_channel": {
+      "label": "kminus_pi0",
+      "pair": "kpi",
+      "wave": "S",
+      "daughters": [
+        "K-",
+        "pi0"
+      ],
+      "coefficient": "-1/Sqrt(2)",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_pion_reference",
+      "factor_included_in_form_factors": true,
+      "model": "lass_epjc2021",
+      "reference_channel": "kbarzero_piminus",
+      "coefficient_kind": "relative_charge_amplitude",
+      "reference_convention": "F_S is explicitly defined here in the physical charged-pion reference convention; no additional sqrt(2/3). The isolated LHCb line shape does not fix an absolute scalar-current normalization.",
+      "phase_convention": "charged-pion reference amplitude +1; neutral-pion partner -1/sqrt(2); conjugates use the same real convention",
+      "mass_treatment": "each charge channel retains its own daughter masses; relative coefficient is an isospin amplitude convention, not an exact rate ratio",
+      "source": "user_physical_reference_choice_2026-11-23; LHCb_EPJC78_1019_Eqs4_6_9_10"
+    },
+    "s_wave": {
+      "model": "lass_epjc2021",
+      "real_coordinates": [
+        "z",
+        "omega"
+      ],
+      "threshold_expression": "m_one+m_two"
+    },
+    "notes": [
+      "Only relative charge coefficients are in the projector; the physical reference normalization is already in F_S. No numerical_conversion or runtime moment sign changes.",
+      "f980_pipi and f980_kk have independently selected complex coefficients."
+    ]
+  },
+  {
+    "name": "kbarzero_piminus_S",
+    "source": "10.1140/epjc/s10052-021-09608-5",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "omega"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "omega >= sum of physical daughter masses; omega > 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_f": {
+        "value": 1.425,
+        "unit": "GeV",
+        "error_plus": 0.05,
+        "error_minus": 0.05,
+        "source": "EPJC81_806_Table3"
+      },
+      "width": {
+        "value": 0.27,
+        "unit": "GeV",
+        "error_plus": 0.08,
+        "error_minus": 0.08,
+        "source": "EPJC81_806_Table3"
+      },
+      "a_lass": {
+        "value": 3.1,
+        "unit": "GeV**-1",
+        "error_plus": 1.0,
+        "error_minus": 1.0,
+        "source": "EPJC81_806"
+      },
+      "r_lass": {
+        "value": 7.0,
+        "unit": "GeV**-1",
+        "error_plus": 2.4,
+        "error_minus": 2.4,
+        "source": "EPJC81_806"
+      },
+      "cutoff": {
+        "value": 1.7,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "m_one": {
+        "value": 0.498,
+        "unit": "GeV",
+        "source": "plugin_mass_input"
+      },
+      "m_two": {
+        "value": 0.14,
+        "unit": "GeV",
+        "source": "plugin_mass_input"
+      },
+      "b1": {
+        "value": -0.57,
+        "unit": "1",
+        "error_plus": 0.13,
+        "error_minus": 0.13
+      },
+      "b3": {
+        "value": -0.42,
+        "unit": "1",
+        "error_plus": 0.22,
+        "error_minus": 0.22
+      },
+      "delta_m": {
+        "value": 0.119,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "mass_sign": {
+        "value": 1,
+        "unit": "1",
+        "allowed_values": [
+          1
+        ]
+      }
+    },
+    "auxiliary": {
+      "t": "2*z-1",
+      "c1": "3*t",
+      "c3": "5*t*(7*t**2-3)/2"
+    },
+    "derived": {
+      "f_s": {
+        "kind": "s_wave_form_factor",
+        "model": "lass_epjc2021",
+        "recipe": {
+          "auxiliary": {
+            "s": "omega**2",
+            "q": "Select(omega<=m_one+m_two,0,Sqrt(Max((s-(m_one+m_two)**2)*(s-(m_one-m_two)**2),0))/(2*omega))",
+            "q0": "Sqrt((m_f**2-(m_one+m_two)**2)*(m_f**2-(m_one-m_two)**2))/(2*m_f)",
+            "aq": "1/a_lass+r_lass*q**2/2",
+            "phase": "(aq+I*q)/(aq-I*q)",
+            "nr": "Select(omega<=cutoff,omega/(aq-I*q),0)",
+            "resonance": "phase*m_f**2*width/q0/(m_f**2-s-I*m_f**2*width/omega*q/q0)"
+          },
+          "expression": "nr+resonance"
+        }
+      }
+    },
+    "distributions": {
+      "phi_pair_s_0": {
+        "expression": "3*f_s/Sqrt(2*nc)*z*(1-z)*(mass_sign*delta_m/omega+b1*c1+b3*c3)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pair_s_s": {
+        "expression": "f_s/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pair_s_t": {
+        "expression": "-f_s*t/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_S.cq",
+      "projector_record": "kbarzero_piminus_S",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "s"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "u"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Whole-model coordinate substitution only; source B1/B3/aS are unchanged.",
+        "The stored physical line shape is applied once; the projector carries only the relative charge coefficient."
+      ]
+    },
+    "pair_charge_channel": {
+      "label": "kbarzero_piminus",
+      "pair": "kpi",
+      "wave": "S",
+      "daughters": [
+        "Kbar0",
+        "pi-"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_pion_reference",
+      "factor_included_in_form_factors": true,
+      "model": "lass_epjc2021",
+      "reference_channel": "kbarzero_piminus",
+      "coefficient_kind": "relative_charge_amplitude",
+      "reference_convention": "F_S is explicitly defined here in the physical charged-pion reference convention; no additional sqrt(2/3). The isolated LHCb line shape does not fix an absolute scalar-current normalization.",
+      "phase_convention": "charged-pion reference amplitude +1; neutral-pion partner -1/sqrt(2); conjugates use the same real convention",
+      "mass_treatment": "each charge channel retains its own daughter masses; relative coefficient is an isospin amplitude convention, not an exact rate ratio",
+      "source": "user_physical_reference_choice_2026-11-23; LHCb_EPJC78_1019_Eqs4_6_9_10"
+    },
+    "s_wave": {
+      "model": "lass_epjc2021",
+      "real_coordinates": [
+        "z",
+        "omega"
+      ],
+      "threshold_expression": "m_one+m_two"
+    },
+    "notes": [
+      "Only relative charge coefficients are in the projector; the physical reference normalization is already in F_S. No numerical_conversion or runtime moment sign changes.",
+      "f980_pipi and f980_kk have independently selected complex coefficients."
+    ]
+  },
+  {
+    "name": "piplus_piminus_f500_bw_S",
+    "source": "10.1140/epjc/s10052-021-09608-5",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "omega"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "omega >= sum of physical daughter masses; omega > 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_f": {
+        "value": 0.471,
+        "unit": "GeV",
+        "error_plus": 0.021,
+        "error_minus": 0.021,
+        "source": "EPJC81_806_Table3"
+      },
+      "width": {
+        "value": 0.534,
+        "unit": "GeV",
+        "error_plus": 0.053,
+        "error_minus": 0.053,
+        "source": "EPJC81_806_Table3"
+      },
+      "m_pi": {
+        "value": 0.14,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "a_s": {
+        "value": 0.2,
+        "unit": "1",
+        "error_plus": 0.2,
+        "error_minus": 0.2,
+        "source": "EPJC81_806_Eq69"
+      }
+    },
+    "auxiliary": {
+      "t": "2*z-1",
+      "c1": "3*t",
+      "c3": "5*t*(7*t**2-3)/2"
+    },
+    "derived": {
+      "f_s": {
+        "kind": "s_wave_form_factor",
+        "model": "f500_bw",
+        "recipe": {
+          "auxiliary": {
+            "s": "omega**2",
+            "q": "Sqrt(Max(s-4*m_pi**2,0))/2",
+            "q0": "Sqrt(m_f**2-4*m_pi**2)/2",
+            "gamma": "width*m_f/omega*q/q0"
+          },
+          "expression": "m_f**2/(m_f**2-s-I*m_f*gamma)"
+        }
+      }
+    },
+    "distributions": {
+      "phi_pair_s_0": {
+        "expression": "-9*f_s*a_s/Sqrt(2*nc)*z*(1-z)*t",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pair_s_s": {
+        "expression": "f_s/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pair_s_t": {
+        "expression": "-f_s*t/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_S.cq",
+      "projector_record": "piplus_piminus_f500_bw_S",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "q2"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Whole-model coordinate substitution only; source B1/B3/aS are unchanged.",
+        "Strong line shape and CG are each applied once."
+      ]
+    },
+    "pair_charge_channel": {
+      "label": "piplus_piminus",
+      "pair": "pipi",
+      "wave": "S",
+      "daughters": [
+        "pi+",
+        "pi-"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_reference",
+      "factor_included_in_form_factors": true,
+      "model": "f500_bw"
+    },
+    "s_wave": {
+      "model": "f500_bw",
+      "real_coordinates": [
+        "z",
+        "omega"
+      ],
+      "threshold_expression": "2*m_pi"
+    },
+    "notes": [
+      "CG is in projector only. No numerical_conversion or runtime moment sign changes.",
+      "f980_pipi and f980_kk have independently selected complex coefficients."
+    ]
+  },
+  {
+    "name": "piplus_piminus_f500_bugg_S",
+    "source": "10.1140/epjc/s10052-021-09608-5",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "omega"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "omega >= sum of physical daughter masses; omega > 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_f": {
+        "value": 0.953,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "b_one": {
+        "value": 1.302,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "b_two": {
+        "value": 0.34,
+        "unit": "GeV**-1",
+        "uncertainty_status": "not_provided"
+      },
+      "a_bugg": {
+        "value": 2.426,
+        "unit": "GeV**2",
+        "uncertainty_status": "not_provided"
+      },
+      "g_fourpi": {
+        "value": 0.011,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "adler": {
+        "value": 0.41,
+        "unit": "1",
+        "uncertainty_status": "not_provided"
+      },
+      "c_k": {
+        "value": 0.6,
+        "unit": "1",
+        "uncertainty_status": "not_provided"
+      },
+      "c_eta": {
+        "value": 0.2,
+        "unit": "1",
+        "uncertainty_status": "not_provided"
+      },
+      "alpha_above": {
+        "value": 1.3,
+        "unit": "GeV**-2",
+        "uncertainty_status": "not_provided"
+      },
+      "alpha_below": {
+        "value": 2.1,
+        "unit": "GeV**-2",
+        "uncertainty_status": "not_provided"
+      },
+      "logistic_a": {
+        "value": 7.082,
+        "unit": "1",
+        "uncertainty_status": "not_provided"
+      },
+      "logistic_b": {
+        "value": 2.845,
+        "unit": "GeV**-2",
+        "uncertainty_status": "not_provided"
+      },
+      "m_pi": {
+        "value": 0.14,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_k": {
+        "value": 0.494,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_eta": {
+        "value": 0.547862,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "user_program"
+      },
+      "a_s": {
+        "value": 0.2,
+        "unit": "1",
+        "error_plus": 0.2,
+        "error_minus": 0.2,
+        "source": "EPJC81_806_Eq69"
+      }
+    },
+    "auxiliary": {
+      "t": "2*z-1",
+      "c1": "3*t",
+      "c3": "5*t*(7*t**2-3)/2"
+    },
+    "derived": {
+      "f_s": {
+        "kind": "s_wave_form_factor",
+        "model": "f500_bugg",
+        "recipe": {
+          "auxiliary": {
+            "s": "omega**2",
+            "s_a": "adler*m_pi**2",
+            "rho_pi": "Sqrt(Max(1-4*m_pi**2/s,0))",
+            "rho_pi0": "Sqrt(1-4*m_pi**2/m_f**2)",
+            "j": "(2+rho_pi*Log((1-rho_pi)/(1+rho_pi)))/Pi",
+            "j0": "(2+rho_pi0*Log((1-rho_pi0)/(1+rho_pi0)))/Pi",
+            "g_one": "m_f*(b_one+b_two*s)*Exp(-(s-m_f**2)/a_bugg)",
+            "mg_one": "g_one*(s-s_a)/(m_f**2-s_a)*rho_pi",
+            "alpha_k": "Select(s<=4*m_k**2,alpha_below,alpha_above)",
+            "alpha_eta": "Select(s<=4*m_eta**2,alpha_below,alpha_above)",
+            "mg_two": "c_k*g_one*s/m_f**2*Exp(-alpha_k*Abs(s-4*m_k**2))*CSqrt(1-4*m_k**2/s)",
+            "mg_three": "c_eta*g_one*s/m_f**2*Exp(-alpha_eta*Abs(s-4*m_eta**2))*CSqrt(1-4*m_eta**2/s)",
+            "rho_four": "1/(1+Exp(logistic_a-logistic_b*s))",
+            "rho_four0": "1/(1+Exp(logistic_a-logistic_b*m_f**2))",
+            "mg_four": "m_f*g_fourpi*rho_four/rho_four0"
+          },
+          "expression": "mg_one/(m_f**2-s-g_one*(s-s_a)/(m_f**2-s_a)*(j-j0)-I*(mg_one+mg_two+mg_three+mg_four))"
+        }
+      }
+    },
+    "distributions": {
+      "phi_pair_s_0": {
+        "expression": "-9*f_s*a_s/Sqrt(2*nc)*z*(1-z)*t",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pair_s_s": {
+        "expression": "f_s/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pair_s_t": {
+        "expression": "-f_s*t/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_S.cq",
+      "projector_record": "piplus_piminus_f500_bugg_S",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "q2"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Whole-model coordinate substitution only; source B1/B3/aS are unchanged.",
+        "Strong line shape and CG are each applied once."
+      ]
+    },
+    "pair_charge_channel": {
+      "label": "piplus_piminus",
+      "pair": "pipi",
+      "wave": "S",
+      "daughters": [
+        "pi+",
+        "pi-"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_reference",
+      "factor_included_in_form_factors": true,
+      "model": "f500_bugg"
+    },
+    "s_wave": {
+      "model": "f500_bugg",
+      "real_coordinates": [
+        "z",
+        "omega"
+      ],
+      "threshold_expression": "2*m_pi"
+    },
+    "notes": [
+      "CG is in projector only. No numerical_conversion or runtime moment sign changes.",
+      "f980_pipi and f980_kk have independently selected complex coefficients."
+    ]
+  },
+  {
+    "name": "piplus_piminus_f980_S",
+    "source": "10.1140/epjc/s10052-021-09608-5",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "omega"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "omega >= sum of physical daughter masses; omega > 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_f": {
+        "value": 0.99,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "user_programs"
+      },
+      "g_pi": {
+        "value": 0.167,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "g_ratio": {
+        "value": 3.47,
+        "unit": "1",
+        "uncertainty_status": "not_provided"
+      },
+      "alpha": {
+        "value": 2.0,
+        "unit": "GeV**-2",
+        "error_plus": 0.25,
+        "error_minus": 0.25,
+        "source": "EPJC83_974_and_PRD105_093001"
+      },
+      "m_pi": {
+        "value": 0.14,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_pi0": {
+        "value": 0.135,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_k": {
+        "value": 0.494,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_k0": {
+        "value": 0.498,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "c_pipi": {
+        "value": 0.9,
+        "unit": "1",
+        "uncertainty_status": "not_provided",
+        "source": "B0f0rho0"
+      },
+      "a_s": {
+        "value": 0.2,
+        "unit": "1",
+        "error_plus": 0.2,
+        "error_minus": 0.2,
+        "source": "EPJC81_806_Eq69"
+      }
+    },
+    "auxiliary": {
+      "t": "2*z-1",
+      "c1": "3*t",
+      "c3": "5*t*(7*t**2-3)/2"
+    },
+    "derived": {
+      "f_s": {
+        "kind": "s_wave_form_factor",
+        "model": "f980_pipi",
+        "recipe": {
+          "auxiliary": {
+            "s": "omega**2",
+            "rho_pi": "(2*CSqrt(1-4*m_pi**2/s)+CSqrt(1-4*m_pi0**2/s))/3",
+            "rho_k": "(CSqrt(1-4*m_k**2/s)+CSqrt(1-4*m_k0**2/s))/2",
+            "damping_squared": "Exp(-alpha*Abs(s-4*m_k**2)/2)",
+            "line": "m_f**2/(m_f**2-s-I*m_f*g_pi*(rho_pi+g_ratio*rho_k*damping_squared))"
+          },
+          "expression": "-I*c_pipi*line"
+        }
+      }
+    },
+    "distributions": {
+      "phi_pair_s_0": {
+        "expression": "-9*f_s*a_s/Sqrt(2*nc)*z*(1-z)*t",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pair_s_s": {
+        "expression": "f_s/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pair_s_t": {
+        "expression": "-f_s*t/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_S.cq",
+      "projector_record": "piplus_piminus_f980_S",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "q2"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Whole-model coordinate substitution only; source B1/B3/aS are unchanged.",
+        "Strong line shape and CG are each applied once."
+      ]
+    },
+    "pair_charge_channel": {
+      "label": "piplus_piminus",
+      "pair": "pipi",
+      "wave": "S",
+      "daughters": [
+        "pi+",
+        "pi-"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_reference",
+      "factor_included_in_form_factors": true,
+      "model": "f980_pipi"
+    },
+    "s_wave": {
+      "model": "f980_pipi",
+      "real_coordinates": [
+        "z",
+        "omega"
+      ],
+      "threshold_expression": "2*m_pi"
+    },
+    "notes": [
+      "CG is in projector only. No numerical_conversion or runtime moment sign changes.",
+      "f980_pipi and f980_kk have independently selected complex coefficients."
+    ]
+  },
+  {
+    "name": "piplus_piminus_f980_uubar_S",
+    "source": "10.1140/epjc/s10052-021-09608-5",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "omega"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "omega >= sum of physical daughter masses; omega > 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_f": {
+        "value": 0.99,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "user_programs"
+      },
+      "g_pi": {
+        "value": 0.167,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "g_ratio": {
+        "value": 3.47,
+        "unit": "1",
+        "uncertainty_status": "not_provided"
+      },
+      "alpha": {
+        "value": 2.0,
+        "unit": "GeV**-2",
+        "error_plus": 0.25,
+        "error_minus": 0.25,
+        "source": "EPJC83_974_and_PRD105_093001"
+      },
+      "m_pi": {
+        "value": 0.14,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_pi0": {
+        "value": 0.135,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_k": {
+        "value": 0.494,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_k0": {
+        "value": 0.498,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "c_pipi": {
+        "value": 0.9,
+        "unit": "1",
+        "uncertainty_status": "not_provided",
+        "source": "B0f0rho0"
+      },
+      "a_s": {
+        "value": 0.2,
+        "unit": "1",
+        "error_plus": 0.2,
+        "error_minus": 0.2,
+        "source": "EPJC81_806_Eq69"
+      }
+    },
+    "auxiliary": {
+      "t": "2*z-1",
+      "c1": "3*t",
+      "c3": "5*t*(7*t**2-3)/2"
+    },
+    "derived": {
+      "f_s": {
+        "kind": "s_wave_form_factor",
+        "model": "f980_pipi",
+        "recipe": {
+          "auxiliary": {
+            "s": "omega**2",
+            "rho_pi": "(2*CSqrt(1-4*m_pi**2/s)+CSqrt(1-4*m_pi0**2/s))/3",
+            "rho_k": "(CSqrt(1-4*m_k**2/s)+CSqrt(1-4*m_k0**2/s))/2",
+            "damping_squared": "Exp(-alpha*Abs(s-4*m_k**2)/2)",
+            "line": "m_f**2/(m_f**2-s-I*m_f*g_pi*(rho_pi+g_ratio*rho_k*damping_squared))"
+          },
+          "expression": "-I*c_pipi*line"
+        }
+      }
+    },
+    "distributions": {
+      "phi_pair_s_0": {
+        "expression": "-9*f_s*a_s/Sqrt(2*nc)*z*(1-z)*t",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pair_s_s": {
+        "expression": "f_s/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pair_s_t": {
+        "expression": "-f_s*t/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_S.cq",
+      "projector_record": "piplus_piminus_f980_uubar_S",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "u"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "u"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Whole-model coordinate substitution only; source B1/B3/aS are unchanged.",
+        "Strong line shape and CG are each applied once."
+      ]
+    },
+    "pair_charge_channel": {
+      "label": "piplus_piminus",
+      "pair": "pipi",
+      "wave": "S",
+      "daughters": [
+        "pi+",
+        "pi-"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_reference",
+      "factor_included_in_form_factors": true,
+      "model": "f980_pipi"
+    },
+    "s_wave": {
+      "model": "f980_pipi",
+      "real_coordinates": [
+        "z",
+        "omega"
+      ],
+      "threshold_expression": "2*m_pi"
+    },
+    "notes": [
+      "CG is in projector only. No numerical_conversion or runtime moment sign changes.",
+      "f980_pipi and f980_kk have independently selected complex coefficients."
+    ]
+  },
+  {
+    "name": "piplus_piminus_f980_ddbar_S",
+    "source": "10.1140/epjc/s10052-021-09608-5",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "omega"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "omega >= sum of physical daughter masses; omega > 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_f": {
+        "value": 0.99,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "user_programs"
+      },
+      "g_pi": {
+        "value": 0.167,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "g_ratio": {
+        "value": 3.47,
+        "unit": "1",
+        "uncertainty_status": "not_provided"
+      },
+      "alpha": {
+        "value": 2.0,
+        "unit": "GeV**-2",
+        "error_plus": 0.25,
+        "error_minus": 0.25,
+        "source": "EPJC83_974_and_PRD105_093001"
+      },
+      "m_pi": {
+        "value": 0.14,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_pi0": {
+        "value": 0.135,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_k": {
+        "value": 0.494,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_k0": {
+        "value": 0.498,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "c_pipi": {
+        "value": 0.9,
+        "unit": "1",
+        "uncertainty_status": "not_provided",
+        "source": "B0f0rho0"
+      },
+      "a_s": {
+        "value": 0.2,
+        "unit": "1",
+        "error_plus": 0.2,
+        "error_minus": 0.2,
+        "source": "EPJC81_806_Eq69"
+      }
+    },
+    "auxiliary": {
+      "t": "2*z-1",
+      "c1": "3*t",
+      "c3": "5*t*(7*t**2-3)/2"
+    },
+    "derived": {
+      "f_s": {
+        "kind": "s_wave_form_factor",
+        "model": "f980_pipi",
+        "recipe": {
+          "auxiliary": {
+            "s": "omega**2",
+            "rho_pi": "(2*CSqrt(1-4*m_pi**2/s)+CSqrt(1-4*m_pi0**2/s))/3",
+            "rho_k": "(CSqrt(1-4*m_k**2/s)+CSqrt(1-4*m_k0**2/s))/2",
+            "damping_squared": "Exp(-alpha*Abs(s-4*m_k**2)/2)",
+            "line": "m_f**2/(m_f**2-s-I*m_f*g_pi*(rho_pi+g_ratio*rho_k*damping_squared))"
+          },
+          "expression": "-I*c_pipi*line"
+        }
+      }
+    },
+    "distributions": {
+      "phi_pair_s_0": {
+        "expression": "-9*f_s*a_s/Sqrt(2*nc)*z*(1-z)*t",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pair_s_s": {
+        "expression": "f_s/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pair_s_t": {
+        "expression": "-f_s*t/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_S.cq",
+      "projector_record": "piplus_piminus_f980_ddbar_S",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "d"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "d"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Whole-model coordinate substitution only; source B1/B3/aS are unchanged.",
+        "Strong line shape and CG are each applied once."
+      ]
+    },
+    "pair_charge_channel": {
+      "label": "piplus_piminus",
+      "pair": "pipi",
+      "wave": "S",
+      "daughters": [
+        "pi+",
+        "pi-"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_reference",
+      "factor_included_in_form_factors": true,
+      "model": "f980_pipi"
+    },
+    "s_wave": {
+      "model": "f980_pipi",
+      "real_coordinates": [
+        "z",
+        "omega"
+      ],
+      "threshold_expression": "2*m_pi"
+    },
+    "notes": [
+      "CG is in projector only. No numerical_conversion or runtime moment sign changes.",
+      "f980_pipi and f980_kk have independently selected complex coefficients."
+    ]
+  },
+  {
+    "name": "piplus_piminus_f980_ssbar_S",
+    "source": "10.1140/epjc/s10052-021-09608-5",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "omega"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "omega >= sum of physical daughter masses; omega > 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_f": {
+        "value": 0.99,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "user_programs"
+      },
+      "g_pi": {
+        "value": 0.167,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "g_ratio": {
+        "value": 3.47,
+        "unit": "1",
+        "uncertainty_status": "not_provided"
+      },
+      "alpha": {
+        "value": 2.0,
+        "unit": "GeV**-2",
+        "error_plus": 0.25,
+        "error_minus": 0.25,
+        "source": "EPJC83_974_and_PRD105_093001"
+      },
+      "m_pi": {
+        "value": 0.14,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_pi0": {
+        "value": 0.135,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_k": {
+        "value": 0.494,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_k0": {
+        "value": 0.498,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "c_pipi": {
+        "value": 0.9,
+        "unit": "1",
+        "uncertainty_status": "not_provided",
+        "source": "B0f0rho0"
+      },
+      "a_s": {
+        "value": 0.2,
+        "unit": "1",
+        "error_plus": 0.2,
+        "error_minus": 0.2,
+        "source": "EPJC81_806_Eq69"
+      }
+    },
+    "auxiliary": {
+      "t": "2*z-1",
+      "c1": "3*t",
+      "c3": "5*t*(7*t**2-3)/2"
+    },
+    "derived": {
+      "f_s": {
+        "kind": "s_wave_form_factor",
+        "model": "f980_pipi",
+        "recipe": {
+          "auxiliary": {
+            "s": "omega**2",
+            "rho_pi": "(2*CSqrt(1-4*m_pi**2/s)+CSqrt(1-4*m_pi0**2/s))/3",
+            "rho_k": "(CSqrt(1-4*m_k**2/s)+CSqrt(1-4*m_k0**2/s))/2",
+            "damping_squared": "Exp(-alpha*Abs(s-4*m_k**2)/2)",
+            "line": "m_f**2/(m_f**2-s-I*m_f*g_pi*(rho_pi+g_ratio*rho_k*damping_squared))"
+          },
+          "expression": "-I*c_pipi*line"
+        }
+      }
+    },
+    "distributions": {
+      "phi_pair_s_0": {
+        "expression": "-9*f_s*a_s/Sqrt(2*nc)*z*(1-z)*t",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pair_s_s": {
+        "expression": "f_s/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pair_s_t": {
+        "expression": "-f_s*t/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_S.cq",
+      "projector_record": "piplus_piminus_f980_ssbar_S",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "s"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "s"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Whole-model coordinate substitution only; source B1/B3/aS are unchanged.",
+        "Strong line shape and CG are each applied once."
+      ]
+    },
+    "pair_charge_channel": {
+      "label": "piplus_piminus",
+      "pair": "pipi",
+      "wave": "S",
+      "daughters": [
+        "pi+",
+        "pi-"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_reference",
+      "factor_included_in_form_factors": true,
+      "model": "f980_pipi"
+    },
+    "s_wave": {
+      "model": "f980_pipi",
+      "real_coordinates": [
+        "z",
+        "omega"
+      ],
+      "threshold_expression": "2*m_pi"
+    },
+    "notes": [
+      "CG is in projector only. No numerical_conversion or runtime moment sign changes.",
+      "f980_pipi and f980_kk have independently selected complex coefficients."
+    ]
+  },
+  {
+    "name": "kplus_kminus_f980_S",
+    "source": "10.1140/epjc/s10052-024-13087-9",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "omega"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "omega >= sum of physical daughter masses; omega > 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_f": {
+        "value": 0.99,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "user_programs"
+      },
+      "g_pi": {
+        "value": 0.167,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "g_ratio": {
+        "value": 3.47,
+        "unit": "1",
+        "uncertainty_status": "not_provided"
+      },
+      "alpha": {
+        "value": 2.0,
+        "unit": "GeV**-2",
+        "error_plus": 0.25,
+        "error_minus": 0.25,
+        "source": "EPJC83_974_and_PRD105_093001"
+      },
+      "m_pi": {
+        "value": 0.14,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_pi0": {
+        "value": 0.135,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_k": {
+        "value": 0.494,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_k0": {
+        "value": 0.498,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "c_kk": {
+        "value": 0.12,
+        "unit": "1",
+        "uncertainty_status": "not_provided",
+        "source": "B0_f0_KK_rho0_pipi"
+      },
+      "a_s": {
+        "value": 0.8,
+        "unit": "1",
+        "error_plus": 0.16,
+        "error_minus": 0.16,
+        "source": "EPJC84_754_B5"
+      }
+    },
+    "auxiliary": {
+      "t": "2*z-1",
+      "c1": "3*t",
+      "c3": "5*t*(7*t**2-3)/2"
+    },
+    "derived": {
+      "f_s": {
+        "kind": "s_wave_form_factor",
+        "model": "f980_kk",
+        "recipe": {
+          "auxiliary": {
+            "s": "omega**2",
+            "rho_pi": "(2*CSqrt(1-4*m_pi**2/s)+CSqrt(1-4*m_pi0**2/s))/3",
+            "rho_k": "(CSqrt(1-4*m_k**2/s)+CSqrt(1-4*m_k0**2/s))/2",
+            "damping_squared": "Exp(-alpha*Abs(s-4*m_k**2)/2)",
+            "line": "m_f**2/(m_f**2-s-I*m_f*g_pi*(rho_pi+g_ratio*rho_k*damping_squared))"
+          },
+          "expression": "line/(1-I*c_kk)"
+        }
+      }
+    },
+    "distributions": {
+      "phi_pair_s_0": {
+        "expression": "-9*f_s*a_s/Sqrt(2*nc)*z*(1-z)*t",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pair_s_s": {
+        "expression": "f_s/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pair_s_t": {
+        "expression": "-f_s*t/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_S.cq",
+      "projector_record": "kplus_kminus_f980_S",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "q2"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Whole-model coordinate substitution only; source B1/B3/aS are unchanged.",
+        "Strong line shape and CG are each applied once."
+      ]
+    },
+    "pair_charge_channel": {
+      "label": "kplus_kminus",
+      "pair": "kk",
+      "wave": "S",
+      "daughters": [
+        "K+",
+        "K-"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_reference",
+      "factor_included_in_form_factors": true,
+      "model": "f980_kk"
+    },
+    "s_wave": {
+      "model": "f980_kk",
+      "real_coordinates": [
+        "z",
+        "omega"
+      ],
+      "threshold_expression": "2*m_k"
+    },
+    "notes": [
+      "CG is in projector only. No numerical_conversion or runtime moment sign changes.",
+      "f980_pipi and f980_kk have independently selected complex coefficients."
+    ]
+  },
+  {
+    "name": "kplus_kminus_f980_uubar_S",
+    "source": "10.1140/epjc/s10052-024-13087-9",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "omega"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "omega >= sum of physical daughter masses; omega > 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_f": {
+        "value": 0.99,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "user_programs"
+      },
+      "g_pi": {
+        "value": 0.167,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "g_ratio": {
+        "value": 3.47,
+        "unit": "1",
+        "uncertainty_status": "not_provided"
+      },
+      "alpha": {
+        "value": 2.0,
+        "unit": "GeV**-2",
+        "error_plus": 0.25,
+        "error_minus": 0.25,
+        "source": "EPJC83_974_and_PRD105_093001"
+      },
+      "m_pi": {
+        "value": 0.14,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_pi0": {
+        "value": 0.135,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_k": {
+        "value": 0.494,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_k0": {
+        "value": 0.498,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "c_kk": {
+        "value": 0.12,
+        "unit": "1",
+        "uncertainty_status": "not_provided",
+        "source": "B0_f0_KK_rho0_pipi"
+      },
+      "a_s": {
+        "value": 0.8,
+        "unit": "1",
+        "error_plus": 0.16,
+        "error_minus": 0.16,
+        "source": "EPJC84_754_B5"
+      }
+    },
+    "auxiliary": {
+      "t": "2*z-1",
+      "c1": "3*t",
+      "c3": "5*t*(7*t**2-3)/2"
+    },
+    "derived": {
+      "f_s": {
+        "kind": "s_wave_form_factor",
+        "model": "f980_kk",
+        "recipe": {
+          "auxiliary": {
+            "s": "omega**2",
+            "rho_pi": "(2*CSqrt(1-4*m_pi**2/s)+CSqrt(1-4*m_pi0**2/s))/3",
+            "rho_k": "(CSqrt(1-4*m_k**2/s)+CSqrt(1-4*m_k0**2/s))/2",
+            "damping_squared": "Exp(-alpha*Abs(s-4*m_k**2)/2)",
+            "line": "m_f**2/(m_f**2-s-I*m_f*g_pi*(rho_pi+g_ratio*rho_k*damping_squared))"
+          },
+          "expression": "line/(1-I*c_kk)"
+        }
+      }
+    },
+    "distributions": {
+      "phi_pair_s_0": {
+        "expression": "-9*f_s*a_s/Sqrt(2*nc)*z*(1-z)*t",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pair_s_s": {
+        "expression": "f_s/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pair_s_t": {
+        "expression": "-f_s*t/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_S.cq",
+      "projector_record": "kplus_kminus_f980_uubar_S",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "u"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "u"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Whole-model coordinate substitution only; source B1/B3/aS are unchanged.",
+        "Strong line shape and CG are each applied once."
+      ]
+    },
+    "pair_charge_channel": {
+      "label": "kplus_kminus",
+      "pair": "kk",
+      "wave": "S",
+      "daughters": [
+        "K+",
+        "K-"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_reference",
+      "factor_included_in_form_factors": true,
+      "model": "f980_kk"
+    },
+    "s_wave": {
+      "model": "f980_kk",
+      "real_coordinates": [
+        "z",
+        "omega"
+      ],
+      "threshold_expression": "2*m_k"
+    },
+    "notes": [
+      "CG is in projector only. No numerical_conversion or runtime moment sign changes.",
+      "f980_pipi and f980_kk have independently selected complex coefficients."
+    ]
+  },
+  {
+    "name": "kplus_kminus_f980_ddbar_S",
+    "source": "10.1140/epjc/s10052-024-13087-9",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "omega"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "omega >= sum of physical daughter masses; omega > 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_f": {
+        "value": 0.99,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "user_programs"
+      },
+      "g_pi": {
+        "value": 0.167,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "g_ratio": {
+        "value": 3.47,
+        "unit": "1",
+        "uncertainty_status": "not_provided"
+      },
+      "alpha": {
+        "value": 2.0,
+        "unit": "GeV**-2",
+        "error_plus": 0.25,
+        "error_minus": 0.25,
+        "source": "EPJC83_974_and_PRD105_093001"
+      },
+      "m_pi": {
+        "value": 0.14,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_pi0": {
+        "value": 0.135,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_k": {
+        "value": 0.494,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_k0": {
+        "value": 0.498,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "c_kk": {
+        "value": 0.12,
+        "unit": "1",
+        "uncertainty_status": "not_provided",
+        "source": "B0_f0_KK_rho0_pipi"
+      },
+      "a_s": {
+        "value": 0.8,
+        "unit": "1",
+        "error_plus": 0.16,
+        "error_minus": 0.16,
+        "source": "EPJC84_754_B5"
+      }
+    },
+    "auxiliary": {
+      "t": "2*z-1",
+      "c1": "3*t",
+      "c3": "5*t*(7*t**2-3)/2"
+    },
+    "derived": {
+      "f_s": {
+        "kind": "s_wave_form_factor",
+        "model": "f980_kk",
+        "recipe": {
+          "auxiliary": {
+            "s": "omega**2",
+            "rho_pi": "(2*CSqrt(1-4*m_pi**2/s)+CSqrt(1-4*m_pi0**2/s))/3",
+            "rho_k": "(CSqrt(1-4*m_k**2/s)+CSqrt(1-4*m_k0**2/s))/2",
+            "damping_squared": "Exp(-alpha*Abs(s-4*m_k**2)/2)",
+            "line": "m_f**2/(m_f**2-s-I*m_f*g_pi*(rho_pi+g_ratio*rho_k*damping_squared))"
+          },
+          "expression": "line/(1-I*c_kk)"
+        }
+      }
+    },
+    "distributions": {
+      "phi_pair_s_0": {
+        "expression": "-9*f_s*a_s/Sqrt(2*nc)*z*(1-z)*t",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pair_s_s": {
+        "expression": "f_s/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pair_s_t": {
+        "expression": "-f_s*t/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_S.cq",
+      "projector_record": "kplus_kminus_f980_ddbar_S",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "d"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "d"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Whole-model coordinate substitution only; source B1/B3/aS are unchanged.",
+        "Strong line shape and CG are each applied once."
+      ]
+    },
+    "pair_charge_channel": {
+      "label": "kplus_kminus",
+      "pair": "kk",
+      "wave": "S",
+      "daughters": [
+        "K+",
+        "K-"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_reference",
+      "factor_included_in_form_factors": true,
+      "model": "f980_kk"
+    },
+    "s_wave": {
+      "model": "f980_kk",
+      "real_coordinates": [
+        "z",
+        "omega"
+      ],
+      "threshold_expression": "2*m_k"
+    },
+    "notes": [
+      "CG is in projector only. No numerical_conversion or runtime moment sign changes.",
+      "f980_pipi and f980_kk have independently selected complex coefficients."
+    ]
+  },
+  {
+    "name": "kplus_kminus_f980_ssbar_S",
+    "source": "10.1140/epjc/s10052-024-13087-9",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "omega"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "omega >= sum of physical daughter masses; omega > 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_f": {
+        "value": 0.99,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "user_programs"
+      },
+      "g_pi": {
+        "value": 0.167,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided"
+      },
+      "g_ratio": {
+        "value": 3.47,
+        "unit": "1",
+        "uncertainty_status": "not_provided"
+      },
+      "alpha": {
+        "value": 2.0,
+        "unit": "GeV**-2",
+        "error_plus": 0.25,
+        "error_minus": 0.25,
+        "source": "EPJC83_974_and_PRD105_093001"
+      },
+      "m_pi": {
+        "value": 0.14,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_pi0": {
+        "value": 0.135,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_k": {
+        "value": 0.494,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "m_k0": {
+        "value": 0.498,
+        "unit": "GeV",
+        "uncertainty_status": "not_provided",
+        "source": "plugin_mass_input"
+      },
+      "c_kk": {
+        "value": 0.12,
+        "unit": "1",
+        "uncertainty_status": "not_provided",
+        "source": "B0_f0_KK_rho0_pipi"
+      },
+      "a_s": {
+        "value": 0.8,
+        "unit": "1",
+        "error_plus": 0.16,
+        "error_minus": 0.16,
+        "source": "EPJC84_754_B5"
+      }
+    },
+    "auxiliary": {
+      "t": "2*z-1",
+      "c1": "3*t",
+      "c3": "5*t*(7*t**2-3)/2"
+    },
+    "derived": {
+      "f_s": {
+        "kind": "s_wave_form_factor",
+        "model": "f980_kk",
+        "recipe": {
+          "auxiliary": {
+            "s": "omega**2",
+            "rho_pi": "(2*CSqrt(1-4*m_pi**2/s)+CSqrt(1-4*m_pi0**2/s))/3",
+            "rho_k": "(CSqrt(1-4*m_k**2/s)+CSqrt(1-4*m_k0**2/s))/2",
+            "damping_squared": "Exp(-alpha*Abs(s-4*m_k**2)/2)",
+            "line": "m_f**2/(m_f**2-s-I*m_f*g_pi*(rho_pi+g_ratio*rho_k*damping_squared))"
+          },
+          "expression": "line/(1-I*c_kk)"
+        }
+      }
+    },
+    "distributions": {
+      "phi_pair_s_0": {
+        "expression": "-9*f_s*a_s/Sqrt(2*nc)*z*(1-z)*t",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pair_s_s": {
+        "expression": "f_s/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pair_s_t": {
+        "expression": "-f_s*t/(2*Sqrt(2*nc))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_S.cq",
+      "projector_record": "kplus_kminus_f980_ssbar_S",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "s"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "s"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Whole-model coordinate substitution only; source B1/B3/aS are unchanged.",
+        "Strong line shape and CG are each applied once."
+      ]
+    },
+    "pair_charge_channel": {
+      "label": "kplus_kminus",
+      "pair": "kk",
+      "wave": "S",
+      "daughters": [
+        "K+",
+        "K-"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_reference",
+      "factor_included_in_form_factors": true,
+      "model": "f980_kk"
+    },
+    "s_wave": {
+      "model": "f980_kk",
+      "real_coordinates": [
+        "z",
+        "omega"
+      ],
+      "threshold_expression": "2*m_k"
+    },
+    "notes": [
+      "CG is in projector only. No numerical_conversion or runtime moment sign changes.",
+      "f980_pipi and f980_kk have independently selected complex coefficients."
+    ]
+  }
+]

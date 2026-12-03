@@ -1,0 +1,90 @@
+task:
+  name: B_to_K_Fplus_F0_FT_LO
+  description:
+    process:
+      initial: B
+      finals:
+      - id: final1
+        name: K_minus
+    observable: B- to K- current form factors Fplus, F0, FT at q2=0 GeV^2; declared
+      leading-power approximation
+  task_mode: standard
+  matrix_element:
+    definition: <K|J_Gamma|B>
+    coefficient_policy: library
+    insertion_factor: '1'
+interaction:
+  kind: operator
+  names:
+  - vector_current
+  - tensor_current
+kinematics:
+  coordinates: light_cone
+  component_order:
+  - plus
+  - minus
+  - x
+  - y
+  states:
+  - state: initial
+    momentum: p
+    partons:
+    - constituent: anti_u
+      momentum: spectator
+      components:
+      - m*x1/Sqrt(2)
+      - 0
+      - k1x
+      - k1y
+    - constituent: b
+      momentum: active
+      components:
+      - m*(1-x1)/Sqrt(2)
+      - m/Sqrt(2)
+      - -k1x
+      - -k1y
+    lcda_symbols:
+      m_b: m
+  - state: final1
+    momentum: p_prime
+    partons:
+    - constituent: anti_u
+      momentum: spectator_prime
+      components:
+      - 0
+      - m*eta*x2/Sqrt(2)
+      - k2x
+      - k2y
+    - constituent: s
+      momentum: active_prime
+      components:
+      - 0
+      - m*eta*(1-x2)/Sqrt(2)
+      - -k2x
+      - -k2y
+  vectors:
+  - id: q
+    expression: p-p_prime
+calculation:
+  gs_power: 2
+  loops: 0
+  order: LO
+  twists:
+  - 2
+  - 3
+  - twist-unclassified
+  approximations:
+  - 'numerator: k1x=0,k1y=0,k2x=0,k2y=0; numerator: m_b=m,m_s=0; numerator: x1=0;
+    denominator: m_b=m,m_s=0'
+output:
+  items:
+  - coefficients
+  - convolution_formula
+  - numerical_result
+  numeric_parameters:
+    symbols:
+      m: 5.28
+      m0_k: 1.6
+      eta: 1.0
+      r: 0.09356060606060605
+      epsilon: 0

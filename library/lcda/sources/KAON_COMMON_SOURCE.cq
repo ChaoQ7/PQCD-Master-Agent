@@ -1,0 +1,1445 @@
+[
+  {
+    "id": "K_quark_reference_20261119",
+    "status": "user_confirmed_sign_alignment",
+    "reference": {
+      "quark": "s",
+      "antiquark": "u",
+      "fraction_owner": "s",
+      "expansion_variable": "2*x-1"
+    },
+    "sign_evidence": "User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate.",
+    "source_moment_orders": {
+      "a1": 1,
+      "a2": 2,
+      "a4": 4
+    },
+    "source_alignment_factors": {},
+    "model": {
+      "name": "K",
+      "source": "10.1140/epjc/s10052-025-14130-z; single-pseudoscalar scalar DAs and moments; original field and projector conventions retained",
+      "scale": {
+        "value": 1,
+        "unit": "GeV",
+        "evolution": "none",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 4,
+          "equations": [
+            "16"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "qualification": "The text accompanying (16) specifies 1 GeV. Kaon twist-3 moments are quoted from Ref. [48], not fitted in Ref. [22]."
+      },
+      "variables": [
+        "x"
+      ],
+      "domain": [
+        "0 < x < 1"
+      ],
+      "parameters": {
+        "nc": {
+          "value": 3,
+          "unit": "1"
+        },
+        "f_k": {
+          "value": 0.16,
+          "unit": "GeV"
+        },
+        "m_k": {
+          "value": 0.494,
+          "unit": "GeV"
+        },
+        "m0_k": {
+          "value": 1.6,
+          "unit": "GeV"
+        },
+        "a1": {
+          "value": 0.33,
+          "unit": "1",
+          "error_plus": 0.08,
+          "error_minus": 0.08,
+          "source": "10.1140/epjc/s10052-025-14130-z",
+          "source_reference": {
+            "doi": "10.1140/epjc/s10052-025-14130-z",
+            "file": "sources/EPJC85-444(2025).pdf",
+            "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+            "page": 4,
+            "equations": [
+              "16"
+            ],
+            "updated_at": "2026-11-19"
+          }
+        },
+        "a2": {
+          "value": 0.28,
+          "unit": "1",
+          "error_plus": 0.1,
+          "error_minus": 0.1,
+          "source": "10.1140/epjc/s10052-025-14130-z",
+          "source_reference": {
+            "doi": "10.1140/epjc/s10052-025-14130-z",
+            "file": "sources/EPJC85-444(2025).pdf",
+            "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+            "page": 4,
+            "equations": [
+              "16"
+            ],
+            "updated_at": "2026-11-19"
+          }
+        },
+        "a4": {
+          "value": -0.4,
+          "unit": "1",
+          "error_plus": 0.07,
+          "error_minus": 0.07,
+          "source": "10.1140/epjc/s10052-025-14130-z",
+          "source_reference": {
+            "doi": "10.1140/epjc/s10052-025-14130-z",
+            "file": "sources/EPJC85-444(2025).pdf",
+            "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+            "page": 4,
+            "equations": [
+              "16"
+            ],
+            "updated_at": "2026-11-19"
+          }
+        },
+        "cp": {
+          "value": 0.24,
+          "unit": "1",
+          "error_plus": null,
+          "error_minus": null,
+          "source": "10.1140/epjc/s10052-025-14130-z",
+          "source_reference": {
+            "doi": "10.1140/epjc/s10052-025-14130-z",
+            "file": "sources/EPJC85-444(2025).pdf",
+            "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+            "page": 4,
+            "equations": [
+              "16"
+            ],
+            "updated_at": "2026-11-19"
+          },
+          "source_symbol": "a_2P"
+        },
+        "ct": {
+          "value": 0.35,
+          "unit": "1",
+          "error_plus": null,
+          "error_minus": null,
+          "source": "10.1140/epjc/s10052-025-14130-z",
+          "source_reference": {
+            "doi": "10.1140/epjc/s10052-025-14130-z",
+            "file": "sources/EPJC85-444(2025).pdf",
+            "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+            "page": 4,
+            "equations": [
+              "16"
+            ],
+            "updated_at": "2026-11-19"
+          },
+          "source_symbol": "a_2T"
+        }
+      },
+      "auxiliary": {
+        "t": "2*x-1",
+        "c1_half": "t",
+        "c2_half": "(3*t**2-1)/2",
+        "c3_half": "(5*t**3-3*t)/2",
+        "c1_threehalf": "3*t",
+        "c2_threehalf": "3*(5*t**2-1)/2",
+        "c4_threehalf": "15*(1-14*t**2+21*t**4)/8"
+      },
+      "derived": {},
+      "distributions": {
+        "phi_k_a": {
+          "expression": "3*f_k/Sqrt(6)*x*(1-x)*(1+a1*c1_threehalf+a2*c2_threehalf+a4*c4_threehalf)",
+          "unit": "GeV",
+          "twist": 2
+        },
+        "phi_k_p": {
+          "expression": "f_k/(2*Sqrt(6))*(1+cp*c2_half)",
+          "unit": "GeV",
+          "twist": 3
+        },
+        "phi_k_t": {
+          "expression": "-f_k/(2*Sqrt(6))*(c1_half+ct*c3_half)",
+          "unit": "GeV",
+          "twist": 3,
+          "argument_review": {
+            "printed_expression": "-f_K/(2*sqrt(6))*(C1_half(x)+a_2T_K*C3_half(x))",
+            "surrounding_argument": "2*x-1",
+            "selection": "2x-1",
+            "source_reference": {
+              "doi": "10.1140/epjc/s10052-025-14130-z",
+              "file": "sources/EPJC85-444(2025).pdf",
+              "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+              "page": 4,
+              "equations": [
+                "15"
+              ],
+              "updated_at": "2026-11-19"
+            },
+            "reason": "The article prints x only for the kaon tensor DA, whereas neighboring DAs use 2x-1; this is a source ambiguity, not an extraction error.",
+            "resolution": "User confirms interpretation as a typographical omission of 2*x-1."
+          }
+        }
+      },
+      "notes": [
+        "2026-11-19: scalar DAs use EPJC85:444 (2025) (15), and its rounded moments with errors from (16), at 1 GeV. cp=a_2P and ct=a_2T. No 1-2*x twist-2 argument from the superseded note is used.",
+        "The paper does not explicitly set f_pi, f_K or the chiral masses m0_pi/m0_k numerically; retain the prior independent inputs. In particular m0_k=1.6 GeV is not replaced by the superseded note value 1.9 GeV."
+      ],
+      "argument_convention": {
+        "schema": "pqcd.nlcda_arguments.v1",
+        "projector_file": "LCDA.cq",
+        "projector_record": "K",
+        "field_fractions": [
+          {
+            "field_slot": "f1",
+            "expression": "x",
+            "parton": "quark",
+            "flavor": "q2"
+          },
+          {
+            "field_slot": "f2",
+            "expression": "1 - x",
+            "parton": "antiquark",
+            "flavor": "q1"
+          }
+        ],
+        "charge_conjugation_same_slots": {
+          "x": "x"
+        },
+        "complex_conjugate_under_C": false,
+        "definition_status": "explicit_library_argument_binding",
+        "notes": [
+          "Single-meson scalar model, parameters and errors use the supplied 1.0.2 record.",
+          "Field-slot fractions and projector bindings are retained.",
+          "Explicit charge-state source-moment conversion and complete argument binding remain separate."
+        ],
+        "fraction_reflection": {
+          "phi_k_a": {
+            "argument_substitution": {
+              "x": "1 - x"
+            },
+            "exact_model_parity_with_parameters_fixed": null,
+            "evaluation": "substitute into the complete original model, including auxiliary functions",
+            "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+          },
+          "phi_k_p": {
+            "argument_substitution": {
+              "x": "1 - x"
+            },
+            "exact_model_parity_with_parameters_fixed": 1,
+            "evaluation": "substitute into the complete original model, including auxiliary functions",
+            "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+          },
+          "phi_k_t": {
+            "argument_substitution": {
+              "x": "1 - x"
+            },
+            "exact_model_parity_with_parameters_fixed": -1,
+            "evaluation": "substitute into the complete original model, including auxiliary functions",
+            "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+          }
+        },
+        "model_orientation": {
+          "fraction": "Original outgoing-quark x field chart retained.",
+          "polynomial_argument": "t=2*x-1, explicitly printed in (15).",
+          "source": "10.1140/epjc/s10052-025-14130-z",
+          "qualification": "Kaon tensor argument is separately tracked under argument_review."
+        }
+      },
+      "parameter_update": {
+        "doi": "10.1140/epjc/s10052-025-14130-z",
+        "file": "sources/EPJC85-444(2025).pdf",
+        "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+        "page": 4,
+        "equations": [
+          "13",
+          "14",
+          "15",
+          "16"
+        ],
+        "updated_at": "2026-11-19",
+        "scope": "single-pseudoscalar scalar DAs and moments; original field and projector conventions retained",
+        "previous_model_source": "B-Ktest numerical script, fphiA/fphiP/fphiT"
+      }
+    },
+    "projector": {
+      "name": "K",
+      "type": "light meson",
+      "state": "final",
+      "normalization": "-I / Sqrt(6)",
+      "twist-2": [
+        "GA(5) * GS(p) * phi_k_a"
+      ],
+      "twist-3": [
+        "GA(5) * m0_k * phi_k_p",
+        "m0_k * GA(5) * (GS(n) * GS(v) - Identity4) * phi_k_t"
+      ],
+      "source": "10.1103/PhysRevD.76.074018",
+      "matrix_element": {
+        "relation": "open_equals_delta_times_cq",
+        "prefactor": "1",
+        "colors": 3,
+        "orientation": "meson_to_vacuum",
+        "operator_latex": "\\langle H(P)|\\bar q2_{beta}^{b}(y)q1_{alpha}^{a}(0)|0\\rangle",
+        "positions_latex": [
+          "y",
+          "0"
+        ],
+        "row_index": "alpha",
+        "column_index": "beta",
+        "definition_status": "matched_source_basis",
+        "references": [
+          {
+            "doi": "10.1103/PhysRevD.76.074018",
+            "equations": [
+              "(17)-(21)"
+            ],
+            "pdf_pages": [
+              5,
+              6
+            ]
+          }
+        ],
+        "notes": [
+          "Q_CQ includes the existing normalization and every stored twist term. In momentum space W^{ab}_{row,column}=delta^{ab} Q_CQ[row,column].",
+          "Color is suppressed in the cited meson equations; the explicit delta is the library color completion, with no new normalization.",
+          "Use Nc=3 for fixed sqrt(6) projectors; do not multiply another 1/Nc, decay constant or fermion reorder sign.",
+          "Field order and matrix row/column order are independent; use the declared Fourier phase.",
+          "Gauge links are implicit; this metadata does not introduce Wilson-line emission graphs."
+        ]
+      },
+      "field_convention": {
+        "schema": "pqcd.lcda_fields.v1",
+        "fields": [
+          {
+            "slot": "f1",
+            "field": "bar_q",
+            "flavor": "q2",
+            "spinor_index": "beta",
+            "color_index": "b",
+            "position": "y",
+            "external_parton": "quark"
+          },
+          {
+            "slot": "f2",
+            "field": "q",
+            "flavor": "q1",
+            "spinor_index": "alpha",
+            "color_index": "a",
+            "position": "0",
+            "external_parton": "antiquark"
+          }
+        ],
+        "tensor_index_order": [
+          "beta",
+          "alpha"
+        ],
+        "definition_status": "matched_source_basis",
+        "references": [
+          {
+            "doi": "10.1103/PhysRevD.76.074018",
+            "equations": [
+              "(17)-(21)"
+            ],
+            "pdf_pages": [
+              5,
+              6
+            ]
+          }
+        ],
+        "notes": [
+          "Fields are listed in operator order, not automatically in matrix multiplication order.",
+          "For an initial ket, q annihilates a quark and bar_q annihilates an antiquark. For an outgoing bra, q creates an antiquark and bar_q creates a quark.",
+          "Generic flavor symbols require explicit charge/flavor binding; the library name alone does not choose a charge state."
+        ]
+      },
+      "momentum_fractions": {
+        "variables": [
+          "x"
+        ],
+        "field_fractions": [
+          {
+            "field_slot": "f1",
+            "expression": "x",
+            "parton": "quark",
+            "flavor": "q2"
+          },
+          {
+            "field_slot": "f2",
+            "expression": "1 - x",
+            "parton": "antiquark",
+            "flavor": "q1"
+          }
+        ],
+        "domain": [
+          "0 < x < 1"
+        ],
+        "fourier": {
+          "coordinate_from_momentum_sign": 1,
+          "phase_latex": "e^{+i\\sum_j k_j\\cdot y_j}",
+          "momentum_latex": "k_j longitudinal = x_j P; field positions are not reordered",
+          "transverse_convention": "b is conjugate to the declared relative transverse momentum; the run declares its transverse Fourier measure",
+          "bilocal_latex": "W(y,0)=\\int_0^1 dx\\,e^{+ixP\\cdot y}\\,\\delta_{ab}Q_{CQ}(x)"
+        },
+        "charge_conjugation_same_slots": {
+          "x": "x"
+        },
+        "notes": [
+          "Fractions belong to physical external partons attached to field slots, not to numeric suffixes of Dirac indices.",
+          "C changes q to anti_q at the same position and momentum; it does not itself replace a momentum fraction by its complement."
+        ],
+        "reanchor_exchange": {
+          "operation": "exchange the two field roles AND translate the bilocal back to (y,0)",
+          "fraction_substitution": {
+            "x": "1 - x"
+          },
+          "relative_transverse_map": "kappa_perp -> -kappa_perp; its Fourier-conjugate b_perp -> -b_perp (radial magnitudes unchanged)",
+          "phase_latex": "W(y,0)=e^{+iP\\cdot y}W(0,-y)",
+          "notes": [
+            "This is an optional change of chart, not an extra operation to apply after a field-preserving C map.",
+            "Swap the matrix endpoints and their color/spinor indices consistently. Count the fermion reorder sign exactly once."
+          ]
+        }
+      },
+      "charge_conjugation": {
+        "operation": "unitary_charge_conjugation",
+        "complex_conjugate_scalars": false,
+        "dirac_matrix": "C = I * gamma(2) * gamma(0)",
+        "identities": [
+          "C.T = -C",
+          "C_inverse = -C",
+          "C * gamma(mu).T * C_inverse = -gamma(mu)",
+          "C * gamma5.T * C_inverse = gamma5"
+        ],
+        "field_laws_latex": [
+          "U_C q_alpha U_C^{-1}=C_{alpha beta} bar_q_beta",
+          "U_C bar_q_alpha U_C^{-1}=-q_beta (C^{-1})_{beta alpha}"
+        ],
+        "field_maps": [
+          {
+            "slot": "f1",
+            "target_field": "q",
+            "target_parton": "antiquark",
+            "flavor": "q2",
+            "position": "y",
+            "color_index": "b",
+            "forward_spinor_matrix": "-(C_inverse).T",
+            "inverse_spinor_matrix": "-C.T"
+          },
+          {
+            "slot": "f2",
+            "target_field": "bar_q",
+            "target_parton": "quark",
+            "flavor": "q1",
+            "position": "0",
+            "color_index": "a",
+            "forward_spinor_matrix": "C",
+            "inverse_spinor_matrix": "C_inverse"
+          }
+        ],
+        "field_permutation": [
+          0,
+          1
+        ],
+        "momentum_map": "identity at fixed field slots, including relative transverse momenta",
+        "state_law_latex": "U_C|H>=eta_H|Hc>; eta_H*eta_Hc=1",
+        "state_phase": {
+          "kind": "paired_state_convention",
+          "value": "1"
+        },
+        "tensor_map_latex": "W_Hc=eta_H [tensor_product_j S_j^(-1)] W_H",
+        "tensor_index_rule": "S_j maps the original field index to its conjugate-field index. Inverse matrices act separately on each tensor slot; retain the declared index order.",
+        "explicit_partner_record": null,
+        "dirac_transpose": {
+          "operation": "C * D.T * C_inverse",
+          "scalar_arguments": "fixed",
+          "source_status": "derived_clifford_identity_not_an_extra_physical_phase",
+          "conditions": [
+            "metric (+,-,-,-)",
+            "polarization dot momentum = 0",
+            "n dot v = 1 for the light-pseudoscalar tensor term",
+            "all polarization/reference vectors held fixed; daughter exchange is separate"
+          ],
+          "terms": [
+            {
+              "twist": "twist-2",
+              "term_index": 0,
+              "sign": 1
+            },
+            {
+              "twist": "twist-3",
+              "term_index": 0,
+              "sign": 1
+            },
+            {
+              "twist": "twist-3",
+              "term_index": 1,
+              "sign": -1
+            }
+          ]
+        },
+        "hermitian_conjugation": {
+          "distinct_operation": true,
+          "rule": "Reverses bra/ket and operator order and conjugates scalar coefficients; include gamma0 and fermion ordering as appropriate. It is not U_C.",
+          "strong_phases": "Unitary C leaves time-like F_parallel,F_perp complex phases unchanged. A bra/ket Hermitian conjugation must be derived separately."
+        },
+        "definition_status": "source_field_definitions_plus_declared_C_convention",
+        "references": [
+          {
+            "doi": "10.1103/PhysRevD.76.074018",
+            "equations": [
+              "(17)-(21)"
+            ],
+            "pdf_pages": [
+              5,
+              6
+            ]
+          }
+        ],
+        "notes": [
+          "First perform the field-preserving tensor map. No field interchange or x->1-x occurs in that representation.",
+          "A reordered canonical bilocal may instead be represented using C*D.T*C_inverse, the state phase and the declared coordinate/fraction reanchoring. These are alternative representations of the same C operation, not independent signs to multiply.",
+          "Do not also insert scalar reflection parity after evaluating a DA at the reflected argument. Do not also flip an odd Gegenbauer moment after substituting x->1-x.",
+          "For unequal flavors, complementing the argument also changes which flavor owns it. Never assume a universal even/odd DA.",
+          "Baryon C acts on all three spinor slots and converts the external spinor. Preserve the epsilon order; a later slot permutation carries its own color and fermion signs.",
+          "The reference DOI gives the original projector; generic C laws and chosen partner phases here are library conventions, not claimed verbatim quotations from those papers.",
+          "X-amplitude binds two-field CQ slots, solves the declared fraction ownership and applies fixed-slot C matrices and state phases when needed. Explicit baryon/antibaryon records retain their existing indexed tensors; their external-spinor conversion is not replaced by a two-index meson rule."
+        ]
+      },
+      "reference_vectors": {
+        "kind": "lightlike_dual_pair",
+        "along": "n",
+        "opposite": "v",
+        "normalization": "SP(n,v)=1",
+        "source": "library/lcda/sources/sign.pdf p.1 Eq.(8): n along meson momentum, v opposite"
+      }
+    }
+  },
+  {
+    "id": "Kstar_L_quark_reference_20261119",
+    "status": "user_confirmed_sign_alignment",
+    "reference": {
+      "quark": "s",
+      "antiquark": "u",
+      "fraction_owner": "s",
+      "expansion_variable": "2*x-1"
+    },
+    "sign_evidence": "User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate.",
+    "source_moment_orders": {
+      "a1l": 1,
+      "a1t": 1,
+      "a2l": 2,
+      "a2t": 2
+    },
+    "source_alignment_factors": {},
+    "model": {
+      "name": "Kstar_L",
+      "source": "10.1140/epjc/s10052-025-14130-z; single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+      "scale": {
+        "value": 1,
+        "unit": "GeV",
+        "evolution": "none"
+      },
+      "variables": [
+        "x"
+      ],
+      "domain": [
+        "0 < x < 1"
+      ],
+      "parameters": {
+        "nc": {
+          "value": 3,
+          "unit": "1"
+        },
+        "f_kstar": {
+          "value": 0.217,
+          "unit": "GeV",
+          "error_plus": 0.005,
+          "error_minus": 0.005,
+          "source": "10.1140/epjc/s10052-025-14130-z",
+          "source_reference": {
+            "doi": "10.1140/epjc/s10052-025-14130-z",
+            "file": "sources/EPJC85-444(2025).pdf",
+            "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+            "page": 6,
+            "equations": [
+              "51"
+            ],
+            "updated_at": "2026-11-19"
+          },
+          "uncertainty_source": {
+            "kind": "user_provided_screenshot",
+            "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+            "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+            "date": "2026-11-19",
+            "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+          }
+        },
+        "f_kstar_t": {
+          "value": 0.185,
+          "unit": "GeV",
+          "error_plus": 0.01,
+          "error_minus": 0.01,
+          "source": "10.1140/epjc/s10052-025-14130-z",
+          "source_reference": {
+            "doi": "10.1140/epjc/s10052-025-14130-z",
+            "file": "sources/EPJC85-444(2025).pdf",
+            "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+            "page": 6,
+            "equations": [
+              "51"
+            ],
+            "updated_at": "2026-11-19"
+          },
+          "uncertainty_source": {
+            "kind": "user_provided_screenshot",
+            "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+            "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+            "date": "2026-11-19",
+            "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+          }
+        },
+        "a1l": {
+          "value": 0.03,
+          "unit": "1",
+          "error_plus": 0.02,
+          "error_minus": 0.02
+        },
+        "a2l": {
+          "value": 0.11,
+          "unit": "1",
+          "error_plus": 0.09,
+          "error_minus": 0.09
+        },
+        "a1t": {
+          "value": 0.04,
+          "unit": "1",
+          "error_plus": 0.03,
+          "error_minus": 0.03
+        },
+        "a2t": {
+          "value": 0.1,
+          "unit": "1",
+          "error_plus": 0.08,
+          "error_minus": 0.08
+        },
+        "m_kstar": {
+          "value": 0.896,
+          "unit": "GeV",
+          "source": "PDG"
+        }
+      },
+      "auxiliary": {
+        "t": "2 * x - 1",
+        "c1_half": "t",
+        "c2_half": "(3 * t**2 - 1) / 2",
+        "c3_half": "(5 * t**3 - 3 * t) / 2",
+        "c1_threehalf": "3 * t",
+        "c2_threehalf": "3 * (5 * t**2 - 1) / 2"
+      },
+      "derived": {},
+      "distributions": {
+        "phi_kstar": {
+          "expression": "3 * f_kstar / Sqrt(6) * x * (1 - x) * (1 + a1l * c1_threehalf + a2l * c2_threehalf)",
+          "unit": "GeV",
+          "twist": 2
+        },
+        "phi_kstar_t": {
+          "expression": "3 * f_kstar_t / (2 * Sqrt(6)) * t**2",
+          "unit": "GeV",
+          "twist": 3
+        },
+        "phi_kstar_s": {
+          "expression": "-3 * f_kstar_t / (2 * Sqrt(6)) * t",
+          "unit": "GeV",
+          "twist": 3
+        }
+      },
+      "notes": [
+        "2026-11-19: decay constants use EPJC85:444 (2025) (51), without an uncertainty specified there. Single-vector Gegenbauer moments are not provided in this article and are unchanged. Fitted two-meson moments from Tables 1/5 are not single-vector inputs.",
+        "2026-11-19: User requests symmetric errors f_Kstar=0.217 +/- 0.005 GeV and f_Kstar_T=0.185 +/- 0.010 GeV from the supplied screenshot. Central values retain their EPJC85:444 (2025) source; the added errors are separately attributed to the user screenshot, not Eq. (51)."
+      ],
+      "argument_convention": {
+        "schema": "pqcd.nlcda_arguments.v1",
+        "projector_file": "LCDA.cq",
+        "projector_record": "Kstar_L",
+        "field_fractions": [
+          {
+            "field_slot": "f1",
+            "expression": "x",
+            "parton": "quark",
+            "flavor": "q2"
+          },
+          {
+            "field_slot": "f2",
+            "expression": "1 - x",
+            "parton": "antiquark",
+            "flavor": "q1"
+          }
+        ],
+        "charge_conjugation_same_slots": {
+          "x": "x"
+        },
+        "complex_conjugate_under_C": false,
+        "definition_status": "explicit_library_argument_binding",
+        "notes": [
+          "Single-meson scalar model, parameters and errors use the supplied 1.0.2 record.",
+          "Field-slot fractions and projector bindings are retained.",
+          "Explicit charge-state source-moment conversion and complete argument binding remain separate."
+        ],
+        "fraction_reflection": {
+          "phi_kstar": {
+            "argument_substitution": {
+              "x": "1 - x"
+            },
+            "exact_model_parity_with_parameters_fixed": null,
+            "evaluation": "substitute into the complete original model, including auxiliary functions",
+            "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+          },
+          "phi_kstar_t": {
+            "argument_substitution": {
+              "x": "1 - x"
+            },
+            "exact_model_parity_with_parameters_fixed": 1,
+            "evaluation": "substitute into the complete original model, including auxiliary functions",
+            "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+          },
+          "phi_kstar_s": {
+            "argument_substitution": {
+              "x": "1 - x"
+            },
+            "exact_model_parity_with_parameters_fixed": -1,
+            "evaluation": "substitute into the complete original model, including auxiliary functions",
+            "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+          }
+        }
+      },
+      "parameter_update": {
+        "doi": "10.1140/epjc/s10052-025-14130-z",
+        "file": "sources/EPJC85-444(2025).pdf",
+        "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+        "page": 6,
+        "equations": [
+          "51"
+        ],
+        "updated_at": "2026-11-19",
+        "scope": "single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+        "previous_model_source": "10.1103/PhysRevD.76.074018"
+      }
+    },
+    "projector": {
+      "name": "Kstar_L",
+      "type": "light vector meson",
+      "state": "final",
+      "normalization": "1 / Sqrt(6)",
+      "twist-2": [
+        "m_kstar * GS(eps_l_star) * phi_kstar"
+      ],
+      "twist-3": [
+        "GS(eps_l_star) * GS(p) * phi_kstar_t",
+        "m_kstar * Identity4 * phi_kstar_s"
+      ],
+      "source": "10.1103/PhysRevD.76.074018",
+      "matrix_element": {
+        "relation": "open_equals_delta_times_cq",
+        "prefactor": "1",
+        "colors": 3,
+        "orientation": "meson_to_vacuum",
+        "operator_latex": "\\langle H(P)|\\bar q2_{beta}^{b}(y)q1_{alpha}^{a}(0)|0\\rangle",
+        "positions_latex": [
+          "y",
+          "0"
+        ],
+        "row_index": "alpha",
+        "column_index": "beta",
+        "definition_status": "matched_source_basis",
+        "references": [
+          {
+            "doi": "10.1103/PhysRevD.76.074018",
+            "equations": [
+              "(35)",
+              "(36)"
+            ],
+            "pdf_pages": [
+              7
+            ]
+          }
+        ],
+        "notes": [
+          "Q_CQ includes the existing normalization and every stored twist term. In momentum space W^{ab}_{row,column}=delta^{ab} Q_CQ[row,column].",
+          "Color is suppressed in the cited meson equations; the explicit delta is the library color completion, with no new normalization.",
+          "Use Nc=3 for fixed sqrt(6) projectors; do not multiply another 1/Nc, decay constant or fermion reorder sign.",
+          "Field order and matrix row/column order are independent; use the declared Fourier phase.",
+          "Gauge links are implicit; this metadata does not introduce Wilson-line emission graphs."
+        ]
+      },
+      "field_convention": {
+        "schema": "pqcd.lcda_fields.v1",
+        "fields": [
+          {
+            "slot": "f1",
+            "field": "bar_q",
+            "flavor": "q2",
+            "spinor_index": "beta",
+            "color_index": "b",
+            "position": "y",
+            "external_parton": "quark"
+          },
+          {
+            "slot": "f2",
+            "field": "q",
+            "flavor": "q1",
+            "spinor_index": "alpha",
+            "color_index": "a",
+            "position": "0",
+            "external_parton": "antiquark"
+          }
+        ],
+        "tensor_index_order": [
+          "beta",
+          "alpha"
+        ],
+        "definition_status": "matched_source_basis",
+        "references": [
+          {
+            "doi": "10.1103/PhysRevD.76.074018",
+            "equations": [
+              "(35)",
+              "(36)"
+            ],
+            "pdf_pages": [
+              7
+            ]
+          }
+        ],
+        "notes": [
+          "Fields are listed in operator order, not automatically in matrix multiplication order.",
+          "For an initial ket, q annihilates a quark and bar_q annihilates an antiquark. For an outgoing bra, q creates an antiquark and bar_q creates a quark.",
+          "Generic flavor symbols require explicit charge/flavor binding; the library name alone does not choose a charge state."
+        ]
+      },
+      "momentum_fractions": {
+        "variables": [
+          "x"
+        ],
+        "field_fractions": [
+          {
+            "field_slot": "f1",
+            "expression": "x",
+            "parton": "quark",
+            "flavor": "q2"
+          },
+          {
+            "field_slot": "f2",
+            "expression": "1 - x",
+            "parton": "antiquark",
+            "flavor": "q1"
+          }
+        ],
+        "domain": [
+          "0 < x < 1"
+        ],
+        "fourier": {
+          "coordinate_from_momentum_sign": 1,
+          "phase_latex": "e^{+i\\sum_j k_j\\cdot y_j}",
+          "momentum_latex": "k_j longitudinal = x_j P; field positions are not reordered",
+          "transverse_convention": "b is conjugate to the declared relative transverse momentum; the run declares its transverse Fourier measure",
+          "bilocal_latex": "W(y,0)=\\int_0^1 dx\\,e^{+ixP\\cdot y}\\,\\delta_{ab}Q_{CQ}(x)"
+        },
+        "charge_conjugation_same_slots": {
+          "x": "x"
+        },
+        "notes": [
+          "Fractions belong to physical external partons attached to field slots, not to numeric suffixes of Dirac indices.",
+          "C changes q to anti_q at the same position and momentum; it does not itself replace a momentum fraction by its complement."
+        ],
+        "reanchor_exchange": {
+          "operation": "exchange the two field roles AND translate the bilocal back to (y,0)",
+          "fraction_substitution": {
+            "x": "1 - x"
+          },
+          "relative_transverse_map": "kappa_perp -> -kappa_perp; its Fourier-conjugate b_perp -> -b_perp (radial magnitudes unchanged)",
+          "phase_latex": "W(y,0)=e^{+iP\\cdot y}W(0,-y)",
+          "notes": [
+            "This is an optional change of chart, not an extra operation to apply after a field-preserving C map.",
+            "Swap the matrix endpoints and their color/spinor indices consistently. Count the fermion reorder sign exactly once."
+          ]
+        }
+      },
+      "charge_conjugation": {
+        "operation": "unitary_charge_conjugation",
+        "complex_conjugate_scalars": false,
+        "dirac_matrix": "C = I * gamma(2) * gamma(0)",
+        "identities": [
+          "C.T = -C",
+          "C_inverse = -C",
+          "C * gamma(mu).T * C_inverse = -gamma(mu)",
+          "C * gamma5.T * C_inverse = gamma5"
+        ],
+        "field_laws_latex": [
+          "U_C q_alpha U_C^{-1}=C_{alpha beta} bar_q_beta",
+          "U_C bar_q_alpha U_C^{-1}=-q_beta (C^{-1})_{beta alpha}"
+        ],
+        "field_maps": [
+          {
+            "slot": "f1",
+            "target_field": "q",
+            "target_parton": "antiquark",
+            "flavor": "q2",
+            "position": "y",
+            "color_index": "b",
+            "forward_spinor_matrix": "-(C_inverse).T",
+            "inverse_spinor_matrix": "-C.T"
+          },
+          {
+            "slot": "f2",
+            "target_field": "bar_q",
+            "target_parton": "quark",
+            "flavor": "q1",
+            "position": "0",
+            "color_index": "a",
+            "forward_spinor_matrix": "C",
+            "inverse_spinor_matrix": "C_inverse"
+          }
+        ],
+        "field_permutation": [
+          0,
+          1
+        ],
+        "momentum_map": "identity at fixed field slots, including relative transverse momenta",
+        "state_law_latex": "U_C|H>=eta_H|Hc>; eta_H*eta_Hc=1",
+        "state_phase": {
+          "kind": "paired_state_convention",
+          "value": "1"
+        },
+        "tensor_map_latex": "W_Hc=eta_H [tensor_product_j S_j^(-1)] W_H",
+        "tensor_index_rule": "S_j maps the original field index to its conjugate-field index. Inverse matrices act separately on each tensor slot; retain the declared index order.",
+        "explicit_partner_record": null,
+        "dirac_transpose": {
+          "operation": "C * D.T * C_inverse",
+          "scalar_arguments": "fixed",
+          "source_status": "derived_clifford_identity_not_an_extra_physical_phase",
+          "conditions": [
+            "metric (+,-,-,-)",
+            "polarization dot momentum = 0",
+            "n dot v = 1 for the light-pseudoscalar tensor term",
+            "all polarization/reference vectors held fixed; daughter exchange is separate"
+          ],
+          "terms": [
+            {
+              "twist": "twist-2",
+              "term_index": 0,
+              "sign": -1
+            },
+            {
+              "twist": "twist-3",
+              "term_index": 0,
+              "sign": -1
+            },
+            {
+              "twist": "twist-3",
+              "term_index": 1,
+              "sign": 1
+            }
+          ]
+        },
+        "hermitian_conjugation": {
+          "distinct_operation": true,
+          "rule": "Reverses bra/ket and operator order and conjugates scalar coefficients; include gamma0 and fermion ordering as appropriate. It is not U_C.",
+          "strong_phases": "Unitary C leaves time-like F_parallel,F_perp complex phases unchanged. A bra/ket Hermitian conjugation must be derived separately."
+        },
+        "definition_status": "source_field_definitions_plus_declared_C_convention",
+        "references": [
+          {
+            "doi": "10.1103/PhysRevD.76.074018",
+            "equations": [
+              "(35)",
+              "(36)"
+            ],
+            "pdf_pages": [
+              7
+            ]
+          }
+        ],
+        "notes": [
+          "First perform the field-preserving tensor map. No field interchange or x->1-x occurs in that representation.",
+          "A reordered canonical bilocal may instead be represented using C*D.T*C_inverse, the state phase and the declared coordinate/fraction reanchoring. These are alternative representations of the same C operation, not independent signs to multiply.",
+          "Do not also insert scalar reflection parity after evaluating a DA at the reflected argument. Do not also flip an odd Gegenbauer moment after substituting x->1-x.",
+          "For unequal flavors, complementing the argument also changes which flavor owns it. Never assume a universal even/odd DA.",
+          "Baryon C acts on all three spinor slots and converts the external spinor. Preserve the epsilon order; a later slot permutation carries its own color and fermion signs.",
+          "The reference DOI gives the original projector; generic C laws and chosen partner phases here are library conventions, not claimed verbatim quotations from those papers.",
+          "X-amplitude binds two-field CQ slots, solves the declared fraction ownership and applies fixed-slot C matrices and state phases when needed. Explicit baryon/antibaryon records retain their existing indexed tensors; their external-spinor conversion is not replaced by a two-index meson rule."
+        ]
+      }
+    }
+  },
+  {
+    "id": "Kstar_T_quark_reference_20261119",
+    "status": "user_confirmed_sign_alignment",
+    "reference": {
+      "quark": "s",
+      "antiquark": "u",
+      "fraction_owner": "s",
+      "expansion_variable": "2*x-1"
+    },
+    "sign_evidence": "User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate.",
+    "source_moment_orders": {
+      "a1l": 1,
+      "a1t": 1,
+      "a2l": 2,
+      "a2t": 2
+    },
+    "source_alignment_factors": {},
+    "model": {
+      "name": "Kstar_T",
+      "source": "10.1140/epjc/s10052-025-14130-z; single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+      "scale": {
+        "value": 1,
+        "unit": "GeV",
+        "evolution": "none"
+      },
+      "variables": [
+        "x"
+      ],
+      "domain": [
+        "0 < x < 1"
+      ],
+      "parameters": {
+        "nc": {
+          "value": 3,
+          "unit": "1"
+        },
+        "f_kstar": {
+          "value": 0.217,
+          "unit": "GeV",
+          "error_plus": 0.005,
+          "error_minus": 0.005,
+          "source": "10.1140/epjc/s10052-025-14130-z",
+          "source_reference": {
+            "doi": "10.1140/epjc/s10052-025-14130-z",
+            "file": "sources/EPJC85-444(2025).pdf",
+            "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+            "page": 6,
+            "equations": [
+              "51"
+            ],
+            "updated_at": "2026-11-19"
+          },
+          "uncertainty_source": {
+            "kind": "user_provided_screenshot",
+            "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+            "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+            "date": "2026-11-19",
+            "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+          }
+        },
+        "f_kstar_t": {
+          "value": 0.185,
+          "unit": "GeV",
+          "error_plus": 0.01,
+          "error_minus": 0.01,
+          "source": "10.1140/epjc/s10052-025-14130-z",
+          "source_reference": {
+            "doi": "10.1140/epjc/s10052-025-14130-z",
+            "file": "sources/EPJC85-444(2025).pdf",
+            "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+            "page": 6,
+            "equations": [
+              "51"
+            ],
+            "updated_at": "2026-11-19"
+          },
+          "uncertainty_source": {
+            "kind": "user_provided_screenshot",
+            "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+            "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+            "date": "2026-11-19",
+            "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+          }
+        },
+        "a1l": {
+          "value": 0.03,
+          "unit": "1",
+          "error_plus": 0.02,
+          "error_minus": 0.02
+        },
+        "a2l": {
+          "value": 0.11,
+          "unit": "1",
+          "error_plus": 0.09,
+          "error_minus": 0.09
+        },
+        "a1t": {
+          "value": 0.04,
+          "unit": "1",
+          "error_plus": 0.03,
+          "error_minus": 0.03
+        },
+        "a2t": {
+          "value": 0.1,
+          "unit": "1",
+          "error_plus": 0.08,
+          "error_minus": 0.08
+        },
+        "m_kstar": {
+          "value": 0.896,
+          "unit": "GeV",
+          "source": "PDG"
+        }
+      },
+      "auxiliary": {
+        "t": "2 * x - 1",
+        "c1_half": "t",
+        "c2_half": "(3 * t**2 - 1) / 2",
+        "c3_half": "(5 * t**3 - 3 * t) / 2",
+        "c1_threehalf": "3 * t",
+        "c2_threehalf": "3 * (5 * t**2 - 1) / 2"
+      },
+      "derived": {},
+      "distributions": {
+        "phi_kstar_t": {
+          "expression": "3 * f_kstar_t / Sqrt(6) * x * (1 - x) * (1 + a1t * c1_threehalf + a2t * c2_threehalf)",
+          "unit": "GeV",
+          "twist": 2
+        },
+        "phi_kstar_v": {
+          "expression": "3 * f_kstar / (8 * Sqrt(6)) * (1 + t**2)",
+          "unit": "GeV",
+          "twist": 3
+        },
+        "phi_kstar_a": {
+          "expression": "-3 * f_kstar / (4 * Sqrt(6)) * t",
+          "unit": "GeV",
+          "twist": 3
+        }
+      },
+      "notes": [
+        "2026-11-19: decay constants use EPJC85:444 (2025) (51), without an uncertainty specified there. Single-vector Gegenbauer moments are not provided in this article and are unchanged. Fitted two-meson moments from Tables 1/5 are not single-vector inputs.",
+        "2026-11-19: User requests symmetric errors f_Kstar=0.217 +/- 0.005 GeV and f_Kstar_T=0.185 +/- 0.010 GeV from the supplied screenshot. Central values retain their EPJC85:444 (2025) source; the added errors are separately attributed to the user screenshot, not Eq. (51)."
+      ],
+      "argument_convention": {
+        "schema": "pqcd.nlcda_arguments.v1",
+        "projector_file": "LCDA.cq",
+        "projector_record": "Kstar_T",
+        "field_fractions": [
+          {
+            "field_slot": "f1",
+            "expression": "x",
+            "parton": "quark",
+            "flavor": "q2"
+          },
+          {
+            "field_slot": "f2",
+            "expression": "1 - x",
+            "parton": "antiquark",
+            "flavor": "q1"
+          }
+        ],
+        "charge_conjugation_same_slots": {
+          "x": "x"
+        },
+        "complex_conjugate_under_C": false,
+        "definition_status": "explicit_library_argument_binding",
+        "notes": [
+          "Single-meson scalar model, parameters and errors use the supplied 1.0.2 record.",
+          "Field-slot fractions and projector bindings are retained.",
+          "Explicit charge-state source-moment conversion and complete argument binding remain separate."
+        ],
+        "fraction_reflection": {
+          "phi_kstar_t": {
+            "argument_substitution": {
+              "x": "1 - x"
+            },
+            "exact_model_parity_with_parameters_fixed": null,
+            "evaluation": "substitute into the complete original model, including auxiliary functions",
+            "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+          },
+          "phi_kstar_v": {
+            "argument_substitution": {
+              "x": "1 - x"
+            },
+            "exact_model_parity_with_parameters_fixed": 1,
+            "evaluation": "substitute into the complete original model, including auxiliary functions",
+            "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+          },
+          "phi_kstar_a": {
+            "argument_substitution": {
+              "x": "1 - x"
+            },
+            "exact_model_parity_with_parameters_fixed": -1,
+            "evaluation": "substitute into the complete original model, including auxiliary functions",
+            "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+          }
+        }
+      },
+      "parameter_update": {
+        "doi": "10.1140/epjc/s10052-025-14130-z",
+        "file": "sources/EPJC85-444(2025).pdf",
+        "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+        "page": 6,
+        "equations": [
+          "51"
+        ],
+        "updated_at": "2026-11-19",
+        "scope": "single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+        "previous_model_source": "10.1103/PhysRevD.76.074018"
+      }
+    },
+    "projector": {
+      "name": "Kstar_T",
+      "type": "light vector meson",
+      "state": "final",
+      "normalization": "1 / Sqrt(6)",
+      "twist-2": [
+        "GS(eps_t_star) * GS(p) * phi_kstar_t"
+      ],
+      "twist-3": [
+        "m_kstar * GS(eps_t_star) * phi_kstar_v",
+        "I * m_kstar * epsilon_gamma5_gamma_epststar_n_v * phi_kstar_a"
+      ],
+      "source": "10.1103/PhysRevD.76.074018",
+      "definitions": {
+        "epsilon_gamma5_gamma_epststar_n_v": "GA(5) * EpsilonGamma(eps_t_star, n, v)"
+      },
+      "matrix_element": {
+        "relation": "open_equals_delta_times_cq",
+        "prefactor": "1",
+        "colors": 3,
+        "orientation": "meson_to_vacuum",
+        "operator_latex": "\\langle H(P)|\\bar q2_{beta}^{b}(y)q1_{alpha}^{a}(0)|0\\rangle",
+        "positions_latex": [
+          "y",
+          "0"
+        ],
+        "row_index": "alpha",
+        "column_index": "beta",
+        "definition_status": "matched_source_basis",
+        "references": [
+          {
+            "doi": "10.1103/PhysRevD.76.074018",
+            "equations": [
+              "(35)",
+              "(36)"
+            ],
+            "pdf_pages": [
+              7
+            ]
+          }
+        ],
+        "notes": [
+          "Q_CQ includes the existing normalization and every stored twist term. In momentum space W^{ab}_{row,column}=delta^{ab} Q_CQ[row,column].",
+          "Color is suppressed in the cited meson equations; the explicit delta is the library color completion, with no new normalization.",
+          "Use Nc=3 for fixed sqrt(6) projectors; do not multiply another 1/Nc, decay constant or fermion reorder sign.",
+          "Field order and matrix row/column order are independent; use the declared Fourier phase.",
+          "Gauge links are implicit; this metadata does not introduce Wilson-line emission graphs."
+        ]
+      },
+      "field_convention": {
+        "schema": "pqcd.lcda_fields.v1",
+        "fields": [
+          {
+            "slot": "f1",
+            "field": "bar_q",
+            "flavor": "q2",
+            "spinor_index": "beta",
+            "color_index": "b",
+            "position": "y",
+            "external_parton": "quark"
+          },
+          {
+            "slot": "f2",
+            "field": "q",
+            "flavor": "q1",
+            "spinor_index": "alpha",
+            "color_index": "a",
+            "position": "0",
+            "external_parton": "antiquark"
+          }
+        ],
+        "tensor_index_order": [
+          "beta",
+          "alpha"
+        ],
+        "definition_status": "matched_source_basis",
+        "references": [
+          {
+            "doi": "10.1103/PhysRevD.76.074018",
+            "equations": [
+              "(35)",
+              "(36)"
+            ],
+            "pdf_pages": [
+              7
+            ]
+          }
+        ],
+        "notes": [
+          "Fields are listed in operator order, not automatically in matrix multiplication order.",
+          "For an initial ket, q annihilates a quark and bar_q annihilates an antiquark. For an outgoing bra, q creates an antiquark and bar_q creates a quark.",
+          "Generic flavor symbols require explicit charge/flavor binding; the library name alone does not choose a charge state."
+        ]
+      },
+      "momentum_fractions": {
+        "variables": [
+          "x"
+        ],
+        "field_fractions": [
+          {
+            "field_slot": "f1",
+            "expression": "x",
+            "parton": "quark",
+            "flavor": "q2"
+          },
+          {
+            "field_slot": "f2",
+            "expression": "1 - x",
+            "parton": "antiquark",
+            "flavor": "q1"
+          }
+        ],
+        "domain": [
+          "0 < x < 1"
+        ],
+        "fourier": {
+          "coordinate_from_momentum_sign": 1,
+          "phase_latex": "e^{+i\\sum_j k_j\\cdot y_j}",
+          "momentum_latex": "k_j longitudinal = x_j P; field positions are not reordered",
+          "transverse_convention": "b is conjugate to the declared relative transverse momentum; the run declares its transverse Fourier measure",
+          "bilocal_latex": "W(y,0)=\\int_0^1 dx\\,e^{+ixP\\cdot y}\\,\\delta_{ab}Q_{CQ}(x)"
+        },
+        "charge_conjugation_same_slots": {
+          "x": "x"
+        },
+        "notes": [
+          "Fractions belong to physical external partons attached to field slots, not to numeric suffixes of Dirac indices.",
+          "C changes q to anti_q at the same position and momentum; it does not itself replace a momentum fraction by its complement."
+        ],
+        "reanchor_exchange": {
+          "operation": "exchange the two field roles AND translate the bilocal back to (y,0)",
+          "fraction_substitution": {
+            "x": "1 - x"
+          },
+          "relative_transverse_map": "kappa_perp -> -kappa_perp; its Fourier-conjugate b_perp -> -b_perp (radial magnitudes unchanged)",
+          "phase_latex": "W(y,0)=e^{+iP\\cdot y}W(0,-y)",
+          "notes": [
+            "This is an optional change of chart, not an extra operation to apply after a field-preserving C map.",
+            "Swap the matrix endpoints and their color/spinor indices consistently. Count the fermion reorder sign exactly once."
+          ]
+        }
+      },
+      "charge_conjugation": {
+        "operation": "unitary_charge_conjugation",
+        "complex_conjugate_scalars": false,
+        "dirac_matrix": "C = I * gamma(2) * gamma(0)",
+        "identities": [
+          "C.T = -C",
+          "C_inverse = -C",
+          "C * gamma(mu).T * C_inverse = -gamma(mu)",
+          "C * gamma5.T * C_inverse = gamma5"
+        ],
+        "field_laws_latex": [
+          "U_C q_alpha U_C^{-1}=C_{alpha beta} bar_q_beta",
+          "U_C bar_q_alpha U_C^{-1}=-q_beta (C^{-1})_{beta alpha}"
+        ],
+        "field_maps": [
+          {
+            "slot": "f1",
+            "target_field": "q",
+            "target_parton": "antiquark",
+            "flavor": "q2",
+            "position": "y",
+            "color_index": "b",
+            "forward_spinor_matrix": "-(C_inverse).T",
+            "inverse_spinor_matrix": "-C.T"
+          },
+          {
+            "slot": "f2",
+            "target_field": "bar_q",
+            "target_parton": "quark",
+            "flavor": "q1",
+            "position": "0",
+            "color_index": "a",
+            "forward_spinor_matrix": "C",
+            "inverse_spinor_matrix": "C_inverse"
+          }
+        ],
+        "field_permutation": [
+          0,
+          1
+        ],
+        "momentum_map": "identity at fixed field slots, including relative transverse momenta",
+        "state_law_latex": "U_C|H>=eta_H|Hc>; eta_H*eta_Hc=1",
+        "state_phase": {
+          "kind": "paired_state_convention",
+          "value": "1"
+        },
+        "tensor_map_latex": "W_Hc=eta_H [tensor_product_j S_j^(-1)] W_H",
+        "tensor_index_rule": "S_j maps the original field index to its conjugate-field index. Inverse matrices act separately on each tensor slot; retain the declared index order.",
+        "explicit_partner_record": null,
+        "dirac_transpose": {
+          "operation": "C * D.T * C_inverse",
+          "scalar_arguments": "fixed",
+          "source_status": "derived_clifford_identity_not_an_extra_physical_phase",
+          "conditions": [
+            "metric (+,-,-,-)",
+            "polarization dot momentum = 0",
+            "n dot v = 1 for the light-pseudoscalar tensor term",
+            "all polarization/reference vectors held fixed; daughter exchange is separate"
+          ],
+          "terms": [
+            {
+              "twist": "twist-2",
+              "term_index": 0,
+              "sign": -1
+            },
+            {
+              "twist": "twist-3",
+              "term_index": 0,
+              "sign": -1
+            },
+            {
+              "twist": "twist-3",
+              "term_index": 1,
+              "sign": 1
+            }
+          ]
+        },
+        "hermitian_conjugation": {
+          "distinct_operation": true,
+          "rule": "Reverses bra/ket and operator order and conjugates scalar coefficients; include gamma0 and fermion ordering as appropriate. It is not U_C.",
+          "strong_phases": "Unitary C leaves time-like F_parallel,F_perp complex phases unchanged. A bra/ket Hermitian conjugation must be derived separately."
+        },
+        "definition_status": "source_field_definitions_plus_declared_C_convention",
+        "references": [
+          {
+            "doi": "10.1103/PhysRevD.76.074018",
+            "equations": [
+              "(35)",
+              "(36)"
+            ],
+            "pdf_pages": [
+              7
+            ]
+          }
+        ],
+        "notes": [
+          "First perform the field-preserving tensor map. No field interchange or x->1-x occurs in that representation.",
+          "A reordered canonical bilocal may instead be represented using C*D.T*C_inverse, the state phase and the declared coordinate/fraction reanchoring. These are alternative representations of the same C operation, not independent signs to multiply.",
+          "Do not also insert scalar reflection parity after evaluating a DA at the reflected argument. Do not also flip an odd Gegenbauer moment after substituting x->1-x.",
+          "For unequal flavors, complementing the argument also changes which flavor owns it. Never assume a universal even/odd DA.",
+          "Baryon C acts on all three spinor slots and converts the external spinor. Preserve the epsilon order; a later slot permutation carries its own color and fermion signs.",
+          "The reference DOI gives the original projector; generic C laws and chosen partner phases here are library conventions, not claimed verbatim quotations from those papers.",
+          "X-amplitude binds two-field CQ slots, solves the declared fraction ownership and applies fixed-slot C matrices and state phases when needed. Explicit baryon/antibaryon records retain their existing indexed tensors; their external-spinor conversion is not replaced by a two-index meson rule."
+        ]
+      }
+    }
+  }
+]

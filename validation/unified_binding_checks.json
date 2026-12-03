@@ -1,0 +1,100 @@
+{
+  "status": "passed",
+  "run_id": "run_20261123_085440_b4bc103557ff",
+  "engine": "native",
+  "algebra_backend": "helicity",
+  "input_binding": "original_yaml_library_endpoint_tensors",
+  "five_stages_completed": true,
+  "graphs": 4,
+  "original_notebook_coefficients_exact": 8,
+  "denominators_exact": true,
+  "fourier_both_radial_orderings_exact": true,
+  "evolution_hard_scale_jet_exact": true,
+  "physical_points": 268,
+  "q2_GeV2": [
+    0,
+    4
+  ],
+  "observables_per_point": 3,
+  "maximum_absolute_integrand_residual": 5.6621374255882984e-14,
+  "compiled_external_comparisons": 15,
+  "compiled_external_maximum_absolute_residual": 5.040412531798211e-14,
+  "internal_cpp_conversion_checks": 48,
+  "numerical_method": "explicit_cpp_gsl_vegas",
+  "integration": {
+    "endpoint_cut": 0.0,
+    "bmax": 3.99999996,
+    "warmup": 5,
+    "nitn": 10,
+    "neval": 100000,
+    "seed": 7,
+    "batch_size": 1000
+  },
+  "numerical": {
+    "Fplus": {
+      "mean": 0.3391784139620962,
+      "error": 0.00017380902530206443,
+      "first_standard_mean": 0.339092497005266,
+      "first_standard_error": 0.00017295562651722867,
+      "first_standard_combined_sigma": 0.3503948773130318,
+      "corrected_reference_mean": 0.3387373174320033,
+      "corrected_reference_error": 0.00013656054925865143,
+      "corrected_reference_combined_sigma": 1.9955572646799515
+    },
+    "F0": {
+      "mean": 0.3391784139620962,
+      "error": 0.00017380902530206443,
+      "first_standard_mean": 0.33909249700526606,
+      "first_standard_error": 0.00017295562651722872,
+      "first_standard_combined_sigma": 0.3503948773128054,
+      "corrected_reference_mean": 0.3388712620514651,
+      "corrected_reference_error": 8.712413920766177e-05,
+      "corrected_reference_combined_sigma": 1.579814927366389
+    },
+    "FT": {
+      "mean": 0.3580386813281627,
+      "error": 0.000177888470277917,
+      "first_standard_mean": 0.35792152692338797,
+      "first_standard_error": 0.00017757686903579253,
+      "first_standard_combined_sigma": 0.466096876806283,
+      "corrected_reference_mean": 0.3577401455118736,
+      "corrected_reference_error": 8.385324293489347e-05,
+      "corrected_reference_combined_sigma": 1.5180200077508854
+    }
+  },
+  "tests": {
+    "status": "passed",
+    "unique_checks": 48,
+    "modules": 15,
+    "engines": [
+      "native",
+      "sympy"
+    ],
+    "scope": [
+      "test_reference_vectors",
+      "test_amplitude_context",
+      "test_lcda_binding",
+      "test_lcda_conventions",
+      "test_lcda_reconstruction",
+      "test_kaon_charge_states",
+      "test_s_wave_lcda",
+      "test_s_wave_interfaces",
+      "test_convolution_measure",
+      "test_unified_fourier",
+      "test_two_meson_threshold",
+      "test_stage_responsibilities",
+      "test_sudakov_light_cone",
+      "test_spectator_projection",
+      "test_generic_inputs"
+    ],
+    "full_suite_claimed": false
+  },
+  "current_default_numerical_models_unchanged": true,
+  "phase_convention": "New generic signed amplitude equals the original notebook; opposite common sign to the first plugin run. Coherent-sum absolute observables agree.",
+  "limits": [
+    "No universal angular partial-wave projector implemented",
+    "No new P-wave or baryon reference-ray convention inferred",
+    "Undetermined reference directions remain symbolic or carry explicit conditions",
+    "Numerical errors are VEGAS statistical errors only"
+  ]
+}

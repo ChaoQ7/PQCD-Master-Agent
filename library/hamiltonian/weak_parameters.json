@@ -1,0 +1,65 @@
+{
+  "schema": "pqcd.weak-parameters.v1",
+  "constants": {
+    "GF": {
+      "value": 1.1663787e-05,
+      "unit": "GeV^-2",
+      "source": "Reference value used in the B0 -> pi+ pi- numerical plan."
+    }
+  },
+  "ckm_profiles": {
+    "p2_btoppll_eq_3_6": {
+      "source": "User-provided P2_BtoPPll_v3.pdf (3.6), converted exactly from barred Wolfenstein parameters.",
+      "wolfenstein": {
+        "lam": 0.22501,
+        "A": 0.826,
+        "rhob": 0.1591,
+        "etab": 0.3523
+      },
+      "symbols": {
+        "Vud": 0.9743496725346982,
+        "Vus": 0.22500843389008945,
+        "Vub": {
+          "real": 0.0015335054237232734,
+          "imag": -0.0034012749037793046
+        },
+        "Vcd": {
+          "real": -0.22487563941189379,
+          "imag": -0.00013859363567659055
+        },
+        "Vcs": {
+          "real": 0.9734896205225334,
+          "imag": -3.2005693427903046e-05
+        },
+        "Vcb": 0.04181967600813706,
+        "Vtd": {
+          "real": 0.007917037051534086,
+          "imag": -0.003311154896277393
+        },
+        "Vts": {
+          "real": -0.041092307031791744,
+          "imag": -0.000764651334710995
+        },
+        "Vtb": 0.9991182084161607
+      }
+    }
+  },
+  "wilson_profiles": {
+    "b2pik_lo_nf5_nf4": {
+      "coefficients": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10"
+      ],
+      "runtime_profile": "tools/numeric_evaluate/wilson/profile.json",
+      "scale": "graph_hard_scale"
+    }
+  }
+}

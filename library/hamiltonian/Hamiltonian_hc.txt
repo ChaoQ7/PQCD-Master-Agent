@@ -1,0 +1,316 @@
+[
+  {
+    "name": "O1u_hc",
+    "type": "tree",
+    "factor": "GF/sqrt(2)",
+    "ckm": "conjugate(Vub)*Vuq",
+    "wilson": "conjugate(C1)",
+    "operator": "(bbar[beta](GA[mu]*(1-GA[5]))u[alpha]) (ubar[alpha](GA_lower[mu]*(1-GA[5]))q[beta])",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffps.tex, eq:dB1basis (source orientation, after dummy-colour-index renaming)"
+  },
+  {
+    "name": "O2u_hc",
+    "type": "tree",
+    "factor": "GF/sqrt(2)",
+    "ckm": "conjugate(Vub)*Vuq",
+    "wilson": "conjugate(C2)",
+    "operator": "(bbar[alpha](GA[mu]*(1-GA[5]))u[alpha]) (ubar[beta](GA_lower[mu]*(1-GA[5]))q[beta])",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffps.tex, eq:dB1basis (source orientation, after dummy-colour-index renaming)"
+  },
+  {
+    "name": "O1c_hc",
+    "type": "tree",
+    "factor": "GF/sqrt(2)",
+    "ckm": "conjugate(Vcb)*Vcq",
+    "wilson": "conjugate(C1)",
+    "operator": "(bbar[beta](GA[mu]*(1-GA[5]))c[alpha]) (cbar[alpha](GA_lower[mu]*(1-GA[5]))q[beta])",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffps.tex, eq:dB1basis (source orientation, after dummy-colour-index renaming)"
+  },
+  {
+    "name": "O2c_hc",
+    "type": "tree",
+    "factor": "GF/sqrt(2)",
+    "ckm": "conjugate(Vcb)*Vcq",
+    "wilson": "conjugate(C2)",
+    "operator": "(bbar[alpha](GA[mu]*(1-GA[5]))c[alpha]) (cbar[beta](GA_lower[mu]*(1-GA[5]))q[beta])",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffps.tex, eq:dB1basis (source orientation, after dummy-colour-index renaming)"
+  },
+  {
+    "name": "O3_hc",
+    "type": "qcd_penguin",
+    "factor": "GF/sqrt(2)",
+    "ckm": "-conjugate(Vtb)*Vtq",
+    "wilson": "conjugate(C3)",
+    "operator": "(bbar[alpha](GA[mu]*(1-GA[5]))q[alpha]) sum[f in {u,d,s,c,b}] (fbar[beta](GA_lower[mu]*(1-GA[5]))f[beta])",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffps.tex, eq:dB1basis (source orientation, after dummy-colour-index renaming)"
+  },
+  {
+    "name": "O4_hc",
+    "type": "qcd_penguin",
+    "factor": "GF/sqrt(2)",
+    "ckm": "-conjugate(Vtb)*Vtq",
+    "wilson": "conjugate(C4)",
+    "operator": "(bbar[beta](GA[mu]*(1-GA[5]))q[alpha]) sum[f in {u,d,s,c,b}] (fbar[alpha](GA_lower[mu]*(1-GA[5]))f[beta])",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffps.tex, eq:dB1basis (source orientation, after dummy-colour-index renaming)"
+  },
+  {
+    "name": "O5_hc",
+    "type": "qcd_penguin",
+    "factor": "GF/sqrt(2)",
+    "ckm": "-conjugate(Vtb)*Vtq",
+    "wilson": "conjugate(C5)",
+    "operator": "(bbar[alpha](GA[mu]*(1-GA[5]))q[alpha]) sum[f in {u,d,s,c,b}] (fbar[beta](GA_lower[mu]*(1+GA[5]))f[beta])",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffps.tex, eq:dB1basis (source orientation, after dummy-colour-index renaming)"
+  },
+  {
+    "name": "O6_hc",
+    "type": "qcd_penguin",
+    "factor": "GF/sqrt(2)",
+    "ckm": "-conjugate(Vtb)*Vtq",
+    "wilson": "conjugate(C6)",
+    "operator": "(bbar[beta](GA[mu]*(1-GA[5]))q[alpha]) sum[f in {u,d,s,c,b}] (fbar[alpha](GA_lower[mu]*(1+GA[5]))f[beta])",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffps.tex, eq:dB1basis (source orientation, after dummy-colour-index renaming)"
+  },
+  {
+    "name": "O7_hc",
+    "type": "electroweak_penguin",
+    "factor": "GF/sqrt(2)",
+    "ckm": "-conjugate(Vtb)*Vtq",
+    "wilson": "conjugate(C7)",
+    "operator": "(bbar[alpha](GA[mu]*(1-GA[5]))q[alpha]) sum[f in {u,d,s,c,b}] (3/2)*e[f]*(fbar[beta](GA_lower[mu]*(1+GA[5]))f[beta])",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffpew.tex, eq:dB1:1010basis (source orientation, after dummy-colour-index renaming)"
+  },
+  {
+    "name": "O8_hc",
+    "type": "electroweak_penguin",
+    "factor": "GF/sqrt(2)",
+    "ckm": "-conjugate(Vtb)*Vtq",
+    "wilson": "conjugate(C8)",
+    "operator": "(bbar[beta](GA[mu]*(1-GA[5]))q[alpha]) sum[f in {u,d,s,c,b}] (3/2)*e[f]*(fbar[alpha](GA_lower[mu]*(1+GA[5]))f[beta])",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffpew.tex, eq:dB1:1010basis (source orientation, after dummy-colour-index renaming)"
+  },
+  {
+    "name": "O9_hc",
+    "type": "electroweak_penguin",
+    "factor": "GF/sqrt(2)",
+    "ckm": "-conjugate(Vtb)*Vtq",
+    "wilson": "conjugate(C9)",
+    "operator": "(bbar[alpha](GA[mu]*(1-GA[5]))q[alpha]) sum[f in {u,d,s,c,b}] (3/2)*e[f]*(fbar[beta](GA_lower[mu]*(1-GA[5]))f[beta])",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffpew.tex, eq:dB1:1010basis (source orientation, after dummy-colour-index renaming)"
+  },
+  {
+    "name": "O10_hc",
+    "type": "electroweak_penguin",
+    "factor": "GF/sqrt(2)",
+    "ckm": "-conjugate(Vtb)*Vtq",
+    "wilson": "conjugate(C10)",
+    "operator": "(bbar[beta](GA[mu]*(1-GA[5]))q[alpha]) sum[f in {u,d,s,c,b}] (3/2)*e[f]*(fbar[alpha](GA_lower[mu]*(1-GA[5]))f[beta])",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffpew.tex, eq:dB1:1010basis (source orientation, after dummy-colour-index renaming)"
+  },
+  {
+    "name": "O1_cu_hc",
+    "type": "charged_current_nonleptonic",
+    "factor": "GF/sqrt(2)",
+    "ckm": "conjugate(Vcb)*Vuq",
+    "wilson": "conjugate(C1)",
+    "operator": "(bbar[beta](GA[mu]*(1-GA[5]))c[alpha]) (ubar[alpha](GA_lower[mu]*(1-GA[5]))q[beta])",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffcc.tex B1,B4; Hermitian conjugate and explicit u/c,d/s flavor generalization; full Hermitian conjugate"
+  },
+  {
+    "name": "O2_cu_hc",
+    "type": "charged_current_nonleptonic",
+    "factor": "GF/sqrt(2)",
+    "ckm": "conjugate(Vcb)*Vuq",
+    "wilson": "conjugate(C2)",
+    "operator": "(bbar[alpha](GA[mu]*(1-GA[5]))c[alpha]) (ubar[beta](GA_lower[mu]*(1-GA[5]))q[beta])",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffcc.tex B1,B4; Hermitian conjugate and explicit u/c,d/s flavor generalization; full Hermitian conjugate"
+  },
+  {
+    "name": "O1_uc_hc",
+    "type": "charged_current_nonleptonic",
+    "factor": "GF/sqrt(2)",
+    "ckm": "conjugate(Vub)*Vcq",
+    "wilson": "conjugate(C1)",
+    "operator": "(bbar[beta](GA[mu]*(1-GA[5]))u[alpha]) (cbar[alpha](GA_lower[mu]*(1-GA[5]))q[beta])",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffcc.tex B1,B4; Hermitian conjugate and explicit u/c,d/s flavor generalization; full Hermitian conjugate"
+  },
+  {
+    "name": "O2_uc_hc",
+    "type": "charged_current_nonleptonic",
+    "factor": "GF/sqrt(2)",
+    "ckm": "conjugate(Vub)*Vcq",
+    "wilson": "conjugate(C2)",
+    "operator": "(bbar[alpha](GA[mu]*(1-GA[5]))u[alpha]) (cbar[beta](GA_lower[mu]*(1-GA[5]))q[beta])",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffcc.tex B1,B4; Hermitian conjugate and explicit u/c,d/s flavor generalization; full Hermitian conjugate"
+  },
+  {
+    "name": "O_SL_u_hc",
+    "type": "charged_current_semileptonic",
+    "factor": "GF/sqrt(2)",
+    "ckm": "conjugate(Vub)",
+    "wilson": "1",
+    "operator": "(bbar[alpha](GA[mu]*(1-GA[5]))u[alpha]) (nubar_l(GA_lower[mu]*(1-GA[5]))l)",
+    "q": [
+      "e",
+      "mu",
+      "tau"
+    ],
+    "source": "SM charged-current W exchange; tree-level W matching, reader-derived; not a directly transcribed BBL displayed equation; full Hermitian conjugate"
+  },
+  {
+    "name": "O_SL_c_hc",
+    "type": "charged_current_semileptonic",
+    "factor": "GF/sqrt(2)",
+    "ckm": "conjugate(Vcb)",
+    "wilson": "1",
+    "operator": "(bbar[alpha](GA[mu]*(1-GA[5]))c[alpha]) (nubar_l(GA_lower[mu]*(1-GA[5]))l)",
+    "q": [
+      "e",
+      "mu",
+      "tau"
+    ],
+    "source": "SM charged-current W exchange; tree-level W matching, reader-derived; not a directly transcribed BBL displayed equation; full Hermitian conjugate"
+  },
+  {
+    "name": "O7gamma_hc",
+    "type": "electromagnetic_dipole",
+    "factor": "GF/sqrt(2)",
+    "ckm": "-conjugate(Vtb)*Vtq",
+    "wilson": "conjugate(C7gamma)",
+    "operator": "e/(8*pi**2)*mb*(bbar[alpha](Sigma[mu,nu]*(1-GA[5]))q[alpha])*F_lower[mu,nu]",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffbxs.tex eq:BXsgamma:ops; q=d flavor replacement; full Hermitian conjugate"
+  },
+  {
+    "name": "O8g_hc",
+    "type": "chromomagnetic_dipole",
+    "factor": "GF/sqrt(2)",
+    "ckm": "-conjugate(Vtb)*Vtq",
+    "wilson": "conjugate(C8G)",
+    "operator": "gs/(8*pi**2)*mb*(bbar[alpha](Sigma[mu,nu]*(1-GA[5]))T[a,alpha,beta]*q[beta])*G_lower[a,mu,nu]",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffbxs.tex eq:BXsgamma:ops; q=d flavor replacement; full Hermitian conjugate"
+  },
+  {
+    "name": "O9V_hc",
+    "type": "fcnc_charged_lepton",
+    "factor": "GF/sqrt(2)",
+    "ckm": "-conjugate(Vtb)*Vtq",
+    "wilson": "conjugate(C9V)",
+    "operator": "(bbar[alpha](GA[mu]*(1-GA[5]))q[alpha]) (lbar(GA_lower[mu])l)",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffbxs.tex Q9V, eq:Heff2atmu; e->l and s->q flavor generalization; full Hermitian conjugate"
+  },
+  {
+    "name": "O10A_hc",
+    "type": "fcnc_charged_lepton",
+    "factor": "GF/sqrt(2)",
+    "ckm": "-conjugate(Vtb)*Vtq",
+    "wilson": "conjugate(C10A)",
+    "operator": "(bbar[alpha](GA[mu]*(1-GA[5]))q[alpha]) (lbar(GA_lower[mu]*GA[5])l)",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffbxs.tex Q9V, eq:Heff2atmu; e->l and s->q flavor generalization; full Hermitian conjugate"
+  },
+  {
+    "name": "O_nunu_hc",
+    "type": "fcnc_neutrino",
+    "factor": "GF/sqrt(2)*alpha_em/(2*pi*sin_thetaW**2)",
+    "ckm": "conjugate(Vtb)*Vtq",
+    "wilson": "conjugate(X(xt))",
+    "operator": "(bbar[alpha](GA[mu]*(1-GA[5]))q[alpha]) (nubar_l(GA_lower[mu]*(1-GA[5]))nu_l)",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffrare.tex hxnu; Hermitian conjugate, top-dominant approximation; full Hermitian conjugate"
+  },
+  {
+    "name": "O_ll_Y_hc",
+    "type": "fcnc_leptonic_short_distance",
+    "factor": "GF/sqrt(2)*alpha_em/(2*pi*sin_thetaW**2)",
+    "ckm": "-conjugate(Vtb)*Vtq",
+    "wilson": "conjugate(Y(xt))",
+    "operator": "(bbar[alpha](GA[mu]*(1-GA[5]))q[alpha]) (lbar(GA_lower[mu]*(1-GA[5]))l)",
+    "q": [
+      "d",
+      "s"
+    ],
+    "source": "hep-ph/9512380v1; chaps/heffrare.tex hyll; Hermitian conjugate; exclusive Bq->l+l- only, top-dominant short-distance representation; full Hermitian conjugate"
+  }
+]

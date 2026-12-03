@@ -1,0 +1,498 @@
+{
+  "schema": "pqcd.two_meson_form_factors.v1",
+  "source": {
+    "doi": "10.1140/epjc/s10052-025-14130-z",
+    "pdf": "/Users/liya/work/成果/一作/njau/EPJC85-444(2025).pdf",
+    "pages": [
+      5,
+      6,
+      9
+    ],
+    "equations": [
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "48",
+      "50",
+      "51"
+    ],
+    "table": 1
+  },
+  "format_notes": [
+    "Standalone declarative formula registry, NOT a projector or NLCDA array. Read as JSON; the generic CQ scalar loader cannot execute these named functions.",
+    "Expressions are mathematical data in Python-like syntax, not executable source; I is the imaginary unit and Pi is pi. Complex outputs must retain phase.",
+    "Null is a required unspecified input, never zero. No external references were substituted numerically.",
+    "Use s=omega**2 in GeV**2. Form factors are dimensionless.",
+    "Widths named width are pole widths; gamma_rbw and gamma_gs are distinct mass-dependent widths.",
+    "The listed GS formulas use the real physical branch above the two-pion threshold; continuation below threshold requires a specified branch prescription."
+  ],
+  "functions": {
+    "kallen": {
+      "arguments": [
+        "a",
+        "b",
+        "c"
+      ],
+      "expression": "a**2 + b**2 + c**2 - 2*(a*b + a*c + b*c)",
+      "unit": "GeV**4",
+      "source_equation": "39",
+      "argument_units": {
+        "a": "GeV**2",
+        "b": "GeV**2",
+        "c": "GeV**2"
+      }
+    },
+    "k": {
+      "arguments": [
+        "omega",
+        "m1",
+        "m2"
+      ],
+      "expression": "Sqrt(kallen(omega**2, m1**2, m2**2)) / (2*omega)",
+      "unit": "GeV",
+      "source_equation": "39"
+    },
+    "gamma_rbw": {
+      "arguments": [
+        "s",
+        "m",
+        "width",
+        "m1",
+        "m2",
+        "lr"
+      ],
+      "expression": "width*m/Sqrt(s)*(k(Sqrt(s),m1,m2)/k(m,m1,m2))**(2*lr+1)",
+      "unit": "GeV",
+      "source_equation": "38"
+    },
+    "rbw": {
+      "arguments": [
+        "s",
+        "m",
+        "width",
+        "m1",
+        "m2",
+        "lr"
+      ],
+      "expression": "m**2/(m**2-s-I*m*gamma_rbw(s,m,width,m1,m2,lr))",
+      "unit": "1",
+      "source_equation": "37"
+    },
+    "beta_pi": {
+      "arguments": [
+        "s",
+        "m_pi"
+      ],
+      "expression": "Sqrt(1-4*m_pi**2/s)",
+      "unit": "1",
+      "source_equation": "42"
+    },
+    "g": {
+      "arguments": [
+        "s",
+        "m_pi"
+      ],
+      "expression": "Sqrt(s)*beta_pi(s,m_pi)/2",
+      "unit": "GeV",
+      "source_equation": "42"
+    },
+    "h": {
+      "arguments": [
+        "s",
+        "m_pi"
+      ],
+      "expression": "2/Pi*g(s,m_pi)/Sqrt(s)*Log((Sqrt(s)+2*g(s,m_pi))/(2*m_pi))",
+      "unit": "1",
+      "source_equation": "42"
+    },
+    "h_prime": {
+      "arguments": [
+        "s",
+        "m_pi"
+      ],
+      "expression": "h(s,m_pi)*(1/(8*g(s,m_pi)**2)-1/(2*s))+1/(2*Pi*s)",
+      "unit": "GeV**-2",
+      "source_equation": "42",
+      "provenance": "Derived analytically from h(s); not separately printed in the paper.",
+      "domain": "s > 4*m_pi**2"
+    },
+    "d": {
+      "arguments": [
+        "m",
+        "m_pi"
+      ],
+      "expression": "3/Pi*m_pi**2/g(m**2,m_pi)**2*Log((m+2*g(m**2,m_pi))/(2*m_pi))+m/(2*Pi*g(m**2,m_pi))-m_pi**2*m/(Pi*g(m**2,m_pi)**3)",
+      "unit": "1",
+      "source_equation": "42"
+    },
+    "gamma_gs": {
+      "arguments": [
+        "s",
+        "m",
+        "width",
+        "m_pi"
+      ],
+      "expression": "width*s/m**2*(beta_pi(s,m_pi)/beta_pi(m**2,m_pi))**3",
+      "unit": "GeV",
+      "source_equation": "42"
+    },
+    "f_gs": {
+      "arguments": [
+        "s",
+        "m",
+        "width",
+        "m_pi"
+      ],
+      "expression": "width*m**2/g(m**2,m_pi)**3*(g(s,m_pi)**2*(h(s,m_pi)-h(m**2,m_pi))+(m**2-s)*g(m**2,m_pi)**2*h_prime(m**2,m_pi))",
+      "unit": "GeV**2",
+      "source_equation": "42"
+    },
+    "gs": {
+      "arguments": [
+        "s",
+        "m",
+        "width",
+        "m_pi"
+      ],
+      "expression": "m**2*(1+d(m,m_pi)*width/m)/(m**2-s+f_gs(s,m,width,m_pi)-I*m*gamma_gs(s,m,width,m_pi))",
+      "unit": "1",
+      "source_equation": "41"
+    },
+    "f_pipi_parallel": {
+      "arguments": [
+        "gs_rho",
+        "bw_omega",
+        "gs_rho1450",
+        "gs_rho1700",
+        "gs_rho2254",
+        "c_omega",
+        "c_rho1450",
+        "c_rho1700",
+        "c_rho2254"
+      ],
+      "expression": "(gs_rho*(1+c_omega*bw_omega)/(1+c_omega)+c_rho1450*gs_rho1450+c_rho1700*gs_rho1700+c_rho2254*gs_rho2254)/(1+c_rho1450+c_rho1700+c_rho2254)",
+      "unit": "1",
+      "source_equation": "40"
+    },
+    "f_perp": {
+      "arguments": [
+        "f_parallel",
+        "f_v",
+        "f_v_t"
+      ],
+      "expression": "f_v_t/f_v*f_parallel",
+      "unit": "1",
+      "source_equation": "text after 42",
+      "status": "paper_approximation"
+    },
+    "f_effective": {
+      "arguments": [
+        "f_bare",
+        "n_pair"
+      ],
+      "expression": "n_pair*f_bare",
+      "unit": "1",
+      "source_equation": "48",
+      "provenance": "Vector-current matching. Uniform application to tensor/transverse terms is an explicit implementation convention; see companion note."
+    }
+  },
+  "paper_mass_inputs": {
+    "m_k_charged": {
+      "value": 0.494,
+      "unit": "GeV",
+      "status": "paper_input"
+    },
+    "m_k_neutral": {
+      "value": 0.498,
+      "unit": "GeV",
+      "status": "paper_input"
+    },
+    "m_pi_charged": {
+      "value": 0.14,
+      "unit": "GeV",
+      "status": "paper_input"
+    },
+    "m_pi_neutral": {
+      "value": 0.135,
+      "unit": "GeV",
+      "status": "paper_input"
+    }
+  },
+  "channels": {
+    "kpi": {
+      "model": "RBW",
+      "source_equations": [
+        "37",
+        "38",
+        "39",
+        "50",
+        "51"
+      ],
+      "parameters": {
+        "m_kstar": {
+          "value": null,
+          "unit": "GeV",
+          "status": "required_not_numerically_listed_in_Eq50"
+        },
+        "width": {
+          "value": 0.0473,
+          "unit": "GeV",
+          "status": "paper_input"
+        },
+        "f_v": {
+          "value": 0.217,
+          "unit": "GeV",
+          "status": "paper_input"
+        },
+        "f_v_t": {
+          "value": 0.185,
+          "unit": "GeV",
+          "status": "paper_input"
+        },
+        "m1": {
+          "value": null,
+          "unit": "GeV",
+          "status": "required_charge_channel_choice"
+        },
+        "m2": {
+          "value": null,
+          "unit": "GeV",
+          "status": "required_charge_channel_choice"
+        },
+        "lr": {
+          "value": 1,
+          "unit": "1",
+          "status": "paper_input"
+        }
+      },
+      "parallel_expression": "rbw(s,m_kstar,width,m1,m2,lr)",
+      "perp_expression": "f_v_t/f_v*f_parallel",
+      "n_pair_reference": "kpi_P_L.parameters.n_pair"
+    },
+    "kk": {
+      "model": "RBW",
+      "source_equations": [
+        "37",
+        "38",
+        "39",
+        "50",
+        "51"
+      ],
+      "parameters": {
+        "m_phi": {
+          "value": null,
+          "unit": "GeV",
+          "status": "required_not_numerically_listed_in_Eq50"
+        },
+        "width": {
+          "value": 0.00425,
+          "unit": "GeV",
+          "status": "paper_input"
+        },
+        "f_v": {
+          "value": 0.215,
+          "unit": "GeV",
+          "status": "paper_input"
+        },
+        "f_v_t": {
+          "value": 0.186,
+          "unit": "GeV",
+          "status": "paper_input"
+        },
+        "m1": {
+          "value": null,
+          "unit": "GeV",
+          "status": "required_charge_channel_choice"
+        },
+        "m2": {
+          "value": null,
+          "unit": "GeV",
+          "status": "required_charge_channel_choice"
+        },
+        "lr": {
+          "value": 1,
+          "unit": "1",
+          "status": "paper_input"
+        }
+      },
+      "parallel_expression": "rbw(s,m_phi,width,m1,m2,lr)",
+      "perp_expression": "f_v_t/f_v*f_parallel",
+      "n_pair_reference": "kk_P_L.parameters.n_pair"
+    },
+    "pipi": {
+      "model": "GS + rho-omega interference + excited rho states",
+      "source_equations": [
+        "40",
+        "41",
+        "42",
+        "50",
+        "51"
+      ],
+      "parameters": {
+        "m_rho": {
+          "value": null,
+          "unit": "GeV",
+          "status": "required_not_numerically_listed_in_Eq50"
+        },
+        "width_rho": {
+          "value": 0.1496,
+          "unit": "GeV",
+          "status": "paper_input"
+        },
+        "f_v": {
+          "value": 0.216,
+          "unit": "GeV",
+          "status": "paper_input"
+        },
+        "f_v_t": {
+          "value": 0.184,
+          "unit": "GeV",
+          "status": "paper_input"
+        },
+        "m_pi": {
+          "value": null,
+          "unit": "GeV",
+          "status": "required_consistent_GS_mass_choice"
+        },
+        "m_omega": {
+          "value": null,
+          "unit": "GeV",
+          "status": "required_external_line_shape_input"
+        },
+        "width_omega": {
+          "value": null,
+          "unit": "GeV",
+          "status": "required_external_line_shape_input"
+        },
+        "c_omega": {
+          "value": null,
+          "unit": "1",
+          "type": "complex",
+          "status": "required_external_line_shape_weight"
+        },
+        "m_rho1450": {
+          "value": null,
+          "unit": "GeV",
+          "status": "required_external_line_shape_input"
+        },
+        "width_rho1450": {
+          "value": null,
+          "unit": "GeV",
+          "status": "required_external_line_shape_input"
+        },
+        "c_rho1450": {
+          "value": null,
+          "unit": "1",
+          "type": "complex",
+          "status": "required_external_line_shape_weight"
+        },
+        "m_rho1700": {
+          "value": null,
+          "unit": "GeV",
+          "status": "required_external_line_shape_input"
+        },
+        "width_rho1700": {
+          "value": null,
+          "unit": "GeV",
+          "status": "required_external_line_shape_input"
+        },
+        "c_rho1700": {
+          "value": null,
+          "unit": "1",
+          "type": "complex",
+          "status": "required_external_line_shape_weight"
+        },
+        "m_rho2254": {
+          "value": null,
+          "unit": "GeV",
+          "status": "required_external_line_shape_input"
+        },
+        "width_rho2254": {
+          "value": null,
+          "unit": "GeV",
+          "status": "required_external_line_shape_input"
+        },
+        "c_rho2254": {
+          "value": null,
+          "unit": "1",
+          "type": "complex",
+          "status": "required_external_line_shape_weight"
+        }
+      },
+      "components": {
+        "gs_rho": "gs(s,m_rho,width_rho,m_pi)",
+        "gs_rho1450": "gs(s,m_rho1450,width_rho1450,m_pi)",
+        "gs_rho1700": "gs(s,m_rho1700,width_rho1700,m_pi)",
+        "gs_rho2254": "gs(s,m_rho2254,width_rho2254,m_pi)",
+        "bw_omega": null
+      },
+      "bw_omega_status": "Named in Eq. (40), but not separately defined in Eqs. (40)-(42). Supply the convention and numerical inputs from the chosen cited line-shape reference.",
+      "parallel_function": "f_pipi_parallel",
+      "perp_expression": "f_v_t/f_v*f_parallel",
+      "n_pair_reference": "pipi_P_L.parameters.n_pair",
+      "truncation_note": "Setting c_omega and all c_j to zero gives a pure-rho approximation, not the full model."
+    }
+  },
+  "numerical_profiles": {
+    "pipi_rho770_gs_test_package": {
+      "channel": "pipi",
+      "lcda_records": ["pipi_P_L", "pipi_P_T", "piplus_piminus_P_L", "piplus_piminus_P_T", "piplus_piminus_P_LT"],
+      "m_rho": 0.77526,
+      "model": "Test-package central model: rho(770) GS with the fitted excited-rho normalization denominator and one LCDA N_pair factor",
+      "source": "PQCD_测试模板_20261126/02_B_PP_form_factors/FFs_center.py, active Fpipi return",
+      "parameters": {
+        "rho1450_magnitude": 0.158,
+        "rho1450_phase": 3.76,
+        "rho1700_magnitude": 0.068,
+        "rho1700_phase": 1.39,
+        "rho2254_magnitude": 0.0051,
+        "rho2254_phase": 0.70
+      },
+      "outputs": {
+        "f_parallel": "f_effective(gs(s,m_rho,width_rho,m_pi)/(1+rho1450_magnitude*Exp(I*rho1450_phase)+rho1700_magnitude*Exp(I*rho1700_phase)+rho2254_magnitude*Exp(I*rho2254_phase)),n_pair)",
+        "f_perp": "f_perp(f_parallel,f_v,f_v_t)"
+      }
+    }
+  },
+  "external_references": {
+    "49": {
+      "doi": "10.1016/j.physletb.2016.10.026",
+      "purpose": "Two-pion DA and line shape reference"
+    },
+    "53": {
+      "doi": "10.1103/PhysRevD.95.056008",
+      "purpose": "Two-pion line shape reference"
+    },
+    "54": {
+      "doi": "10.1103/PhysRevD.86.032013",
+      "purpose": "BaBar pion form-factor line shape fit"
+    },
+    "36": {
+      "doi": "10.1103/PhysRevD.110.030001",
+      "purpose": "PDG inputs referenced by the source paper"
+    }
+  },
+  "normalization": {
+    "default": "bare",
+    "n_pair_location": "NLCDA_2M_P.cq, parameters.n_pair (same value in L and T records)",
+    "apply_once": "Either rescale the two form factors before DA evaluation, or multiply the complete pair projector externally. Never both.",
+    "tensor_extension": "A shared N for parallel and perpendicular preserves the assumed ratio but is not a separate tensor-current derivation in Eq. (48)."
+  },
+  "validation_conditions": [
+    "s > (m1+m2)**2 for the direct real-branch RBW implementation",
+    "m > m1+m2; pole width > 0",
+    "s > 4*m_pi**2 and m > 2*m_pi for direct GS evaluation",
+    "1+c_omega != 0; 1+c_rho1450+c_rho1700+c_rho2254 != 0",
+    "Specify flavor/charge channel before selecting daughter masses",
+    "At threshold use a limit, not the displayed h_prime expression with g=0"
+  ],
+  "lcda_binding": {
+    "target": "NLCDA_2M_P.cq",
+    "f_parallel": "Corresponding real or imaginary component of F_parallel(s), with normalization convention chosen explicitly",
+    "f_perp": "Matching component of F_perp(s)",
+    "recombination": "phi_complex = phi_real + I*phi_imag"
+  }
+}

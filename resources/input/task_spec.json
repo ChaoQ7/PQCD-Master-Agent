@@ -1,0 +1,14 @@
+{
+  "schema_version": "pqcd.channel.v2",
+  "channel": "awaiting_task_definition",
+  "process_family": "awaiting_task_definition",
+  "backend_profile": "task_sympy_qqbar_lo_v1",
+  "observables": [],
+  "momentum_basis": [],
+  "graphs": [],
+  "fields": {},
+  "projectors": {},
+  "convention_lock": {},
+  "precision_matrix": {},
+  "unresolved": ["AI A must define the requested process, kinematics, projectors, phase conventions, approximations and output basis from the task and sources."]
+}

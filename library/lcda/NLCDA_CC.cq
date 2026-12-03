@@ -1,0 +1,554 @@
+[
+  {
+    "name": "Jpsi_L",
+    "source": "10.1103/PhysRevD.106.053005",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x",
+      "b"
+    ],
+    "domain": [
+      "0 < x < 1",
+      "b >= 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_c": {
+        "value": 1.275,
+        "unit": "GeV"
+      },
+      "m_jpsi": {
+        "value": 3.097,
+        "unit": "GeV"
+      },
+      "omega": {
+        "value": 0.6,
+        "unit": "GeV"
+      },
+      "f_psi": {
+        "value": 0.363,
+        "unit": "GeV",
+        "error_plus": 0.089,
+        "error_minus": 0.088
+      }
+    },
+    "auxiliary": {
+      "xbar": "1 - x",
+      "e": "Exp(-m_c / omega * x * xbar * (((x - xbar) / (2 * x * xbar))**2 + omega**2 * b**2))",
+      "radial": "1"
+    },
+    "derived": {
+      "n_l": {
+        "kind": "normalization_integral",
+        "variable": "x",
+        "bounds": [
+          0,
+          1
+        ],
+        "fixed": {
+          "b": 0
+        },
+        "integrand": "x * xbar * radial * e",
+        "target": "1",
+        "unit": "1"
+      },
+      "n_t": {
+        "kind": "normalization_integral",
+        "variable": "x",
+        "bounds": [
+          0,
+          1
+        ],
+        "fixed": {
+          "b": 0
+        },
+        "integrand": "(x - xbar)**2 * radial * e",
+        "target": "1",
+        "unit": "1"
+      }
+    },
+    "distributions": {
+      "psi_jpsi_l": {
+        "expression": "f_psi / (2 * Sqrt(2 * nc)) * n_l * (x * xbar * radial * e)",
+        "unit": "GeV",
+        "twist": 2
+      },
+      "psi_jpsi_t": {
+        "expression": "f_psi / (2 * Sqrt(2 * nc)) * n_t * ((x - xbar)**2 * radial * e)",
+        "unit": "GeV",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "每个分量均按论文给出的积分条件归一化；径向多项式保留原式。f_psi 包含在标量波函数中。"
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Jpsi_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "c"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "c"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "psi_jpsi_l": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "psi_jpsi_t": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    }
+  },
+  {
+    "name": "Jpsi_T",
+    "source": "10.1103/PhysRevD.106.053005",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x",
+      "b"
+    ],
+    "domain": [
+      "0 < x < 1",
+      "b >= 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_c": {
+        "value": 1.275,
+        "unit": "GeV"
+      },
+      "m_jpsi": {
+        "value": 3.097,
+        "unit": "GeV"
+      },
+      "omega": {
+        "value": 0.6,
+        "unit": "GeV"
+      },
+      "f_psi": {
+        "value": 0.363,
+        "unit": "GeV",
+        "error_plus": 0.089,
+        "error_minus": 0.088
+      }
+    },
+    "auxiliary": {
+      "xbar": "1 - x",
+      "e": "Exp(-m_c / omega * x * xbar * (((x - xbar) / (2 * x * xbar))**2 + omega**2 * b**2))",
+      "radial": "1"
+    },
+    "derived": {
+      "n_t": {
+        "kind": "normalization_integral",
+        "variable": "x",
+        "bounds": [
+          0,
+          1
+        ],
+        "fixed": {
+          "b": 0
+        },
+        "integrand": "x * xbar * radial * e",
+        "target": "1",
+        "unit": "1"
+      },
+      "n_v": {
+        "kind": "normalization_integral",
+        "variable": "x",
+        "bounds": [
+          0,
+          1
+        ],
+        "fixed": {
+          "b": 0
+        },
+        "integrand": "(1 + (x - xbar)**2) * radial * e",
+        "target": "1",
+        "unit": "1"
+      }
+    },
+    "distributions": {
+      "psi_jpsi_t": {
+        "expression": "f_psi / (2 * Sqrt(2 * nc)) * n_t * (x * xbar * radial * e)",
+        "unit": "GeV",
+        "twist": 2
+      },
+      "psi_jpsi_v": {
+        "expression": "f_psi / (2 * Sqrt(2 * nc)) * n_v * ((1 + (x - xbar)**2) * radial * e)",
+        "unit": "GeV",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "每个分量均按论文给出的积分条件归一化；径向多项式保留原式。f_psi 包含在标量波函数中。"
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Jpsi_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "c"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "c"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "psi_jpsi_t": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "psi_jpsi_v": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    }
+  },
+  {
+    "name": "psi_2S_L",
+    "source": "10.1103/PhysRevD.106.053005",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x",
+      "b"
+    ],
+    "domain": [
+      "0 < x < 1",
+      "b >= 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_c": {
+        "value": 1.275,
+        "unit": "GeV"
+      },
+      "m_psi_2s": {
+        "value": 3.686,
+        "unit": "GeV"
+      },
+      "omega": {
+        "value": 0.2,
+        "unit": "GeV"
+      },
+      "f_psi": {
+        "value": 0.309,
+        "unit": "GeV",
+        "error_plus": 0.076,
+        "error_minus": 0.076
+      }
+    },
+    "auxiliary": {
+      "xbar": "1 - x",
+      "e": "Exp(-m_c / omega * x * xbar * (((x - xbar) / (2 * x * xbar))**2 + omega**2 * b**2))",
+      "radial": "1 - 4 * b**2 * m_c * omega * x * xbar + m_c * (x - xbar)**2 / (omega * x * xbar)"
+    },
+    "derived": {
+      "n_l": {
+        "kind": "normalization_integral",
+        "variable": "x",
+        "bounds": [
+          0,
+          1
+        ],
+        "fixed": {
+          "b": 0
+        },
+        "integrand": "x * xbar * radial * e",
+        "target": "1",
+        "unit": "1"
+      },
+      "n_t": {
+        "kind": "normalization_integral",
+        "variable": "x",
+        "bounds": [
+          0,
+          1
+        ],
+        "fixed": {
+          "b": 0
+        },
+        "integrand": "(x - xbar)**2 * radial * e",
+        "target": "1",
+        "unit": "1"
+      }
+    },
+    "distributions": {
+      "psi_psi_2s_l": {
+        "expression": "f_psi / (2 * Sqrt(2 * nc)) * n_l * (x * xbar * radial * e)",
+        "unit": "GeV",
+        "twist": 2
+      },
+      "psi_psi_2s_t": {
+        "expression": "f_psi / (2 * Sqrt(2 * nc)) * n_t * ((x - xbar)**2 * radial * e)",
+        "unit": "GeV",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "每个分量均按论文给出的积分条件归一化；径向多项式保留原式。f_psi 包含在标量波函数中。"
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "psi_2S_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "c"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "c"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "psi_psi_2s_l": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "psi_psi_2s_t": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    }
+  },
+  {
+    "name": "psi_2S_T",
+    "source": "10.1103/PhysRevD.106.053005",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x",
+      "b"
+    ],
+    "domain": [
+      "0 < x < 1",
+      "b >= 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_c": {
+        "value": 1.275,
+        "unit": "GeV"
+      },
+      "m_psi_2s": {
+        "value": 3.686,
+        "unit": "GeV"
+      },
+      "omega": {
+        "value": 0.2,
+        "unit": "GeV"
+      },
+      "f_psi": {
+        "value": 0.309,
+        "unit": "GeV",
+        "error_plus": 0.076,
+        "error_minus": 0.076
+      }
+    },
+    "auxiliary": {
+      "xbar": "1 - x",
+      "e": "Exp(-m_c / omega * x * xbar * (((x - xbar) / (2 * x * xbar))**2 + omega**2 * b**2))",
+      "radial": "1 - 4 * b**2 * m_c * omega * x * xbar + m_c * (x - xbar)**2 / (omega * x * xbar)"
+    },
+    "derived": {
+      "n_t": {
+        "kind": "normalization_integral",
+        "variable": "x",
+        "bounds": [
+          0,
+          1
+        ],
+        "fixed": {
+          "b": 0
+        },
+        "integrand": "x * xbar * radial * e",
+        "target": "1",
+        "unit": "1"
+      },
+      "n_v": {
+        "kind": "normalization_integral",
+        "variable": "x",
+        "bounds": [
+          0,
+          1
+        ],
+        "fixed": {
+          "b": 0
+        },
+        "integrand": "(1 + (x - xbar)**2) * radial * e",
+        "target": "1",
+        "unit": "1"
+      }
+    },
+    "distributions": {
+      "psi_psi_2s_t": {
+        "expression": "f_psi / (2 * Sqrt(2 * nc)) * n_t * (x * xbar * radial * e)",
+        "unit": "GeV",
+        "twist": 2
+      },
+      "psi_psi_2s_v": {
+        "expression": "f_psi / (2 * Sqrt(2 * nc)) * n_v * ((1 + (x - xbar)**2) * radial * e)",
+        "unit": "GeV",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "每个分量均按论文给出的积分条件归一化；径向多项式保留原式。f_psi 包含在标量波函数中。"
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "psi_2S_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "c"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "c"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "psi_psi_2s_t": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "psi_psi_2s_v": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    }
+  }
+]

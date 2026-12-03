@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "date": "2026-11-23",
+  "scope": "Remove the specialized literature-convolution calculator, its configuration and public dispatch; retain generic derivation and S/P input libraries",
+  "existing_source_tests_passed": 15,
+  "tests": {
+    "test_s_wave_interfaces": 2,
+    "test_evolution_policy": 5,
+    "test_amplitude_context": 1,
+    "test_codex_agent_tools": 7
+  },
+  "public_interface": "Real MCP inventory omits the removed tool, direct calls are rejected, and two_meson planning context still resolves S/P inputs without a decay run",
+  "generic_graph_to_amplitude": "Actual native C++/helicity preparation and X-diagram, followed by endpoint tensor amplitude assembly",
+  "physical_inputs": "All CQ libraries, source conventions, numerical DA definitions and resummation prescriptions preserved",
+  "numerical_integration_rerun": false,
+  "windows_execution": "No Windows-host execution; preserve and statically verify existing platform code",
+  "previous_validation": "Retain prior physics and legacy-diagram-removal reports unchanged"
+}

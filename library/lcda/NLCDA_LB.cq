@@ -1,0 +1,1068 @@
+[
+  {
+    "name": "p",
+    "source": "10.1140/epjc/s10052-022-10642-0",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x1",
+      "x2",
+      "x3"
+    ],
+    "domain": [
+      "x1 > 0",
+      "x2 > 0",
+      "x3 > 0",
+      "x1 + x2 + x3 == 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_p": {
+        "value": 0.938,
+        "unit": "GeV"
+      },
+      "phi3_0": {
+        "value": 0.0053,
+        "unit": "GeV**2",
+        "error_plus": 0.0005,
+        "error_minus": 0.0005
+      },
+      "phi3_minus": {
+        "value": 0.021099999999999997,
+        "unit": "GeV**2",
+        "relative_accuracy_estimate": 0.5
+      },
+      "phi3_plus": {
+        "value": 0.005699999999999999,
+        "unit": "GeV**2",
+        "relative_accuracy_estimate": 0.5
+      },
+      "phi4_0": {
+        "value": -0.0108,
+        "unit": "GeV**2",
+        "error_plus": 0.004699999999999999,
+        "error_minus": 0.004699999999999999
+      },
+      "phi4_minus": {
+        "value": 0.0322,
+        "unit": "GeV**2",
+        "relative_accuracy_estimate": 0.5
+      },
+      "phi4_plus": {
+        "value": 0.0212,
+        "unit": "GeV**2",
+        "relative_accuracy_estimate": 0.5
+      },
+      "psi4_0": {
+        "value": 0.0161,
+        "unit": "GeV**2",
+        "error_plus": 0.004699999999999999,
+        "error_minus": 0.004699999999999999
+      },
+      "psi4_minus": {
+        "value": -0.0613,
+        "unit": "GeV**2",
+        "relative_accuracy_estimate": 0.5
+      },
+      "psi4_plus": {
+        "value": 0.009899999999999999,
+        "unit": "GeV**2",
+        "relative_accuracy_estimate": 0.5
+      },
+      "xi4_0": {
+        "value": 0.0085,
+        "unit": "GeV**2",
+        "error_plus": 0.0031,
+        "error_minus": 0.0031
+      },
+      "xi4_minus": {
+        "value": 0.0279,
+        "unit": "GeV**2",
+        "relative_accuracy_estimate": 0.5
+      },
+      "xi4_plus": {
+        "value": 0.005600000000000001,
+        "unit": "GeV**2",
+        "relative_accuracy_estimate": 0.5
+      },
+      "phi5_0": {
+        "value": -0.0108,
+        "unit": "GeV**2",
+        "error_plus": 0.004699999999999999,
+        "error_minus": 0.004699999999999999
+      },
+      "phi5_minus": {
+        "value": -0.020099999999999996,
+        "unit": "GeV**2",
+        "relative_accuracy_estimate": 0.5
+      },
+      "phi5_plus": {
+        "value": 0.014199999999999999,
+        "unit": "GeV**2",
+        "relative_accuracy_estimate": 0.5
+      },
+      "psi5_0": {
+        "value": 0.0161,
+        "unit": "GeV**2",
+        "error_plus": 0.004699999999999999,
+        "error_minus": 0.004699999999999999
+      },
+      "psi5_minus": {
+        "value": -0.0098,
+        "unit": "GeV**2",
+        "relative_accuracy_estimate": 0.5
+      },
+      "psi5_plus": {
+        "value": -0.009899999999999999,
+        "unit": "GeV**2",
+        "relative_accuracy_estimate": 0.5
+      },
+      "xi5_0": {
+        "value": 0.0085,
+        "unit": "GeV**2",
+        "error_plus": 0.0031,
+        "error_minus": 0.0031
+      },
+      "xi5_minus": {
+        "value": -0.0095,
+        "unit": "GeV**2",
+        "relative_accuracy_estimate": 0.5
+      },
+      "xi5_plus": {
+        "value": 0.0046,
+        "unit": "GeV**2",
+        "relative_accuracy_estimate": 0.5
+      },
+      "phi6_0": {
+        "value": 0.0053,
+        "unit": "GeV**2",
+        "error_plus": 0.0005,
+        "error_minus": 0.0005
+      },
+      "phi6_minus": {
+        "value": 0.030899999999999997,
+        "unit": "GeV**2",
+        "relative_accuracy_estimate": 0.5
+      },
+      "phi6_plus": {
+        "value": -0.0025,
+        "unit": "GeV**2",
+        "relative_accuracy_estimate": 0.5
+      }
+    },
+    "auxiliary": {},
+    "derived": {},
+    "distributions": {
+      "v1": {
+        "expression": "120 * x1 * x2 * x3 * (phi3_0 + phi3_plus * (1 - 3 * x3))",
+        "unit": "GeV**2",
+        "twist": 3
+      },
+      "a1": {
+        "expression": "120 * x1 * x2 * x3 * (x2 - x1) * phi3_minus",
+        "unit": "GeV**2",
+        "twist": 3
+      },
+      "t1": {
+        "expression": "120 * x1 * x2 * x3 * (phi3_0 + (phi3_minus - phi3_plus) / 2 * (1 - 3 * x3))",
+        "unit": "GeV**2",
+        "twist": 3
+      },
+      "v2": {
+        "expression": "24 * x1 * x2 * (phi4_0 + phi4_plus * (1 - 5 * x3))",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "v3": {
+        "expression": "12 * x3 * (psi4_0 * (1 - x3) + psi4_minus * (x1**2 + x2**2 - x3 * (1 - x3)) + psi4_plus * (1 - x3 - 10 * x1 * x2))",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "a2": {
+        "expression": "24 * x1 * x2 * (x2 - x1) * phi4_minus",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "a3": {
+        "expression": "12 * x3 * (x2 - x1) * (psi4_0 + psi4_plus + psi4_minus * (1 - 2 * x3))",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "t2": {
+        "expression": "24 * x1 * x2 * (xi4_0 + xi4_plus * (1 - 5 * x3))",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "t3": {
+        "expression": "6 * x3 * ((xi4_0 + phi4_0 + psi4_0) * (1 - x3) + (xi4_minus + phi4_minus - psi4_minus) * (x1**2 + x2**2 - x3 * (1 - x3)) + (xi4_plus + phi4_plus + psi4_plus) * (1 - x3 - 10 * x1 * x2))",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "t7": {
+        "expression": "6 * x3 * ((-xi4_0 + phi4_0 + psi4_0) * (1 - x3) + (-xi4_minus + phi4_minus - psi4_minus) * (x1**2 + x2**2 - x3 * (1 - x3)) + (-xi4_plus + phi4_plus + psi4_plus) * (1 - x3 - 10 * x1 * x2))",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "s1": {
+        "expression": "6 * x3 * (x2 - x1) * (xi4_0 + phi4_0 + psi4_0 + xi4_plus + phi4_plus + psi4_plus + (xi4_minus + phi4_minus - psi4_minus) * (1 - 2 * x3))",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "p1": {
+        "expression": "6 * x3 * (x2 - x1) * (xi4_0 - phi4_0 - psi4_0 + xi4_plus - phi4_plus - psi4_plus + (xi4_minus - phi4_minus + psi4_minus) * (1 - 2 * x3))",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "v4": {
+        "expression": "3 * (psi5_0 * (1 - x3) + psi5_minus * (2 * x1 * x2 - x3 * (1 - x3)) + psi5_plus * (1 - x3 - 2 * (x1**2 + x2**2)))",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "v5": {
+        "expression": "6 * x3 * (phi5_0 + phi5_plus * (1 - 2 * x3))",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "a4": {
+        "expression": "3 * (x2 - x1) * (-psi5_0 + psi5_minus * x3 + psi5_plus * (1 - 2 * x3))",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "a5": {
+        "expression": "6 * x3 * (x2 - x1) * phi5_minus",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "t4": {
+        "expression": "3 / 2 * ((xi5_0 + psi5_0 + phi5_0) * (1 - x3) + (xi5_minus + phi5_minus - psi5_minus) * (2 * x1 * x2 - x3 * (1 - x3)) + (xi5_plus + phi5_plus + psi5_plus) * (1 - x3 - 2 * (x1**2 + x2**2)))",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "t5": {
+        "expression": "6 * x3 * (xi5_0 + xi5_plus * (1 - 2 * x3))",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "t8": {
+        "expression": "3 / 2 * ((psi5_0 + phi5_0 - xi5_0) * (1 - x3) + (phi5_minus - phi5_minus - xi5_minus) * (2 * x1 * x2 - x3 * (1 - x3)) + (phi5_plus + phi5_plus - xi5_plus) * (1 - x3 - 2 * (x1**2 + x2**2)))",
+        "unit": "GeV**2",
+        "twist": 5,
+        "status": "source_ambiguity"
+      },
+      "s2": {
+        "expression": "3 / 2 * (x2 - x1) * (-(psi5_0 + phi5_0 + xi5_0) + (xi5_minus + phi5_minus - psi5_0) * x3 + (xi5_plus + phi5_plus + psi5_0) * (1 - 2 * x3))",
+        "unit": "GeV**2",
+        "twist": 5,
+        "status": "source_ambiguity"
+      },
+      "p2": {
+        "expression": "3 / 2 * (x2 - x1) * (psi5_0 + phi5_0 - xi5_0 + (xi5_minus - phi5_minus + psi5_0) * x3 + (xi5_plus - phi5_plus - psi5_0) * (1 - 2 * x3))",
+        "unit": "GeV**2",
+        "twist": 5,
+        "status": "source_ambiguity"
+      },
+      "v6": {
+        "expression": "2 * (phi6_0 + phi6_plus * (1 - 3 * x3))",
+        "unit": "GeV**2",
+        "twist": 6
+      },
+      "a6": {
+        "expression": "2 * (x2 - x1) * phi6_minus",
+        "unit": "GeV**2",
+        "twist": 6
+      },
+      "t6": {
+        "expression": "2 * (phi6_0 + (phi6_minus - phi6_plus) / 2 * (1 - 3 * x3))",
+        "unit": "GeV**2",
+        "twist": 6
+      }
+    },
+    "notes": [
+      "24 项至 twist-6；各 DA 已包含 GeV**2 的归一化系数，不另乘 f_N。T8/S2/P2 印刷疑点保留在文件中。"
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "p",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x1",
+          "parton": "quark",
+          "flavor": "q1"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "x2",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f3",
+          "expression": "x3",
+          "parton": "quark",
+          "flavor": "q3"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x1": "x1",
+        "x2": "x2",
+        "x3": "x3"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_permutation": "Permute the field_fractions as a joint map; do not infer a symmetry of the complete flavor-dependent baryon model."
+    }
+  },
+  {
+    "name": "Sigma",
+    "source": "10.1016/j.nuclphysa.2009.02.003",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x1",
+      "x2",
+      "x3"
+    ],
+    "domain": [
+      "x1 > 0",
+      "x2 > 0",
+      "x3 > 0",
+      "x1 + x2 + x3 == 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "f": {
+        "value": 0.0094,
+        "unit": "GeV**2",
+        "error_plus": 0.0004,
+        "error_minus": 0.0004
+      },
+      "lambda1": {
+        "value": -0.025,
+        "unit": "GeV**2",
+        "error_plus": 0.001,
+        "error_minus": 0.001
+      },
+      "lambda2": {
+        "value": 0.044,
+        "unit": "GeV**2",
+        "error_plus": 0.001,
+        "error_minus": 0.001
+      },
+      "lambda3": {
+        "value": 0.02,
+        "unit": "GeV**2",
+        "error_plus": 0.001,
+        "error_minus": 0.001
+      },
+      "m_sigma": {
+        "value": 1.193,
+        "unit": "GeV",
+        "source": "PDG"
+      }
+    },
+    "auxiliary": {
+      "phi3_0": "f",
+      "phi6_0": "f",
+      "phi4_0": "(f + lambda1) / 2",
+      "phi5_0": "(f + lambda1) / 2",
+      "psi4_0": "(f - lambda1) / 2",
+      "psi5_0": "(f - lambda1) / 2",
+      "phi3_prime_0": "(4 * lambda3 - lambda2) / 6",
+      "phi6_prime_0": "(4 * lambda3 - lambda2) / 6",
+      "xi5_0": "-(4 * lambda3 - lambda2) / 6",
+      "phi4_prime_0": "(8 * lambda3 - 3 * lambda2) / 6",
+      "xi4_0": "(8 * lambda3 - 3 * lambda2) / 6",
+      "phi5_prime_0": "lambda2 / 6",
+      "xi5_prime_0": "-lambda2 / 6",
+      "xi4_prime_0": "(12 * lambda3 - 5 * lambda2) / 6"
+    },
+    "derived": {},
+    "distributions": {
+      "v_sigma_1": {
+        "expression": "120 * x1 * x2 * x3 * phi3_0",
+        "unit": "GeV**2",
+        "twist": 3
+      },
+      "a_sigma_1": {
+        "expression": "0",
+        "unit": "GeV**2",
+        "twist": 3
+      },
+      "t_sigma_1": {
+        "expression": "120 * x1 * x2 * x3 * phi3_prime_0",
+        "unit": "GeV**2",
+        "twist": 3
+      },
+      "s_sigma_1": {
+        "expression": "6 * (x2 - x1) * x3 * (xi4_0 + xi4_prime_0)",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "p_sigma_1": {
+        "expression": "6 * (x2 - x1) * x3 * (xi4_0 - xi4_prime_0)",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "v_sigma_2": {
+        "expression": "24 * x1 * x2 * phi4_0",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "a_sigma_2": {
+        "expression": "0",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "v_sigma_3": {
+        "expression": "12 * x3 * (1 - x3) * psi4_0",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "a_sigma_3": {
+        "expression": "-12 * x3 * (x1 - x2) * psi4_0",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "t_sigma_2": {
+        "expression": "24 * x1 * x2 * phi4_prime_0",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "t_sigma_3": {
+        "expression": "6 * x3 * (1 - x3) * (xi4_0 + xi4_prime_0)",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "t_sigma_7": {
+        "expression": "6 * x3 * (1 - x3) * (xi4_prime_0 - xi4_0)",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "s_sigma_2": {
+        "expression": "3 / 2 * (x1 - x2) * (xi5_0 + xi5_prime_0)",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "p_sigma_2": {
+        "expression": "3 / 2 * (x1 - x2) * (xi5_0 - xi5_prime_0)",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "v_sigma_4": {
+        "expression": "3 * (1 - x3) * psi5_0",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "a_sigma_4": {
+        "expression": "3 * (x1 - x2) * psi5_0",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "v_sigma_5": {
+        "expression": "6 * x3 * phi5_0",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "a_sigma_5": {
+        "expression": "0",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "t_sigma_4": {
+        "expression": "-3 / 2 * (x1 + x2) * (xi5_prime_0 + xi5_0)",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "t_sigma_5": {
+        "expression": "6 * x3 * phi5_prime_0",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "t_sigma_8": {
+        "expression": "3 / 2 * (x1 + x2) * (xi5_prime_0 - xi5_0)",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "v_sigma_6": {
+        "expression": "2 * phi6_0",
+        "unit": "GeV**2",
+        "twist": 6
+      },
+      "a_sigma_6": {
+        "expression": "0",
+        "unit": "GeV**2",
+        "twist": 6
+      },
+      "t_sigma_6": {
+        "expression": "2 * phi6_prime_0",
+        "unit": "GeV**2",
+        "twist": 6
+      }
+    },
+    "notes": [
+      "leading conformal spin 模型；24 个 DA 符号全部保留，零值为模型结论，不删除投影项。论文未明确绑定所列常数的数值重整化尺度，scale.value=null，不自动演化。",
+      "标量定义对应论文的夸克排列。LCDA.cq 仍为 EPJC 完整基底的独立味道绑定；真正重子振幅必须由后端固定 ket/bra 共轭及指标约定。"
+    ],
+    "flavor_order": [
+      "u",
+      "u",
+      "s"
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Sigma",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x1",
+          "parton": "quark",
+          "flavor": "q1"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "x2",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f3",
+          "expression": "x3",
+          "parton": "quark",
+          "flavor": "q3"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x1": "x1",
+        "x2": "x2",
+        "x3": "x3"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_permutation": "Permute the field_fractions as a joint map; do not infer a symmetry of the complete flavor-dependent baryon model."
+    }
+  },
+  {
+    "name": "Xi",
+    "source": "10.1103/PhysRevD.80.055015",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x1",
+      "x2",
+      "x3"
+    ],
+    "domain": [
+      "x1 > 0",
+      "x2 > 0",
+      "x3 > 0",
+      "x1 + x2 + x3 == 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "f": {
+        "value": 0.0099,
+        "unit": "GeV**2",
+        "error_plus": 0.0004,
+        "error_minus": 0.0004
+      },
+      "lambda1": {
+        "value": -0.028,
+        "unit": "GeV**2",
+        "error_plus": 0.001,
+        "error_minus": 0.001
+      },
+      "lambda2": {
+        "value": 0.052,
+        "unit": "GeV**2",
+        "error_plus": 0.002,
+        "error_minus": 0.002
+      },
+      "lambda3": {
+        "value": 0.017,
+        "unit": "GeV**2",
+        "error_plus": 0.001,
+        "error_minus": 0.001
+      },
+      "m_xi": {
+        "value": 1.315,
+        "unit": "GeV",
+        "source": "PDG"
+      }
+    },
+    "auxiliary": {
+      "phi3_0": "f",
+      "phi6_0": "f",
+      "phi4_0": "(f + lambda1) / 2",
+      "phi5_0": "(f + lambda1) / 2",
+      "psi4_0": "(f - lambda1) / 2",
+      "psi5_0": "(f - lambda1) / 2",
+      "phi3_prime_0": "(4 * lambda3 - lambda2) / 6",
+      "phi6_prime_0": "(4 * lambda3 - lambda2) / 6",
+      "xi5_0": "-(4 * lambda3 - lambda2) / 6",
+      "phi4_prime_0": "(8 * lambda3 - 3 * lambda2) / 6",
+      "xi4_0": "(8 * lambda3 - 3 * lambda2) / 6",
+      "phi5_prime_0": "lambda2 / 6",
+      "xi5_prime_0": "-lambda2 / 6",
+      "xi4_prime_0": "(12 * lambda3 - 5 * lambda2) / 6"
+    },
+    "derived": {},
+    "distributions": {
+      "v_xi_1": {
+        "expression": "120 * x1 * x2 * x3 * phi3_0",
+        "unit": "GeV**2",
+        "twist": 3
+      },
+      "a_xi_1": {
+        "expression": "0",
+        "unit": "GeV**2",
+        "twist": 3
+      },
+      "t_xi_1": {
+        "expression": "120 * x1 * x2 * x3 * phi3_prime_0",
+        "unit": "GeV**2",
+        "twist": 3
+      },
+      "s_xi_1": {
+        "expression": "6 * (x2 - x1) * x3 * (xi4_0 + xi4_prime_0)",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "p_xi_1": {
+        "expression": "6 * (x2 - x1) * x3 * (xi4_0 - xi4_prime_0)",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "v_xi_2": {
+        "expression": "24 * x1 * x2 * phi4_0",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "a_xi_2": {
+        "expression": "0",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "v_xi_3": {
+        "expression": "12 * x3 * (1 - x3) * psi4_0",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "a_xi_3": {
+        "expression": "-12 * x3 * (x1 - x2) * psi4_0",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "t_xi_2": {
+        "expression": "24 * x1 * x2 * phi4_prime_0",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "t_xi_3": {
+        "expression": "6 * x3 * (1 - x3) * (xi4_0 + xi4_prime_0)",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "t_xi_7": {
+        "expression": "6 * x3 * (1 - x3) * (xi4_prime_0 - xi4_0)",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "s_xi_2": {
+        "expression": "3 / 2 * (x1 - x2) * (xi5_0 + xi5_prime_0)",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "p_xi_2": {
+        "expression": "3 / 2 * (x1 - x2) * (xi5_0 - xi5_prime_0)",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "v_xi_4": {
+        "expression": "3 * (1 - x3) * psi5_0",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "a_xi_4": {
+        "expression": "3 * (x1 - x2) * psi5_0",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "v_xi_5": {
+        "expression": "6 * x3 * phi5_0",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "a_xi_5": {
+        "expression": "0",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "t_xi_4": {
+        "expression": "-3 / 2 * (x1 + x2) * (xi5_prime_0 + xi5_0)",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "t_xi_5": {
+        "expression": "6 * x3 * phi5_prime_0",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "t_xi_8": {
+        "expression": "3 / 2 * (x1 + x2) * (xi5_prime_0 - xi5_0)",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "v_xi_6": {
+        "expression": "2 * phi6_0",
+        "unit": "GeV**2",
+        "twist": 6
+      },
+      "a_xi_6": {
+        "expression": "0",
+        "unit": "GeV**2",
+        "twist": 6
+      },
+      "t_xi_6": {
+        "expression": "2 * phi6_prime_0",
+        "unit": "GeV**2",
+        "twist": 6
+      }
+    },
+    "notes": [
+      "leading conformal spin 模型；24 个 DA 符号全部保留，零值为模型结论，不删除投影项。论文未明确绑定所列常数的数值重整化尺度，scale.value=null，不自动演化。",
+      "标量定义对应论文的夸克排列。LCDA.cq 仍为 EPJC 完整基底的独立味道绑定；真正重子振幅必须由后端固定 ket/bra 共轭及指标约定。"
+    ],
+    "flavor_order": [
+      "s",
+      "s",
+      "q"
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Xi",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x1",
+          "parton": "quark",
+          "flavor": "q1"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "x2",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f3",
+          "expression": "x3",
+          "parton": "quark",
+          "flavor": "q3"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x1": "x1",
+        "x2": "x2",
+        "x3": "x3"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_permutation": "Permute the field_fractions as a joint map; do not infer a symmetry of the complete flavor-dependent baryon model."
+    }
+  },
+  {
+    "name": "Lambda",
+    "source": "G. S. Bali et al. (RQCD), Eur. Phys. J. A 55 (2019) 116",
+    "scale": {
+      "value": 1.0,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x1",
+      "x2",
+      "x3"
+    ],
+    "domain": [
+      "x1 > 0",
+      "x2 > 0",
+      "x3 > 0",
+      "x1 + x2 + x3 == 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "f": {
+        "value": 0.0062,
+        "unit": "GeV**2",
+        "error_plus": 0.00011,
+        "error_minus": 9e-05
+      },
+      "phi10": {
+        "value": 0.000719,
+        "unit": "GeV**2",
+        "error_plus": 4e-05,
+        "error_minus": 4.4e-05
+      },
+      "phi11": {
+        "value": 0.000294,
+        "unit": "GeV**2",
+        "error_plus": 5.8e-05,
+        "error_minus": 5.8e-05
+      },
+      "pi10": {
+        "value": 0.000252,
+        "unit": "GeV**2",
+        "error_plus": 4e-05,
+        "error_minus": 3.3e-05
+      },
+      "lambda1": {
+        "value": -0.0376,
+        "unit": "GeV**2",
+        "error_plus": 0.0035,
+        "error_minus": 0.0035
+      },
+      "lambda2": {
+        "value": 0.0883,
+        "unit": "GeV**2",
+        "error_plus": 0.0046,
+        "error_minus": 0.0046
+      },
+      "lambda3": {
+        "value": -0.0467,
+        "unit": "GeV**2",
+        "error_plus": 0.0045,
+        "error_minus": 0.0045
+      },
+      "m_lambda": {
+        "value": 1.116,
+        "unit": "GeV",
+        "source": "PDG"
+      }
+    },
+    "auxiliary": {
+      "phi3_0": "f",
+      "phi6_0": "f",
+      "phi4_0": "-(f - lambda1 / Sqrt(6)) / 2",
+      "phi5_0": "-(f - lambda1 / Sqrt(6)) / 2",
+      "psi4_0": "(f + lambda1 / Sqrt(6)) / 2",
+      "psi5_0": "(f + lambda1 / Sqrt(6)) / 2",
+      "xi4_0": "-lambda2 / (2 * Sqrt(6))",
+      "xi5_0": "-lambda2 / (2 * Sqrt(6))",
+      "xi4_prime_0": "-lambda3 / Sqrt(6)",
+      "xi5_prime_0": "-lambda3 / Sqrt(6)"
+    },
+    "derived": {},
+    "distributions": {
+      "v_lambda_1": {
+        "expression": "120 * x1 * x2 * x3 * (x1 - x2) * (21 * Sqrt(6) / 4 * phi11 - 7 * Sqrt(6) / 4 * phi10)",
+        "unit": "GeV**2",
+        "twist": 3
+      },
+      "a_lambda_1": {
+        "expression": "120 * x1 * x2 * x3 * (-f + 7 * Sqrt(6) / 4 * (phi11 + phi10) * (x1 + x2) - 14 * Sqrt(6) / 4 * x3 * (phi11 + phi10))",
+        "unit": "GeV**2",
+        "twist": 3
+      },
+      "t_lambda_1": {
+        "expression": "120 * x1 * x2 * x3 * pi10 * 7 * Sqrt(6) / 2 * (x1 - x2)",
+        "unit": "GeV**2",
+        "twist": 3
+      },
+      "s_lambda_1": {
+        "expression": "6 * x3 * (1 - x3) * (xi4_0 + xi4_prime_0)",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "p_lambda_1": {
+        "expression": "6 * x3 * (1 - x3) * (xi4_0 - xi4_prime_0)",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "v_lambda_2": {
+        "expression": "0",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "a_lambda_2": {
+        "expression": "-24 * x1 * x2 * phi4_0",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "v_lambda_3": {
+        "expression": "12 * (x1 - x2) * x3 * psi4_0",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "a_lambda_3": {
+        "expression": "-12 * x3 * (1 - x3) * psi4_0",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "t_lambda_2": {
+        "expression": "0",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "t_lambda_3": {
+        "expression": "6 * (x2 - x1) * x3 * (-xi4_0 + xi4_prime_0)",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "t_lambda_7": {
+        "expression": "-6 * (x1 - x2) * x3 * (xi4_0 + xi4_prime_0)",
+        "unit": "GeV**2",
+        "twist": 4
+      },
+      "s_lambda_2": {
+        "expression": "3 / 2 * (x1 + x2) * (xi5_0 + xi5_prime_0)",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "p_lambda_2": {
+        "expression": "3 / 2 * (x1 + x2) * (xi5_0 - xi5_prime_0)",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "v_lambda_4": {
+        "expression": "3 * (x2 - x1) * psi5_0",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "a_lambda_4": {
+        "expression": "-3 * (1 - x3) * psi5_0",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "v_lambda_5": {
+        "expression": "0",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "a_lambda_5": {
+        "expression": "-6 * x3 * phi5_0",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "t_lambda_4": {
+        "expression": "-3 / 2 * (x1 - x2) * (xi5_0 + xi5_prime_0)",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "t_lambda_5": {
+        "expression": "0",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "t_lambda_8": {
+        "expression": "-3 / 2 * (x1 - x2) * (xi5_0 - xi5_prime_0)",
+        "unit": "GeV**2",
+        "twist": 5
+      },
+      "v_lambda_6": {
+        "expression": "0",
+        "unit": "GeV**2",
+        "twist": 6
+      },
+      "a_lambda_6": {
+        "expression": "-2 * phi6_0",
+        "unit": "GeV**2",
+        "twist": 6
+      },
+      "t_lambda_6": {
+        "expression": "0",
+        "unit": "GeV**2",
+        "twist": 6
+      }
+    },
+    "notes": [
+      "2026-10-26：数值改用 G. S. Bali et al. (RQCD), Eur. Phys. J. A 55 (2019) 116；此处数值及 1 GeV 尺度按 EPJC86(2026)103 第3节引用[32]录入。",
+      "24项 twist-3/4/5/6=3/9/9/3；领先twist包含 phi10/phi11/pi10，V1/T1 不再设零。",
+      "函数及参数约定按 10.1140/epjc/s10052-026-15295-x 式(28)-(31)，不得混用旧 NPA821(2009) 的 lambda 归一化关系；lambda2/lambda3 为已定符号的独立参数。",
+      "P1 按新公式来源式(29)含 x3，旧来源疑点状态不再适用。flavor_order=(u,d,s)，硬核若用(s,u,d)须显式重排。",
+      "不自动进行尺度演化或误差传播；旧Lambda记录归档于 history/Lambda_before_RQCD_20261026.json。"
+    ],
+    "flavor_order": [
+      "u",
+      "d",
+      "s"
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Lambda",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x1",
+          "parton": "quark",
+          "flavor": "q1"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "x2",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f3",
+          "expression": "x3",
+          "parton": "quark",
+          "flavor": "q3"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x1": "x1",
+        "x2": "x2",
+        "x3": "x3"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_permutation": "Permute the field_fractions as a joint map; do not infer a symmetry of the complete flavor-dependent baryon model."
+    }
+  }
+]

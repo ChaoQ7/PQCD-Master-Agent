@@ -1,0 +1,166 @@
+{
+  "schema": "pqcd_master.lcda_library.v1",
+  "source": "/Users/shourong/Documents/work/my_work/科研/2026/RDLambda/CPQCD/resources/factorization/lcda",
+  "copied_at": "2026-10-27T09:36:06+08:00",
+  "files": {
+    "FIELD_CONVENTIONS.md": {
+      "sha256": "9b22b32867012305b14c3c8de10f83a8e29e1db2cf29e17bca94e0692039ce8c",
+      "bytes": 6567
+    },
+    "FLAVOR_MIXING.cq": {
+      "sha256": "e5d7f8336e651fd26f120547efafc5435514609e553f8f45330cdd2b8da8170f",
+      "bytes": 3476
+    },
+    "LCDA.cq": {
+      "sha256": "e5797d08542eb291a09f3df448670a2da3298f900671a34db863baf3d2debbfe",
+      "bytes": 494379
+    },
+    "LCDA_2M_P.cq": {
+      "sha256": "8fcf79d2c3860e7e6c45a9f490447cb0826ffb81f7ebaae5256fd0d28eeb0383",
+      "bytes": 337393
+    },
+    "NLCDA_2M_P.cq": {
+      "sha256": "11947222c68f724568620bcfee4b03eaf3901172d9df2c55f86d9de228db43ad",
+      "bytes": 156409
+    },
+    "NLCDA_BB.cq": {
+      "sha256": "a6c6bc52160c86c654ab5aceb1d99c870e63982038d4f751f226d9b294f43e56",
+      "bytes": 27627
+    },
+    "NLCDA_BM.cq": {
+      "sha256": "96f636b98ebdcbc214c090eb3f2981b501b86f65414930c2bbbbab408dd80f8d",
+      "bytes": 9726
+    },
+    "NLCDA_CB.cq": {
+      "sha256": "6dc3bd70d6d19ca38e71726178aeef74559a47f37adab739b743b135e4cb5c7f",
+      "bytes": 29041
+    },
+    "NLCDA_CC.cq": {
+      "sha256": "af547f6cf95b3ef2d8da9dbabff0d95c707646380715c26431b3e69eb28f162d",
+      "bytes": 15537
+    },
+    "NLCDA_HM.cq": {
+      "sha256": "04b4837f3fcd52a27ffc4708e562a1dd63cd62da0951ab744af966c5e5be134b",
+      "bytes": 14796
+    },
+    "NLCDA_LB.cq": {
+      "sha256": "574aabadb1806dcdb8ee952aba928145c796b63f66e894511df807065fef0f67",
+      "bytes": 30465
+    },
+    "NLCDA_PM.cq": {
+      "sha256": "43f58fba25b035336c748db6eba191c3b720038d1e61adf55e3b84bb6e3006b0",
+      "bytes": 65785
+    },
+    "NLCDA_VM.cq": {
+      "sha256": "082992e7280e84a5f4571b071f6f0ec899053afc2e340ceb9097c1f156930830",
+      "bytes": 112043
+    },
+    "README.md": {
+      "sha256": "cf0898902a7755c33951a937c12be217dc15c1302359f265059f818d78c878d0",
+      "bytes": 18604
+    },
+    "TWO_MESON_EPJC2025.md": {
+      "sha256": "71a896f232c4ce46ab37a35c4f72700cfd99c51f4471d009232176f292b2fe17",
+      "bytes": 19445
+    },
+    "TWO_MESON_FORM_FACTORS_P.cq": {
+      "sha256": "83984b7b3c929d4fe86f13347fa4693f7e0e2e8764a3db3e564aa8ba2bb5176b",
+      "bytes": 14096
+    },
+    "lcda.schema.json": {
+      "sha256": "ed39938e96124748f5a69cf4ea61d67a44992dff60c3201cf5cfa1fca1d0db10",
+      "bytes": 30434
+    },
+    "sources/KAON_COMMON_SOURCE.cq": {
+      "sha256": "1a1b6f796220e2c05e7e4da6b717fc179f20485c25a410069bb2c8897c7de0fe",
+      "bytes": 56197
+    },
+    "KAON_CHARGE_STATES.md": {
+      "sha256": "3e85992c311268267966f0ef4d13ee69d2f3b1933c5533fb787417aa26488b95",
+      "bytes": 2194
+    },
+    "PAIR_CHARGE_CHANNELS_P.cq": {
+      "sha256": "f356a3e255d25280014a982a757b033ed4a0f5dddacf0227d62d7f4a4aab9a4e",
+      "bytes": 6052
+    },
+    "PAIR_CHARGE_CHANNELS_P.md": {
+      "sha256": "50cb93192295678d45d8477481b23d8d0e1dc14698fb7f8dea0d7f565797efaf",
+      "bytes": 2720
+    },
+    "NLCDA_2M_S.cq": {
+      "sha256": "50181679fca0943b253e646f33436c073ae617a5f4858c54e511831db5bf621a",
+      "bytes": 90189
+    },
+    "LCDA_2M_S.cq": {
+      "sha256": "1e72a7c8d84c90aa1e7438e9f1bd9fab247fafb9ca1deded103fc634f522d09c",
+      "bytes": 204421
+    },
+    "source_moments.py": {
+      "sha256": "a81d220c2bf0901d27fdd85e05e1fdbad0280a28a55f551beb84242686c13fc1",
+      "bytes": 1711
+    },
+    "S_WAVE_CONVENTIONS.cq": {
+      "sha256": "a7a579adb2fab1bc41b8885a8dd49285e6529b96ed691d61e23d1616a5769c4e",
+      "bytes": 2029
+    },
+    "PAIR_CHARGE_CHANNELS_S.cq": {
+      "sha256": "d2cad2fbd8473ccad474be692c64e031df14f7502c3a3951d1f91db1c64376d9",
+      "bytes": 10922
+    },
+    "PAIR_CHARGE_CHANNELS_S.md": {
+      "sha256": "1b2fad2a2c1db3b0487e5187d17482a0d1d8eff6806c3473ff6409366790e623",
+      "bytes": 1001
+    },
+    "S_WAVE_LCDA.md": {
+      "sha256": "27b86c884e1cda0667aac0639ee39e5aae4cdfd1f2915f3ecac6e4f401f4e493",
+      "bytes": 8417
+    },
+    "TWO_MESON_FORM_FACTORS_S.cq": {
+      "sha256": "3f3f76d5f178393ade9669c0a207c65ab58b311c7d9af0587b1c82719e68f52e",
+      "bytes": 12782
+    },
+    "p_wave_line_shape.py": {
+      "sha256": "a1155d2a2d9ae7fd655501854c6d21e6f5f7a480001230561f8ffb18b627cdc1",
+      "bytes": 3508
+    }
+  },
+  "synced_at": "2026-10-29",
+  "updated_files": [
+    "FIELD_CONVENTIONS.md",
+    "FLAVOR_MIXING.cq",
+    "LCDA.cq",
+    "LCDA_2M_P.cq",
+    "NLCDA_2M_P.cq",
+    "NLCDA_BB.cq",
+    "NLCDA_BM.cq",
+    "NLCDA_CB.cq",
+    "NLCDA_CC.cq",
+    "NLCDA_HM.cq",
+    "NLCDA_LB.cq",
+    "NLCDA_PM.cq",
+    "NLCDA_VM.cq",
+    "README.md",
+    "TWO_MESON_EPJC2025.md",
+    "TWO_MESON_FORM_FACTORS_P.cq",
+    "lcda.schema.json",
+    "p_wave_line_shape.py"
+  ],
+  "flavor_mixing_updated_at": "2026-11-06",
+  "two_meson_updated_at": "2026-11-11",
+  "two_meson_source": "10.1140/epjc/s10052-025-14130-z",
+  "matrix_element_updated_at": "2026-11-16",
+  "field_conventions_updated_at": "2026-11-18",
+  "field_conventions_scope": {
+    "projectors": 42,
+    "scalar_models": 42,
+    "original_physics_expressions_unchanged": true,
+    "automatic_X_amplitude_binding": {
+      "two_field_mesons": true,
+      "explicit_baryon_records": "existing indexed path retained",
+      "automatic_new_baryon_C_transform": false
+    }
+  },
+  "s_wave_updated_at": "2026-11-22",
+  "s_wave_source": "PQCD_Master_S_Wave_Update_1.1.0; merged into current interfaces",
+  "p_wave_filenames_updated_at": "2026-11-22"
+}

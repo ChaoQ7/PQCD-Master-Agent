@@ -1,0 +1,46 @@
+extraction_method:
+- interaction: vector_current
+  method: gram_projection
+  steps:
+  - Form G_ij=p_i dot p_j and c_i=p_i dot J, then solve G*f=c.
+  - Map f1,f2 to Fplus,F0 before Fourier transformation and convolution.
+  checks:
+  - Require an invertible Gram matrix at symbolic general kinematics.
+  - Require J-f1*p1-f2*p2 to vanish componentwise.
+  - At q^2=0 verify F0=Fplus after projection.
+- interaction: tensor_current
+  method: tensor_contraction
+  steps:
+  - Contract J with the declared basis B and divide by B dot B.
+  checks:
+  - Require nonzero B dot B.
+  - Require J-FT*B to vanish componentwise.
+matrix_element_definitions:
+- interaction: vector_current
+  current: vector
+  matrix_element: <K|J_Gamma|B>
+  decomposition: J^mu = f1*p1^mu + f2*p2^mu
+  conventions: q=p1-p2; eta=1-q^2/m^2; neglect final-state mass squared in kinematics.
+    Fplus=(f1+f2)/2; F0=((2-eta)*f1+eta*f2)/2. No GF, CKM or Wilson coefficients in
+    these current form factors.
+  basis:
+  - p
+  - p_prime
+  coefficients:
+  - f1
+  - f2
+  observables:
+    Fplus: (f1 + f2) / 2
+    F0: ((2 - eta) * f1 + eta * f2) / 2
+- interaction: tensor_current
+  current: tensor
+  matrix_element: <K|J_Gamma|B>
+  decomposition: J^{mu nu} = 2*I*FT*(p2^mu*q^nu-q^mu*p2^nu)/(m*(1+r))
+  conventions: q=p1-p2; sigma^{mu nu}=i[gamma^mu,gamma^nu]/2; r=m_K/m_B. Retain 1+r
+    in the tensor definition despite neglecting m_K^2 in kinematics.
+  basis:
+  - 2 * I * Wedge(p_prime, q) / (m * (1 + r))
+  coefficients:
+  - ftensor
+  observables:
+    FT: ftensor

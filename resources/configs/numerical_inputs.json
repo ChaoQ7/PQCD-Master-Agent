@@ -1,0 +1,74 @@
+{
+  "q2_GeV2": 0.0,
+  "states": {
+    "B": {
+      "mass_parameter": "m_b",
+      "qualification": "B-Ktest mb=5.280 GeV; use the same mass as the B LCDA model"
+    },
+    "K": {
+      "mass_GeV": 0.494,
+      "qualification": "B-Ktest mp=0.494 GeV; consistent with m_k in the K LCDA model"
+    },
+    "pi": {
+      "mass_parameter": "m_pi",
+      "qualification": "Charged-pion physical mass from the selected pi NLCDA model; used in r=m_pi/m_B for tensor normalization. Neutral-pion channels require a separate mass choice."
+    },
+    "eta": {
+      "mass_GeV": 0.547862,
+      "qualification": "Physical eta mass, PDG nominal value in GeV; tensor normalization only, not the chiral parameter."
+    },
+    "eta_prime": {
+      "mass_GeV": 0.95778,
+      "qualification": "Physical eta-prime mass, PDG nominal value in GeV; tensor normalization only."
+    },
+    "K_plus": {
+      "mass_parameter": "m_k",
+      "qualification": "Use the selected explicit charge-state LCDA mass; neutral partners follow the documented isospin approximation."
+    },
+    "K_minus": {
+      "mass_parameter": "m_k",
+      "qualification": "Use the selected explicit charge-state LCDA mass; neutral partners follow the documented isospin approximation."
+    },
+    "K_zero": {
+      "mass_parameter": "m_k",
+      "qualification": "Use the selected explicit charge-state LCDA mass; neutral partners follow the documented isospin approximation."
+    },
+    "K_bar_zero": {
+      "mass_parameter": "m_k",
+      "qualification": "Use the selected explicit charge-state LCDA mass; neutral partners follow the documented isospin approximation."
+    },
+    "Kstar_plus_L": {
+      "mass_parameter": "m_kstar",
+      "qualification": "Use the selected explicit charge-state LCDA mass; neutral partners follow the documented isospin approximation."
+    },
+    "Kstar_plus_T": {
+      "mass_parameter": "m_kstar",
+      "qualification": "Use the selected explicit charge-state LCDA mass; neutral partners follow the documented isospin approximation."
+    },
+    "Kstar_minus_L": {
+      "mass_parameter": "m_kstar",
+      "qualification": "Use the selected explicit charge-state LCDA mass; neutral partners follow the documented isospin approximation."
+    },
+    "Kstar_minus_T": {
+      "mass_parameter": "m_kstar",
+      "qualification": "Use the selected explicit charge-state LCDA mass; neutral partners follow the documented isospin approximation."
+    },
+    "Kstar_zero_L": {
+      "mass_parameter": "m_kstar",
+      "qualification": "Use the selected explicit charge-state LCDA mass; neutral partners follow the documented isospin approximation."
+    },
+    "Kstar_zero_T": {
+      "mass_parameter": "m_kstar",
+      "qualification": "Use the selected explicit charge-state LCDA mass; neutral partners follow the documented isospin approximation."
+    },
+    "Kstar_bar_zero_L": {
+      "mass_parameter": "m_kstar",
+      "qualification": "Use the selected explicit charge-state LCDA mass; neutral partners follow the documented isospin approximation."
+    },
+    "Kstar_bar_zero_T": {
+      "mass_parameter": "m_kstar",
+      "qualification": "Use the selected explicit charge-state LCDA mass; neutral partners follow the documented isospin approximation."
+    }
+  },
+  "qualification": "Default evaluation point q^2=0; integration and evolution settings remain in numerical_defaults.json."
+}

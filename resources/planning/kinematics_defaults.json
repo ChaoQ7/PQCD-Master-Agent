@@ -1,0 +1,15 @@
+{
+  "schema": "pqcd.kinematics-defaults.v1",
+  "scheme": "large_recoil",
+  "source": "user_default",
+  "question_policy": "Do not ask to reconfirm the default; explicit task overrides take precedence.",
+  "two_valence_heavy_to_light": {
+    "massless_final_kinematics": true,
+    "numerator_transverse_zero": true,
+    "numerator_initial_fraction_zero": true,
+    "denominator_transverse_retained": true,
+    "heavy_mass_equal_hadron": true,
+    "light_quark_masses": "zero",
+    "physical_definition_masses": "retain"
+  }
+}

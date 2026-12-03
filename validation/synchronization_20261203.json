@@ -1,0 +1,15 @@
+{
+  "source_manifest_files": 349,
+  "updated_runtime_files": [
+    "agent_dialogue.py",
+    "calculation_pipeline.py",
+    "planning_host.py",
+    "prompts/agent_plan.md",
+    "tests_interactive/test_pipeline.py"
+  ],
+  "all_other_runtime_files_match_source": true,
+  "keys_excluded": true,
+  "date": "2026-12-03",
+  "previous_package": "PQCD-Standalone-Agent-macOS-1.1.5-20261127.zip",
+  "summary": "Synchronized the current local source; result modulus is taken after integration and saved results can be redisplayed without recalculation."
+}

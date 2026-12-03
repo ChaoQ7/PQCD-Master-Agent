@@ -1,0 +1,91 @@
+{
+  "profile": "external_parton_sudakov_v4",
+  "scope": "Per-light-valence-parton evolution; Fourier kernels supply each external state's impact parameter and the graph's internal-line routing",
+  "reference": "B-Ktest/BtoK FFs Numerical Results.py: suda, ss, alphas and St; RDLambda d7.cpp: explicit per-light-valence-parton Sudakov sum and no baryon jet factor; hep-ph/0211272 Secs. II-III and Fig. 1, 2012.15074 hard kernels, 2103.00642 appendix: meson threshold prescriptions",
+  "scale": "t=max(sqrt(abs(v_j)) for all internal virtualities, inverse nonzero independent state impact distances); local distances eliminated to zero do not set t",
+  "evolution": {
+    "scheme": "nll",
+    "beta2": 0.0,
+    "nf": 4,
+    "lambda_qcd": 0.25,
+    "mu_min": null,
+    "threshold_c": 0.3,
+    "euler_gamma": 0.5772157
+  },
+  "parton_sudakov": {
+    "light_flavors": [
+      "u",
+      "d",
+      "s"
+    ],
+    "rule": "Add one SudakovS(Q,b_state) for each declared light valence quark or antiquark. Select the LCDA light-cone ray from its independent-fraction tangent, or the explicit lightlike valence momenta when no chart ray is available; Q is the parton's component on that ray. Retain mass-dependent conjugate components in the original momenta and hard propagators. Heavy valence flavors are excluded."
+  },
+  "valence_rg_rules": {
+    "1_light_1_heavy": {
+      "weight": "5/3",
+      "reference": "B-Ktest meson Sudakov convention; heavy-light valence pair"
+    },
+    "2_light_0_heavy": {
+      "weight": "2",
+      "reference": "B-Ktest meson Sudakov convention; light valence pair"
+    },
+    "2_light_1_heavy": {
+      "weight": "8/3",
+      "reference": "RDLambda Program_O7_tree/Cpp/calc/d7.cpp and Program_note_d1/others/author_evolution.py; Lambda_b"
+    },
+    "3_light_0_heavy": {
+      "weight": "3",
+      "reference": "RDLambda Program_O7_tree/Cpp/calc/d7.cpp and Program_note_d1/others/author_evolution.py; Lambda"
+    }
+  },
+  "topology_jet_rules": {
+    "transition_current": {
+      "function": "Threshold",
+      "argument_key": "threshold_x",
+      "internal_line": "quark_propagator",
+      "reason": "two-parton B transition: include the internal-quark endpoint jet"
+    },
+    "factorizable_emission": {
+      "function": "Threshold",
+      "argument_key": "threshold_x",
+      "internal_line": "quark_propagator",
+      "reason": "factorizable emission: one final local-current matrix element is independent of the hard gluon"
+    },
+    "factorizable_annihilation": {
+      "function": "Threshold",
+      "argument_key": "threshold_x",
+      "internal_line": "quark_propagator",
+      "reason": "factorizable annihilation: the initial B local-current matrix element is independent of the hard gluon"
+    },
+    "nonfactorizable_emission": {
+      "function": null,
+      "reason": "nonfactorizable emission: omit the threshold jet, J=1, in the adopted meson prescription"
+    },
+    "nonfactorizable_annihilation": {
+      "function": null,
+      "reason": "nonfactorizable annihilation: omit the threshold jet, J=1, in the adopted meson prescription"
+    }
+  },
+  "threshold_argument_rules": {
+    "default": "Unshifted LCDA endpoint fraction from the saved internal-quark cut",
+    "two_meson_lcda": {
+      "prescription": "two_meson_affine_virtuality",
+      "selection": "Automatic when an actual external projector uses a library record of type two-meson; all charges, flavors and partial-wave labels use the same structural rule, without a process-name whitelist",
+      "topologies": ["transition_current", "factorizable_emission", "factorizable_annihilation"],
+      "argument": "For the selected quark's saved signed longitudinal virtuality V=C*(x-x0), xi=Abs(V/C); a zero shift retains x exactly on the valence-fraction domain",
+      "requirements": "One affine LCDA endpoint fraction, nonzero slope independent of that fraction, no additional independent integration fractions in V; exact propagator/Fourier identity binding. A missing or ambiguous definition raises a specific error.",
+      "source": "User-selected two-meson prescription, 2026-11-20; supplied propagator-and-threshold-binding proposal, Sections 3,5,6 (A65/A66 as quoted in that proposal)",
+      "scope": "This binds the selected model; tree-level virtuality differentiation is not a derivation of threshold resummation. Baryon veto and nonfactorizable omissions take precedence; neither propagators, i0 nor LCDA definitions are changed."
+    }
+  },
+  "jet_scope": "Classify saved CXZ connections for two-parton B transitions or B -> M M at one-hard-gluon order. A two-meson DA is one two-parton state. Cut the weak-adjacent internal quark to identify the LCDA endpoint fraction. When a two-meson LCDA is present, bind its selected affine longitudinal-quark-virtuality prescription; otherwise retain the original LCDA x or 1-x. Nonfactorizable omission is an approximation; c=0.3 is this numerical profile's model choice, not a universal value.",
+  "baryon_jet_policy": "Never include a jet/threshold function when any initial or final hadron is a baryon or antibaryon, regardless of its topology.",
+  "double_log_cap": "CappedExp(-sum_i SudakovS(Q_i,b_state_i), 0); multiply the configured per-state RG exponent afterward, then AlphaS(t) and only the selected topology's routed jet function.",
+  "qualification": "Per-parton evolution is assembled after the Fourier impact constraints. Local distances have no TMD evolution. Baryon distance is max(|b1|,|b2|,|b1-b2|); baryon jet is always 1. RG weights and numerical profiles are source conventions. Quadratic transverse Fourier kernels support parameter integrals and rank constraints; other kernels remain explicit Fourier integrals. Stage five lowers actual definite integrals; numerical symbols, DA models, special functions and their domains must be defined. Unknown meson jet topologies fail instead of guessing a multiplier.",
+  "impact_domain": {
+    "rule": "0 < b_state < 1/Lambda_QCD for every nonlocal distance in SudakovS and QuarkRG",
+    "numerical_upper": "(1-1e-8)/active lambda_qcd; an explicit smaller bmax is honored",
+    "cartesian": "Constrain the supplied vector norms or correlated effective distances; an ordinary transverse vector has disk b_x^2+b_y^2 < bmax^2, not an unrestricted square",
+    "evaluation": "Exclude out-of-domain points before evaluating perturbative evolution functions; preserve coordinate Jacobians exactly once"
+  }
+}

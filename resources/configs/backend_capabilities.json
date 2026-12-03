@@ -1,0 +1,208 @@
+{
+  "status": "definition_driven_tree_tensor_workflow",
+  "entrypoint": "core_architecture/process_backend.py (C++计算 default; Python计算 reference selectable)",
+  "planning_contract": "pqcd.channel.v2",
+  "implemented_profiles": [
+    "task_sympy_qqbar_lo_v1",
+    "indexed_tree_tensor_amplitudes_v1"
+  ],
+  "planned_profiles": [],
+  "stages": {
+    "amplitude": "symbolic LCDA note and explicit LCDA substitution; stage three contracts saved rule tensors, including paired baryon projectors and open chains",
+    "algebra": "implemented_task_defined_native",
+    "fourier": "implemented_task_defined_native",
+    "assembly": "implemented_task_defined_native",
+    "verify": "implemented_task_defined_native",
+    "spec_check": "implemented_task_defined_native",
+    "build": "implemented_indexed_graph_builder"
+  },
+  "input_loader_implemented": true,
+  "symbol_engines": {
+    "default": "native",
+    "native": "C++计算：SymEngine C++ + FLINT C; no SymPy import or fallback",
+    "reference": "Python计算：SymPy; select explicitly with --symbol-engine sympy"
+  },
+  "export_implemented": true,
+  "scope": "External states, field flow, momenta, CQ projectors and registered interactions determine endpoint graphs and tensors. No process-name, final-count, two-meson-type or previously-successful-channel admission list. Radial formulas are optional optimizations of matching expressions. Each consuming stage checks its concrete operations.",
+  "limitations": [
+    "No D-dimensional algebra or loop amplitudes.",
+    "Radial Fourier stage supports positive spacelike longitudinal virtualities and the implemented two-propagator transverse forms; transverse numerators must vanish after declared substitutions.",
+    "Projector physics, field order and LCDA conventions require source-backed model/human review; algebra tests do not prove these inputs.",
+    "Clifford checks use declared exact rational samples, not a general trace proof.",
+    "Evolution/DA functions are external inputs. Numerical form-factor integration is provided by X-numerical after explicit strategy projection."
+  ],
+  "legacy_regression_profiles": [],
+  "algebra_api": {
+    "naming": "Functions start uppercase (PascalCase); symbolic variable identifiers are lowercase.",
+    "legacy_names_supported": false,
+    "python_syntax": "Parentheses for calls, ** for powers; built-in Python control statements remain Python.",
+    "constants": [
+      "I",
+      "E",
+      "pi",
+      "Infinity"
+    ],
+    "scalar_functions": [
+      "Sqrt",
+      "Exp",
+      "Sin",
+      "Cos",
+      "Tan",
+      "Log",
+      "Abs",
+      "Beta",
+      "Gamma",
+      "SP",
+      "Wedge"
+    ],
+    "interactive_functions": [
+      "Integrate",
+      "Simplify",
+      "Expand",
+      "Factor",
+      "D",
+      "Solve",
+      "Symbol",
+      "Symbols",
+      "Matrix",
+      "ImmutableMatrix",
+      "Fv",
+      "Bilinear",
+      "SetBackend",
+      "GetBackend",
+      "AlgebraBackend",
+      "GA",
+      "GS",
+      "Sigma",
+      "DiracTrace"
+    ],
+    "external_function_names": "Must start uppercase, e.g. Phi_B, Phi_K_A, Alpha_s.",
+    "symbols": "Lowercase identifiers, e.g. m, rk, phia, phib, mu, beta, nc. Scalar physical assumptions must still be declared for workflow inputs.",
+    "examples": [
+      "Integrate(Exp(-x**2), (x, -Infinity, Infinity))",
+      "Sqrt(4*Pi*alpha)",
+      "Beta(a, b)",
+      "Fv(\"p\", mass=m)",
+      "Bilinear(u, GA(mu), u)"
+    ],
+    "scope": "Shared public pqcd_algebra_PY API and GUI; restricted CQ/process-definition parsing only accepts its declared scalar whitelist and data AST, never arbitrary eval."
+  },
+  "master_tools": {
+    "X-diagram": "Generate tree Feynman diagrams and one combined PDF",
+    "X-amplitude": "Assemble symbolic LCDA amplitudes, export expanded Python and editable TeX",
+    "X-simplify": "Contract saved tensors and simplify Dirac/colour expressions, export Python and editable TeX",
+    "X-resummation": "Extract declared coefficients, assemble Fourier/Sudakov/jet convolutions, export Python and editable TeX",
+    "X-numerical": "Generate standard C++/GSL program; compile and integrate only when numerical_result is requested",
+    "evolution": "resources/configs/sudakov_source.json",
+    "automatic_input": "Original plan/strategy YAML and libraries; generic endpoint binding with optional radial optimization; no process-specific input adapter required",
+    "coefficients": "strategy-driven covariant vector Gram projection, single-basis tensor contraction and scalar/matrix component extraction"
+  },
+  "two_meson_support": {
+    "library_available": true,
+    "projectors": "library/lcda/LCDA_2M_P.cq",
+    "scalar_distributions": "library/lcda/NLCDA_2M_P.cq",
+    "vacuum_form_factors": "library/lcda/TWO_MESON_FORM_FACTORS_P.cq",
+    "limitations": [
+      "The charge/flavor component, daughter/polarization/reference vectors and decomposition must be explicitly defined.",
+      "Time-like vacuum-to-pair form factors are DA model inputs, not B-to-pair transition results.",
+      "A callable stage is not advance certification of a future integral. Unsupported concrete mathematical operations are reported by that stage."
+    ],
+    "generic_plan_binding_implemented": true
+  },
+  "raw_tensor_amplitude": {
+    "entrypoint": "X-amplitude(run_id)",
+    "rules": "tools/feynman_rules.py",
+    "assembly": "tools/tensor_amplitude.py",
+    "scope": "Stored connected endpoint trees with registered bilinear currents, local chiral Hamiltonian and dipole vertices, QCD/QED vertices and CQ projection tensors. Free current indices and source momentum transfer are retained. Tensor structure rather than the CQ type string selects contraction. Matching has a resource budget, with no fixed gs_power<=4 gate.",
+    "representation": "momentum_space_tensor_amplitudes",
+    "external_convolution": {
+      "measure": "n-1 fractions and n-1 transverse vectors per valence hadron; elementary photons have fixed momentum and no LCDA integral",
+      "fourier_convention": "Phi(b)=int d2k exp(-i k.b) Phi(k); inverse d2b/(2pi)^2",
+      "integrals_evaluated": false
+    },
+    "outputs": [
+      "amplitudes.note.tex",
+      "amplitudes.py"
+    ],
+    "internal_steps": [
+      "symbolic_lcda_assembly",
+      "explicit_lcda_substitution"
+    ],
+    "simplification_consumer": true,
+    "fourier_consumer": true,
+    "numeric_consumer": "actual assembled-integral requirements checked by stage five",
+    "reduction": {
+      "entrypoint": "X-simplify(run_id)",
+      "implementation": "tools/tensor_reduction.py",
+      "inputs": [
+        "plan.yaml",
+        "amplitudes.py"
+      ],
+      "output": "amplitudes.simplified.py",
+      "external_spinors": "independent CQ-labelled components; no spin sum or on-shell projection",
+      "open_matrix_export": "OPEN_SPINOR_COEFFICIENTS",
+      "free_indices": "GRAPH_RECORDS.free_indices/free_shape; scalar, vector and tensor results retain their components"
+    },
+    "physical_projection": {
+      "entrypoint": "X-resummation(run_id)",
+      "inputs": [
+        "plan.yaml",
+        "strategy.yaml",
+        "feynman.cxz",
+        "amplitudes.simplified.py"
+      ],
+      "representations": [
+        "scalar",
+        "vector",
+        "tensor",
+        "matrix"
+      ],
+      "method": "exact_component_solve",
+      "scope": "explicit bases, declared comparison conditions, every graph/open chain/LCDA row; exact component back substitution",
+      "convolution_assembled": true
+    },
+    "fourier_assembly": {
+      "method": "one projection/Fourier/evolution/convolution coordinator",
+      "quadratic": "normalized Bessel/Feynman-parameter kernels; eliminate transverse delta constraints with Jacobians",
+      "other": "explicit Fourier integrals; closed_transverse_transform=false",
+      "numeric_ready": "null: stage five determines compilation from actual integrals and numerical definitions"
+    }
+  },
+  "matrix_element_contract": {
+    "planning": "task.matrix_element with explicit coefficient_policy and insertion_factor",
+    "decomposition": "matrix_element_definitions/extraction_method; observables; output coefficients",
+    "implemented": "covariant vector/tensor and scalar/matrix component extraction",
+    "not_implemented": [
+      "general angular partial-wave projection",
+      "general physical helicity projection"
+    ]
+  },
+  "admission_policy": {
+    "process_allowlist": false,
+    "stage_availability": "all five tools may be invoked in dependency order",
+    "requirements": "actual definitions, tensor nodes, mathematical operations and numerical data are checked by their consuming stage"
+  },
+  "joint_numerical_integration": {
+    "implementation": "tools/numeric_evaluate/integration.py",
+    "scope": "linear nested definite integrals, products and nonnegative integer powers of integrals; bound-variable scope; dependent finite/simplex and infinite domain maps; explicit Jacobians; one joint GSL VEGAS integrand",
+    "readiness": "actual numerical symbols, functions and domain definitions required; no Fourier-method or channel gate",
+    "not_joint_integrands": "nonlinear functions of an integral value and integral-valued bounds require separate evaluation",
+    "impact_domain": "The active Lambda_QCD fixes b_state < 1/Lambda_QCD. Cartesian and correlated distances use the same support, with guards before perturbative evaluation; only unrelated infinite domains use unbounded coordinate maps.",
+    "bessel_functions": {
+      "families": [
+        "I",
+        "K",
+        "J",
+        "Y",
+        "Hankel1",
+        "Hankel2"
+      ],
+      "orders": "real, including negative and noninteger orders",
+      "arguments": "real or complex; principal branch with explicitly declared +/-i0 preserved",
+      "implementation": "GSL positive real axis; vendored AMOS C++ (SciPy v1.15.3) for complex arguments",
+      "dependencies": "generated standalone C++17 program requires GSL only",
+      "diagnostics": "report singularity, overflow, precision loss or convergence failure",
+      "argument_compilation": "full upstream expression, including multiple radial variables, angles, Cartesian distances, Max/Abs and constants; exact branch-preserving virtuality/radius separation is optional, not an admission requirement; preserve measure, domain and Jacobian"
+    }
+  }
+}

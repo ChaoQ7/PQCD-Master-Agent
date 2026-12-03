@@ -1,0 +1,1006 @@
+[
+  {
+    "name": "H_b_to_d",
+    "type": "DeltaB1_DeltaC0_nonleptonic",
+    "description": "BBL Q1u,Q2u,Q1c,Q2c,Q3-Q10; b direction; q=d",
+    "operator_file": "Hamiltonian.txt",
+    "operators": [
+      "O1u",
+      "O2u",
+      "O1c",
+      "O2c",
+      "O3",
+      "O4",
+      "O5",
+      "O6",
+      "O7",
+      "O8",
+      "O9",
+      "O10"
+    ],
+    "bindings": {
+      "q": "d"
+    },
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6", "wilson_four_quark": "b2pik_lo_nf5_nf4"},
+    "coefficient_rule": "Each term is factor * ckm * wilson; sum terms. No additional common GF or penguin minus sign.",
+    "source": "hep-ph/9512380v1; chaps/heffpew.tex, eq:HeffdB1:1010",
+    "conjugate_of": "H_anti_b_to_anti_d",
+    "selection": {
+      "flavor_change": {
+        "b": -1,
+        "d": 1
+      },
+      "process_class": "nonleptonic",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_anti_b_to_anti_d",
+    "type": "DeltaB1_DeltaC0_nonleptonic",
+    "description": "BBL Q1u,Q2u,Q1c,Q2c,Q3-Q10; anti-b direction; q=d",
+    "operator_file": "Hamiltonian_hc.txt",
+    "operators": [
+      "O1u_hc",
+      "O2u_hc",
+      "O1c_hc",
+      "O2c_hc",
+      "O3_hc",
+      "O4_hc",
+      "O5_hc",
+      "O6_hc",
+      "O7_hc",
+      "O8_hc",
+      "O9_hc",
+      "O10_hc"
+    ],
+    "bindings": {
+      "q": "d"
+    },
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6", "wilson_four_quark": "b2pik_lo_nf5_nf4"},
+    "coefficient_rule": "Each term is factor * ckm * wilson; sum terms. No additional common GF or penguin minus sign.",
+    "source": "hep-ph/9512380v1; chaps/heffpew.tex, eq:HeffdB1:1010",
+    "conjugate_of": "H_b_to_d",
+    "selection": {
+      "flavor_change": {
+        "b": 1,
+        "d": -1
+      },
+      "process_class": "nonleptonic",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_b_to_s",
+    "type": "DeltaB1_DeltaC0_nonleptonic",
+    "description": "BBL Q1u,Q2u,Q1c,Q2c,Q3-Q10; b direction; q=s",
+    "operator_file": "Hamiltonian.txt",
+    "operators": [
+      "O1u",
+      "O2u",
+      "O1c",
+      "O2c",
+      "O3",
+      "O4",
+      "O5",
+      "O6",
+      "O7",
+      "O8",
+      "O9",
+      "O10"
+    ],
+    "bindings": {
+      "q": "s"
+    },
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6", "wilson_four_quark": "b2pik_lo_nf5_nf4"},
+    "coefficient_rule": "Each term is factor * ckm * wilson; sum terms. No additional common GF or penguin minus sign.",
+    "source": "hep-ph/9512380v1; chaps/heffpew.tex, eq:HeffdB1:1010",
+    "conjugate_of": "H_anti_b_to_anti_s",
+    "selection": {
+      "flavor_change": {
+        "b": -1,
+        "s": 1
+      },
+      "process_class": "nonleptonic",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_anti_b_to_anti_s",
+    "type": "DeltaB1_DeltaC0_nonleptonic",
+    "description": "BBL Q1u,Q2u,Q1c,Q2c,Q3-Q10; anti-b direction; q=s",
+    "operator_file": "Hamiltonian_hc.txt",
+    "operators": [
+      "O1u_hc",
+      "O2u_hc",
+      "O1c_hc",
+      "O2c_hc",
+      "O3_hc",
+      "O4_hc",
+      "O5_hc",
+      "O6_hc",
+      "O7_hc",
+      "O8_hc",
+      "O9_hc",
+      "O10_hc"
+    ],
+    "bindings": {
+      "q": "s"
+    },
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6", "wilson_four_quark": "b2pik_lo_nf5_nf4"},
+    "coefficient_rule": "Each term is factor * ckm * wilson; sum terms. No additional common GF or penguin minus sign.",
+    "source": "hep-ph/9512380v1; chaps/heffpew.tex, eq:HeffdB1:1010",
+    "conjugate_of": "H_b_to_s",
+    "selection": {
+      "flavor_change": {
+        "b": 1,
+        "s": -1
+      },
+      "process_class": "nonleptonic",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_b_to_d_CC_cu",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian.txt",
+    "operators": [
+      "O1_cu",
+      "O2_cu"
+    ],
+    "bindings": {
+      "q": "d"
+    },
+    "description": "charged-current nonleptonic flavor family c,u; exact CKM retained",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6", "wilson_four_quark": "b2pik_lo_nf5_nf4"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "selection": {
+      "flavor_change": {
+        "b": -1,
+        "c": 1,
+        "d": 1,
+        "u": -1
+      },
+      "process_class": "nonleptonic",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_b_to_d_CC_uc",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian.txt",
+    "operators": [
+      "O1_uc",
+      "O2_uc"
+    ],
+    "bindings": {
+      "q": "d"
+    },
+    "description": "charged-current nonleptonic flavor family u,c; exact CKM retained",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6", "wilson_four_quark": "b2pik_lo_nf5_nf4"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "selection": {
+      "flavor_change": {
+        "b": -1,
+        "c": -1,
+        "d": 1,
+        "u": 1
+      },
+      "process_class": "nonleptonic",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_b_to_d_radiative",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian.txt",
+    "operators": [
+      "O1u",
+      "O2u",
+      "O1c",
+      "O2c",
+      "O3",
+      "O4",
+      "O5",
+      "O6",
+      "O7",
+      "O8",
+      "O9",
+      "O10",
+      "O7gamma",
+      "O8g"
+    ],
+    "bindings": {
+      "q": "d"
+    },
+    "description": "Four-quark + dipole basis; retain lambda_u and lambda_c; no BBL lambda_u-neglect approximation",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6", "wilson_four_quark": "b2pik_lo_nf5_nf4"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "source": "BBL four-quark basis and heffbxs dipole/lepton operators, combined in full-CKM convention; reader-assembled",
+    "nonlocal_matrix_elements_required": true,
+    "selection": {
+      "flavor_change": {
+        "b": -1,
+        "d": 1
+      },
+      "process_class": "radiative",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_b_to_d_ll",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian.txt",
+    "operators": [
+      "O1u",
+      "O2u",
+      "O1c",
+      "O2c",
+      "O3",
+      "O4",
+      "O5",
+      "O6",
+      "O7",
+      "O8",
+      "O9",
+      "O10",
+      "O7gamma",
+      "O8g",
+      "O9V",
+      "O10A"
+    ],
+    "bindings": {
+      "q": "d",
+      "l": [
+        "e",
+        "mu",
+        "tau"
+      ]
+    },
+    "description": "Four-quark + dipole + semileptonic basis; retain lambda_u and lambda_c; no BBL lambda_u-neglect approximation",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6", "wilson_four_quark": "b2pik_lo_nf5_nf4"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "source": "BBL four-quark basis and heffbxs dipole/lepton operators, combined in full-CKM convention; reader-assembled",
+    "nonlocal_matrix_elements_required": true,
+    "selection": {
+      "flavor_change": {
+        "b": -1,
+        "d": 1
+      },
+      "process_class": "charged_lepton_pair",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_b_to_d_nunu",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian.txt",
+    "operators": [
+      "O_nunu"
+    ],
+    "bindings": {
+      "q": "d",
+      "l": [
+        "e",
+        "mu",
+        "tau"
+      ],
+      "sum_over_l": true
+    },
+    "description": "top-dominant SM neutrino FCNC",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "approximation": "BBL hxnu, charm/up corrections not included",
+    "selection": {
+      "flavor_change": {
+        "b": -1,
+        "d": 1
+      },
+      "process_class": "neutrino_pair",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_b_to_d_ll_Y_short_distance",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian.txt",
+    "operators": [
+      "O_ll_Y"
+    ],
+    "bindings": {
+      "q": "d",
+      "l": [
+        "e",
+        "mu",
+        "tau"
+      ]
+    },
+    "description": "alternative short-distance Bq->l+l- representation; do not add to H_*_ll",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "exclusive_alternative_to": "H_b_to_d_ll",
+    "selection": {
+      "flavor_change": {
+        "b": -1,
+        "d": 1
+      },
+      "process_class": "charged_lepton_pair",
+      "automatic": false
+    }
+  },
+  {
+    "name": "H_anti_b_to_anti_d_CC_cu",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian_hc.txt",
+    "operators": [
+      "O1_cu_hc",
+      "O2_cu_hc"
+    ],
+    "bindings": {
+      "q": "d"
+    },
+    "description": "charged-current nonleptonic flavor family c,u; exact CKM retained",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6", "wilson_four_quark": "b2pik_lo_nf5_nf4"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "selection": {
+      "flavor_change": {
+        "b": 1,
+        "c": -1,
+        "d": -1,
+        "u": 1
+      },
+      "process_class": "nonleptonic",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_anti_b_to_anti_d_CC_uc",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian_hc.txt",
+    "operators": [
+      "O1_uc_hc",
+      "O2_uc_hc"
+    ],
+    "bindings": {
+      "q": "d"
+    },
+    "description": "charged-current nonleptonic flavor family u,c; exact CKM retained",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6", "wilson_four_quark": "b2pik_lo_nf5_nf4"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "selection": {
+      "flavor_change": {
+        "b": 1,
+        "c": 1,
+        "d": -1,
+        "u": -1
+      },
+      "process_class": "nonleptonic",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_anti_b_to_anti_d_radiative",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian_hc.txt",
+    "operators": [
+      "O1u_hc",
+      "O2u_hc",
+      "O1c_hc",
+      "O2c_hc",
+      "O3_hc",
+      "O4_hc",
+      "O5_hc",
+      "O6_hc",
+      "O7_hc",
+      "O8_hc",
+      "O9_hc",
+      "O10_hc",
+      "O7gamma_hc",
+      "O8g_hc"
+    ],
+    "bindings": {
+      "q": "d"
+    },
+    "description": "Four-quark + dipole basis; retain lambda_u and lambda_c; no BBL lambda_u-neglect approximation",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6", "wilson_four_quark": "b2pik_lo_nf5_nf4"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "source": "BBL four-quark basis and heffbxs dipole/lepton operators, combined in full-CKM convention; reader-assembled",
+    "nonlocal_matrix_elements_required": true,
+    "selection": {
+      "flavor_change": {
+        "b": 1,
+        "d": -1
+      },
+      "process_class": "radiative",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_anti_b_to_anti_d_ll",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian_hc.txt",
+    "operators": [
+      "O1u_hc",
+      "O2u_hc",
+      "O1c_hc",
+      "O2c_hc",
+      "O3_hc",
+      "O4_hc",
+      "O5_hc",
+      "O6_hc",
+      "O7_hc",
+      "O8_hc",
+      "O9_hc",
+      "O10_hc",
+      "O7gamma_hc",
+      "O8g_hc",
+      "O9V_hc",
+      "O10A_hc"
+    ],
+    "bindings": {
+      "q": "d",
+      "l": [
+        "e",
+        "mu",
+        "tau"
+      ]
+    },
+    "description": "Four-quark + dipole + semileptonic basis; retain lambda_u and lambda_c; no BBL lambda_u-neglect approximation",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6", "wilson_four_quark": "b2pik_lo_nf5_nf4"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "source": "BBL four-quark basis and heffbxs dipole/lepton operators, combined in full-CKM convention; reader-assembled",
+    "nonlocal_matrix_elements_required": true,
+    "selection": {
+      "flavor_change": {
+        "b": 1,
+        "d": -1
+      },
+      "process_class": "charged_lepton_pair",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_anti_b_to_anti_d_nunu",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian_hc.txt",
+    "operators": [
+      "O_nunu_hc"
+    ],
+    "bindings": {
+      "q": "d",
+      "l": [
+        "e",
+        "mu",
+        "tau"
+      ],
+      "sum_over_l": true
+    },
+    "description": "top-dominant SM neutrino FCNC",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "approximation": "BBL hxnu, charm/up corrections not included",
+    "selection": {
+      "flavor_change": {
+        "b": 1,
+        "d": -1
+      },
+      "process_class": "neutrino_pair",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_anti_b_to_anti_d_ll_Y_short_distance",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian_hc.txt",
+    "operators": [
+      "O_ll_Y_hc"
+    ],
+    "bindings": {
+      "q": "d",
+      "l": [
+        "e",
+        "mu",
+        "tau"
+      ]
+    },
+    "description": "alternative short-distance Bq->l+l- representation; do not add to H_*_ll",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "exclusive_alternative_to": "H_anti_b_to_anti_d_ll",
+    "selection": {
+      "flavor_change": {
+        "b": 1,
+        "d": -1
+      },
+      "process_class": "charged_lepton_pair",
+      "automatic": false
+    }
+  },
+  {
+    "name": "H_b_to_s_CC_cu",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian.txt",
+    "operators": [
+      "O1_cu",
+      "O2_cu"
+    ],
+    "bindings": {
+      "q": "s"
+    },
+    "description": "charged-current nonleptonic flavor family c,u; exact CKM retained",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6", "wilson_four_quark": "b2pik_lo_nf5_nf4"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "selection": {
+      "flavor_change": {
+        "b": -1,
+        "c": 1,
+        "s": 1,
+        "u": -1
+      },
+      "process_class": "nonleptonic",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_b_to_s_CC_uc",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian.txt",
+    "operators": [
+      "O1_uc",
+      "O2_uc"
+    ],
+    "bindings": {
+      "q": "s"
+    },
+    "description": "charged-current nonleptonic flavor family u,c; exact CKM retained",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6", "wilson_four_quark": "b2pik_lo_nf5_nf4"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "selection": {
+      "flavor_change": {
+        "b": -1,
+        "c": -1,
+        "s": 1,
+        "u": 1
+      },
+      "process_class": "nonleptonic",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_b_to_s_radiative",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian.txt",
+    "operators": [
+      "O1u",
+      "O2u",
+      "O1c",
+      "O2c",
+      "O3",
+      "O4",
+      "O5",
+      "O6",
+      "O7",
+      "O8",
+      "O9",
+      "O10",
+      "O7gamma",
+      "O8g"
+    ],
+    "bindings": {
+      "q": "s"
+    },
+    "description": "Four-quark + dipole basis; retain lambda_u and lambda_c; no BBL lambda_u-neglect approximation",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6", "wilson_four_quark": "b2pik_lo_nf5_nf4"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "source": "BBL four-quark basis and heffbxs dipole/lepton operators, combined in full-CKM convention; reader-assembled",
+    "nonlocal_matrix_elements_required": true,
+    "selection": {
+      "flavor_change": {
+        "b": -1,
+        "s": 1
+      },
+      "process_class": "radiative",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_b_to_s_ll",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian.txt",
+    "operators": [
+      "O1u",
+      "O2u",
+      "O1c",
+      "O2c",
+      "O3",
+      "O4",
+      "O5",
+      "O6",
+      "O7",
+      "O8",
+      "O9",
+      "O10",
+      "O7gamma",
+      "O8g",
+      "O9V",
+      "O10A"
+    ],
+    "bindings": {
+      "q": "s",
+      "l": [
+        "e",
+        "mu",
+        "tau"
+      ]
+    },
+    "description": "Four-quark + dipole + semileptonic basis; retain lambda_u and lambda_c; no BBL lambda_u-neglect approximation",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6", "wilson_four_quark": "b2pik_lo_nf5_nf4"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "source": "BBL four-quark basis and heffbxs dipole/lepton operators, combined in full-CKM convention; reader-assembled",
+    "nonlocal_matrix_elements_required": true,
+    "selection": {
+      "flavor_change": {
+        "b": -1,
+        "s": 1
+      },
+      "process_class": "charged_lepton_pair",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_b_to_s_nunu",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian.txt",
+    "operators": [
+      "O_nunu"
+    ],
+    "bindings": {
+      "q": "s",
+      "l": [
+        "e",
+        "mu",
+        "tau"
+      ],
+      "sum_over_l": true
+    },
+    "description": "top-dominant SM neutrino FCNC",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "approximation": "BBL hxnu, charm/up corrections not included",
+    "selection": {
+      "flavor_change": {
+        "b": -1,
+        "s": 1
+      },
+      "process_class": "neutrino_pair",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_b_to_s_ll_Y_short_distance",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian.txt",
+    "operators": [
+      "O_ll_Y"
+    ],
+    "bindings": {
+      "q": "s",
+      "l": [
+        "e",
+        "mu",
+        "tau"
+      ]
+    },
+    "description": "alternative short-distance Bq->l+l- representation; do not add to H_*_ll",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "exclusive_alternative_to": "H_b_to_s_ll",
+    "selection": {
+      "flavor_change": {
+        "b": -1,
+        "s": 1
+      },
+      "process_class": "charged_lepton_pair",
+      "automatic": false
+    }
+  },
+  {
+    "name": "H_anti_b_to_anti_s_CC_cu",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian_hc.txt",
+    "operators": [
+      "O1_cu_hc",
+      "O2_cu_hc"
+    ],
+    "bindings": {
+      "q": "s"
+    },
+    "description": "charged-current nonleptonic flavor family c,u; exact CKM retained",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6", "wilson_four_quark": "b2pik_lo_nf5_nf4"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "selection": {
+      "flavor_change": {
+        "b": 1,
+        "c": -1,
+        "s": -1,
+        "u": 1
+      },
+      "process_class": "nonleptonic",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_anti_b_to_anti_s_CC_uc",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian_hc.txt",
+    "operators": [
+      "O1_uc_hc",
+      "O2_uc_hc"
+    ],
+    "bindings": {
+      "q": "s"
+    },
+    "description": "charged-current nonleptonic flavor family u,c; exact CKM retained",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6", "wilson_four_quark": "b2pik_lo_nf5_nf4"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "selection": {
+      "flavor_change": {
+        "b": 1,
+        "c": 1,
+        "s": -1,
+        "u": -1
+      },
+      "process_class": "nonleptonic",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_anti_b_to_anti_s_radiative",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian_hc.txt",
+    "operators": [
+      "O1u_hc",
+      "O2u_hc",
+      "O1c_hc",
+      "O2c_hc",
+      "O3_hc",
+      "O4_hc",
+      "O5_hc",
+      "O6_hc",
+      "O7_hc",
+      "O8_hc",
+      "O9_hc",
+      "O10_hc",
+      "O7gamma_hc",
+      "O8g_hc"
+    ],
+    "bindings": {
+      "q": "s"
+    },
+    "description": "Four-quark + dipole basis; retain lambda_u and lambda_c; no BBL lambda_u-neglect approximation",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6", "wilson_four_quark": "b2pik_lo_nf5_nf4"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "source": "BBL four-quark basis and heffbxs dipole/lepton operators, combined in full-CKM convention; reader-assembled",
+    "nonlocal_matrix_elements_required": true,
+    "selection": {
+      "flavor_change": {
+        "b": 1,
+        "s": -1
+      },
+      "process_class": "radiative",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_anti_b_to_anti_s_ll",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian_hc.txt",
+    "operators": [
+      "O1u_hc",
+      "O2u_hc",
+      "O1c_hc",
+      "O2c_hc",
+      "O3_hc",
+      "O4_hc",
+      "O5_hc",
+      "O6_hc",
+      "O7_hc",
+      "O8_hc",
+      "O9_hc",
+      "O10_hc",
+      "O7gamma_hc",
+      "O8g_hc",
+      "O9V_hc",
+      "O10A_hc"
+    ],
+    "bindings": {
+      "q": "s",
+      "l": [
+        "e",
+        "mu",
+        "tau"
+      ]
+    },
+    "description": "Four-quark + dipole + semileptonic basis; retain lambda_u and lambda_c; no BBL lambda_u-neglect approximation",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6", "wilson_four_quark": "b2pik_lo_nf5_nf4"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "source": "BBL four-quark basis and heffbxs dipole/lepton operators, combined in full-CKM convention; reader-assembled",
+    "nonlocal_matrix_elements_required": true,
+    "selection": {
+      "flavor_change": {
+        "b": 1,
+        "s": -1
+      },
+      "process_class": "charged_lepton_pair",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_anti_b_to_anti_s_nunu",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian_hc.txt",
+    "operators": [
+      "O_nunu_hc"
+    ],
+    "bindings": {
+      "q": "s",
+      "l": [
+        "e",
+        "mu",
+        "tau"
+      ],
+      "sum_over_l": true
+    },
+    "description": "top-dominant SM neutrino FCNC",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "approximation": "BBL hxnu, charm/up corrections not included",
+    "selection": {
+      "flavor_change": {
+        "b": 1,
+        "s": -1
+      },
+      "process_class": "neutrino_pair",
+      "automatic": true
+    }
+  },
+  {
+    "name": "H_anti_b_to_anti_s_ll_Y_short_distance",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian_hc.txt",
+    "operators": [
+      "O_ll_Y_hc"
+    ],
+    "bindings": {
+      "q": "s",
+      "l": [
+        "e",
+        "mu",
+        "tau"
+      ]
+    },
+    "description": "alternative short-distance Bq->l+l- representation; do not add to H_*_ll",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "exclusive_alternative_to": "H_anti_b_to_anti_s_ll",
+    "selection": {
+      "flavor_change": {
+        "b": 1,
+        "s": -1
+      },
+      "process_class": "charged_lepton_pair",
+      "automatic": false
+    }
+  },
+  {
+    "name": "H_b_to_u_lnu",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian.txt",
+    "operators": [
+      "O_SL_u"
+    ],
+    "bindings": {
+      "l": [
+        "e",
+        "mu",
+        "tau"
+      ],
+      "neutrino": "flavor matched"
+    },
+    "description": "SM tree charged-current semileptonic operator; purely leptonic annihilation uses the same Hamiltonian with an appropriate hadron matrix element",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "selection": {
+      "flavor_change": {
+        "b": -1,
+        "u": 1
+      },
+      "process_class": "charged_current_leptonic",
+      "automatic": true,
+      "charged_lepton_sign": -1
+    }
+  },
+  {
+    "name": "H_anti_b_to_anti_u_lnu",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian_hc.txt",
+    "operators": [
+      "O_SL_u_hc"
+    ],
+    "bindings": {
+      "l": [
+        "e",
+        "mu",
+        "tau"
+      ],
+      "neutrino": "flavor matched"
+    },
+    "description": "SM tree charged-current semileptonic operator; purely leptonic annihilation uses the same Hamiltonian with an appropriate hadron matrix element",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "selection": {
+      "flavor_change": {
+        "b": 1,
+        "u": -1
+      },
+      "process_class": "charged_current_leptonic",
+      "automatic": true,
+      "charged_lepton_sign": 1
+    }
+  },
+  {
+    "name": "H_b_to_c_lnu",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian.txt",
+    "operators": [
+      "O_SL_c"
+    ],
+    "bindings": {
+      "l": [
+        "e",
+        "mu",
+        "tau"
+      ],
+      "neutrino": "flavor matched"
+    },
+    "description": "SM tree charged-current semileptonic operator; purely leptonic annihilation uses the same Hamiltonian with an appropriate hadron matrix element",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "selection": {
+      "flavor_change": {
+        "b": -1,
+        "c": 1
+      },
+      "process_class": "charged_current_leptonic",
+      "automatic": true,
+      "charged_lepton_sign": -1
+    }
+  },
+  {
+    "name": "H_anti_b_to_anti_c_lnu",
+    "type": "DeltaB1_decay",
+    "operator_file": "Hamiltonian_hc.txt",
+    "operators": [
+      "O_SL_c_hc"
+    ],
+    "bindings": {
+      "l": [
+        "e",
+        "mu",
+        "tau"
+      ],
+      "neutrino": "flavor matched"
+    },
+    "description": "SM tree charged-current semileptonic operator; purely leptonic annihilation uses the same Hamiltonian with an appropriate hadron matrix element",
+    "weak_parameters": {"constants": ["GF"], "ckm": "p2_btoppll_eq_3_6"},
+    "coefficient_rule": "sum factor*ckm*wilson, no additional common prefactor",
+    "selection": {
+      "flavor_change": {
+        "b": 1,
+        "c": -1
+      },
+      "process_class": "charged_current_leptonic",
+      "automatic": true,
+      "charged_lepton_sign": 1
+    }
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "date": "2026-11-23",
+  "scope": "Legacy diagram CLI/wrapper removal; generic X-diagram and graph-to-amplitude contract retained",
+  "existing_tests_passed": 12,
+  "tests": {
+    "test_amplitude_context": 1,
+    "test_hamiltonian_interfaces.LibraryTests": 4,
+    "test_codex_agent_tools": 7
+  },
+  "actual_pipeline_check": "Native C++/helicity preparation, X-diagram PDF/CXZ production, stored endpoint tensors read by amplitude assembly; four current graphs",
+  "hamiltonian_enumeration": "144 full-Hamiltonian graphs and 8 direct-operator graphs",
+  "numeric_integration_rerun": false,
+  "windows_execution": "Static package preservation only; not executed on a Windows host",
+  "prior_physics_validation": "Preserve existing validation/unified_binding_checks.json unchanged"
+}

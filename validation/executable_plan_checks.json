@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-26",
+  "status": "passed",
+  "scope": "local macOS standalone source only",
+  "public_task_fields": [
+    "calculation_type",
+    "process"
+  ],
+  "calculation_type_values": [
+    "form_factor",
+    "amplitude"
+  ],
+  "removed_public_fields": [
+    "task.name",
+    "task.description",
+    "task.description.observable",
+    "task.task_mode",
+    "calculation.order",
+    "output.items"
+  ],
+  "process_path": "task.process",
+  "generated_internally": [
+    "task.name",
+    "task.description",
+    "task.task_mode",
+    "task.matrix_element",
+    "interaction",
+    "parton constituents",
+    "output.items"
+  ],
+  "target_selection": "explicit trusted user subset or complete group from selected currents; no description-text fallback",
+  "checks": [
+    "Public schema and compiler reject removed fields",
+    "Public template matches executable schema",
+    "Absent output produces complete five-stage outputs",
+    "Original public plan is not mutated",
+    "Same states can select distinct form-factor and amplitude branches",
+    "Explicit user form-factor subsets remain effective",
+    "Invalid planning fields stop before reviewer or computation"
+  ],
+  "regression": {
+    "tests": 261,
+    "seconds": 67.061,
+    "result": "OK"
+  },
+  "skill_validation": "Skill is valid!",
+  "excluded": [
+    "plugin distributions",
+    "zip packages",
+    "Windows package",
+    "model API requests",
+    "user physics integrations"
+  ]
+}

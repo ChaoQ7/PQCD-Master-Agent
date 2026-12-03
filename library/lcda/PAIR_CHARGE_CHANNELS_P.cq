@@ -1,0 +1,158 @@
+{
+  "status": "explicit_channel_definitions",
+  "channels": [
+    {
+      "label": "kplus_piminus",
+      "pair": "kpi",
+      "daughters": [
+        "K+",
+        "pi-"
+      ],
+      "quark": "d",
+      "antiquark": "s",
+      "coefficient": "Sqrt(2/3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    },
+    {
+      "label": "kzero_pi0",
+      "pair": "kpi",
+      "daughters": [
+        "K0",
+        "pi0"
+      ],
+      "quark": "d",
+      "antiquark": "s",
+      "coefficient": "-1/Sqrt(3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    },
+    {
+      "label": "kplus_pi0",
+      "pair": "kpi",
+      "daughters": [
+        "K+",
+        "pi0"
+      ],
+      "quark": "u",
+      "antiquark": "s",
+      "coefficient": "1/Sqrt(3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    },
+    {
+      "label": "kzero_piplus",
+      "pair": "kpi",
+      "daughters": [
+        "K0",
+        "pi+"
+      ],
+      "quark": "u",
+      "antiquark": "s",
+      "coefficient": "-Sqrt(2/3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    },
+    {
+      "label": "kminus_piplus",
+      "pair": "kpi",
+      "daughters": [
+        "K-",
+        "pi+"
+      ],
+      "quark": "s",
+      "antiquark": "d",
+      "coefficient": "Sqrt(2/3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    },
+    {
+      "label": "kbarzero_pi0",
+      "pair": "kpi",
+      "daughters": [
+        "Kbar0",
+        "pi0"
+      ],
+      "quark": "s",
+      "antiquark": "d",
+      "coefficient": "-1/Sqrt(3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    },
+    {
+      "label": "kminus_pi0",
+      "pair": "kpi",
+      "daughters": [
+        "K-",
+        "pi0"
+      ],
+      "quark": "s",
+      "antiquark": "u",
+      "coefficient": "1/Sqrt(3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    },
+    {
+      "label": "kbarzero_piminus",
+      "pair": "kpi",
+      "daughters": [
+        "Kbar0",
+        "pi-"
+      ],
+      "quark": "s",
+      "antiquark": "u",
+      "coefficient": "-Sqrt(2/3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    },
+    {
+      "label": "piplus_piminus",
+      "pair": "pipi",
+      "daughters": [
+        "pi+",
+        "pi-"
+      ],
+      "coefficient": "1",
+      "normalization": "existing_physical_piplus_piminus_reference",
+      "factor_included_in_form_factors": true,
+      "evidence": "Existing GS electromagnetic pion-pair form-factor reference; previous Bd/rho0 benchmark used isospin=1",
+      "scope": "Neutral-current flavor component remains explicit in YAML; no additional CG inferred."
+    },
+    {
+      "label": "kplus_kminus",
+      "pair": "kk",
+      "daughters": [
+        "K+",
+        "K-"
+      ],
+      "coefficient": "1/Sqrt(2)",
+      "normalization": "phi_to_charged_kaon_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "User-approved 2026-11-20 match to FFs_center.py phi -> K+ K- factor 1/sqrt(2).",
+      "scope": "Use phi source form factors without an included charge factor; projector supplies 1/sqrt(2) once. Other resonances and neutral-kaon channels require separate matching."
+    }
+  ],
+  "phase_convention": "Kpi: table fixes external channel phases; conjugate ordered channels have equal real coefficients. Relative signs are conventions, not inferred from branching fractions.",
+  "limitations": [
+    "Only Kpi reduced I=1/2 P wave has new CG coefficients.",
+    "pipi pi+pi- preserves its physical reference normalization. K+K- phi channel supplies 1/sqrt(2) once; source form factors must exclude that charge factor.",
+    "Other pipi/kk charge channels require a separately matched current/isospin and source normalization before generation.",
+    "Explicit Kpi channels select source_moments_v1 in stage five: s anti-light keeps odd moments; light anti-s flips. Generic Kpi records remain source templates."
+  ]
+}

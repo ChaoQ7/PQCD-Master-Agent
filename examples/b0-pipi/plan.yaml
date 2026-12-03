@@ -1,0 +1,61 @@
+task:
+  name: B0_pipi_diagrams
+  task_mode: standard
+  description:
+    process:
+      initial: B
+      finals:
+      - id: final1
+        name: pi
+      - id: final2
+        name: pi
+    observable: connected nonleptonic tree topology candidates
+  matrix_element:
+    definition: <pi+ pi-|X|B0>
+    coefficient_policy: library
+    insertion_factor: -I
+interaction:
+  kind: hamiltonian
+  names:
+  - H_anti_b_to_anti_d
+kinematics:
+  coordinates: light_cone
+  component_order:
+  - plus
+  - minus
+  - x
+  - y
+  states:
+  - state: initial
+    momentum: pB
+    partons:
+    - constituent: anti_b
+      momentum: kb
+    - constituent: d
+      momentum: kd_initial
+  - state: final1
+    momentum: p_plus
+    partons:
+    - constituent: u
+      momentum: ku
+    - constituent: anti_d
+      momentum: kdbar
+  - state: final2
+    momentum: p_minus
+    partons:
+    - constituent: d
+      momentum: kd_final
+    - constituent: anti_u
+      momentum: kubar
+calculation:
+  order: LO
+  gs_power: 2
+  loops: 0
+  twists:
+  - twist-unclassified
+  - 2
+  - 3
+  approximations: []
+output:
+  items:
+  - diagrams

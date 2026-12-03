@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-26",
+  "status": "passed",
+  "scope": "local standalone agent",
+  "tests": 256,
+  "failures": 0,
+  "errors": 0,
+  "test_log": "/Users/shourong/Documents/work/my_work/科研/2026/PQCDmaster/计算结果/standalone_flavor_selection_20261126/tests-final.log",
+  "registered_physical_identities": 56,
+  "classified_hamiltonians": 32,
+  "checks": [
+    "all catalog net-flavor signatures agree with their underlying operator fields",
+    "automatic catalog matches are unique",
+    "CP-conjugate directions and net charm changes",
+    "quark-pair cancellation including pi0 flavor components",
+    "nonleptonic/radiative/lepton process classes",
+    "public tool schema rejects parton flavors and interactions",
+    "standard-name-only plan compiles and reproduces 144 B0 to pi+pi- tree graphs",
+    "explicit human operator subsets preserved and flavor checked",
+    "full existing dialogue, review, resume and algebra regression"
+  ],
+  "example": {
+    "source_plan": "/Users/shourong/Documents/work/my_work/科研/2026/PQCDmaster/计算结果/standalone_flavor_selection_20261126/example/physical-plan.yaml",
+    "internal_plan": "/Users/shourong/Documents/work/my_work/科研/2026/PQCDmaster/计算结果/standalone_flavor_selection_20261126/example/internal-plan.yaml",
+    "selection": "/Users/shourong/Documents/work/my_work/科研/2026/PQCDmaster/计算结果/standalone_flavor_selection_20261126/example/flavor-selection.json"
+  },
+  "physical_operator_definitions_changed": false,
+  "plugins_modified": false,
+  "external_model_requests": 0,
+  "new_numerical_integrations": 0,
+  "distribution_archives_updated": false
+}

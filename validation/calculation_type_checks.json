@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-26",
+  "status": "passed",
+  "tests": 258,
+  "errors": 0,
+  "failures": 0,
+  "test_log": "/Users/shourong/Documents/work/my_work/科研/2026/PQCDmaster/计算结果/standalone_calculation_type_20261126/tests.log",
+  "public_field": "task.calculation_type",
+  "required": true,
+  "enum": [
+    "form_factor",
+    "amplitude"
+  ],
+  "behavior": [
+    "missing, invalid, combined and list values rejected",
+    "same initial/final net flavor routes by explicit calculation_type",
+    "conflicting explicit human task rejected",
+    "original internal five-tool format preserved",
+    "task.name behavior unchanged"
+  ],
+  "external_model_requests": 0,
+  "new_decay_integration_performed": false
+}

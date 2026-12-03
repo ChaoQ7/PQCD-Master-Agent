@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "checks": {
+    "artifact_integrity": {
+      "executor": "python",
+      "required": true,
+      "description": "Artifact hashes and input/backend bindings"
+    },
+    "graph_coverage": {
+      "executor": "python",
+      "required": true,
+      "description": "Every approved graph has a compiled template, generated amplitude, coefficients, Fourier kernels and formula terms"
+    },
+    "amplitude_construction": {
+      "executor": "fixed_backend_dispatch",
+      "required": true,
+      "description": "Independent graph-to-amplitude check: fixed rule applicability, LCDA phases and constraints, routing, fermion order/signs and normalization"
+    },
+    "basis_reconstruction": {
+      "executor": "fixed_backend_dispatch",
+      "required": true,
+      "description": "Independent basis reconstruction residual"
+    },
+    "color_contraction": {
+      "executor": "fixed_backend_dispatch",
+      "required": true,
+      "description": "Independent indexed color contraction"
+    },
+    "dimensions": {
+      "executor": "fixed_backend_dispatch",
+      "required": true,
+      "description": "Dimensions derived from expression and symbol definitions"
+    },
+    "fourier_consistency": {
+      "executor": "fixed_backend_dispatch",
+      "required": true,
+      "description": "Kernel versus denominator, i0 and measure"
+    },
+    "applicable_identity": {
+      "executor": "fixed_backend_dispatch",
+      "required": false,
+      "description": "Only identities applicable to the declared current"
+    }
+  }
+}

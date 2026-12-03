@@ -1,0 +1,1157 @@
+{
+  "title": "CQ LCDA external-state records (UTF-8 JSON, .cq extension)",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": [
+      "name",
+      "type",
+      "state",
+      "normalization",
+      "source"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "state": {
+        "enum": [
+          "initial",
+          "final"
+        ]
+      },
+      "normalization": {
+        "type": "string",
+        "minLength": 1
+      },
+      "source": {
+        "type": "string"
+      },
+      "color": {
+        "type": "object"
+      },
+      "p_wave_polarizations": {
+        "type": "object",
+        "required": ["L", "T"],
+        "additionalProperties": false,
+        "properties": {
+          "L": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+          "T": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}}
+        }
+      },
+      "matrix_element": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "relation",
+              "prefactor",
+              "colors",
+              "epsilon_order",
+              "orientation",
+              "operator_latex",
+              "positions_latex",
+              "definition_status",
+              "references",
+              "notes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "const": "cq_equals_prefactor_times_epsilon_contracted_open"
+              },
+              "prefactor": {
+                "type": "string",
+                "minLength": 1
+              },
+              "colors": {
+                "const": 3
+              },
+              "epsilon_order": {
+                "const": [
+                  "alpha",
+                  "beta",
+                  "gamma"
+                ]
+              },
+              "orientation": {
+                "enum": [
+                  "vacuum_to_baryon",
+                  "baryon_to_vacuum",
+                  "antibaryon_to_vacuum"
+                ]
+              },
+              "operator_latex": {
+                "type": "string"
+              },
+              "positions_latex": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "definition_status": {
+                "enum": [
+                  "explicit_source_definition",
+                  "matched_source_basis",
+                  "flavor_extension_of_source_basis"
+                ]
+              },
+              "references": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "doi",
+                    "equations",
+                    "pdf_pages"
+                  ],
+                  "properties": {
+                    "doi": {
+                      "type": "string"
+                    },
+                    "equations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "pdf_pages": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "notes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "relation",
+              "prefactor",
+              "colors",
+              "orientation",
+              "operator_latex",
+              "positions_latex",
+              "definition_status",
+              "references",
+              "notes",
+              "row_index",
+              "column_index"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "const": "open_equals_delta_times_cq"
+              },
+              "prefactor": {
+                "type": "string",
+                "minLength": 1
+              },
+              "colors": {
+                "const": 3
+              },
+              "orientation": {
+                "enum": [
+                  "vacuum_to_meson",
+                  "meson_to_vacuum"
+                ]
+              },
+              "operator_latex": {
+                "type": "string"
+              },
+              "positions_latex": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "definition_status": {
+                "enum": [
+                  "matched_source_basis",
+                  "declared_library_convention"
+                ]
+              },
+              "references": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "doi",
+                    "equations",
+                    "pdf_pages"
+                  ],
+                  "properties": {
+                    "doi": {
+                      "type": "string"
+                    },
+                    "equations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "pdf_pages": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "notes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "row_index": {
+                "enum": [
+                  "alpha",
+                  "beta"
+                ]
+              },
+              "column_index": {
+                "enum": [
+                  "alpha",
+                  "beta"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "definitions": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "field_convention": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "pqcd.lcda_fields.v1"
+          },
+          "fields": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "slot": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "field": {
+                  "enum": [
+                    "q",
+                    "bar_q"
+                  ]
+                },
+                "flavor": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "spinor_index": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "color_index": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "position": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "external_parton": {
+                  "enum": [
+                    "quark",
+                    "antiquark"
+                  ]
+                }
+              },
+              "required": [
+                "slot",
+                "field",
+                "flavor",
+                "spinor_index",
+                "color_index",
+                "position",
+                "external_parton"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "tensor_index_order": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "definition_status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "references": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "doi",
+                "equations",
+                "pdf_pages"
+              ],
+              "properties": {
+                "doi": {
+                  "type": "string"
+                },
+                "equations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "pdf_pages": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "notes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "physical_state": {
+            "type": "object"
+          },
+          "selection_status": {
+            "enum": [
+              "legacy_generic"
+            ]
+          },
+          "pair_charge_channel": {
+            "type": "object"
+          },
+          "s_wave_model": {
+            "type": "string"
+          },
+          "allowed_constituents": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required_flavor_components": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          }
+        },
+        "required": [
+          "schema",
+          "fields",
+          "tensor_index_order",
+          "definition_status",
+          "references",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "momentum_fractions": {
+        "type": "object",
+        "properties": {
+          "variables": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "field_fractions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "field_slot": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "expression": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "parton": {
+                  "enum": [
+                    "quark",
+                    "antiquark"
+                  ]
+                },
+                "flavor": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "field_slot",
+                "expression",
+                "parton",
+                "flavor"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "domain": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "fourier": {
+            "type": "object",
+            "properties": {
+              "coordinate_from_momentum_sign": {
+                "enum": [
+                  -1,
+                  1
+                ]
+              },
+              "phase_latex": {
+                "type": "string",
+                "minLength": 1
+              },
+              "momentum_latex": {
+                "type": "string",
+                "minLength": 1
+              },
+              "transverse_convention": {
+                "type": "string",
+                "minLength": 1
+              },
+              "bilocal_latex": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "coordinate_from_momentum_sign",
+              "phase_latex",
+              "momentum_latex",
+              "transverse_convention"
+            ],
+            "additionalProperties": false
+          },
+          "charge_conjugation_same_slots": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "notes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "source_label_to_cq_slot": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reanchor_exchange": {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fraction_substitution": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "relative_transverse_map": {
+                "type": "string",
+                "minLength": 1
+              },
+              "phase_latex": {
+                "type": "string",
+                "minLength": 1
+              },
+              "notes": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "operation",
+              "fraction_substitution",
+              "relative_transverse_map",
+              "phase_latex",
+              "notes"
+            ],
+            "additionalProperties": false
+          },
+          "daughter_order": {
+            "type": "object",
+            "properties": {
+              "slots": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "slot": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "momentum": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "species": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "charge": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "slot",
+                    "momentum",
+                    "species",
+                    "charge"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "total_momentum": {
+                "type": "string",
+                "minLength": 1
+              },
+              "invariant_mass_squared": {
+                "type": "string",
+                "minLength": 1
+              },
+              "zeta_definition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "n_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "under_charge_conjugation": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "under_daughter_exchange": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "notes": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "slots",
+              "total_momentum",
+              "invariant_mass_squared",
+              "zeta_definition",
+              "n_ref",
+              "under_charge_conjugation",
+              "under_daughter_exchange",
+              "notes"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "variables",
+          "field_fractions",
+          "domain",
+          "fourier",
+          "charge_conjugation_same_slots",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "charge_conjugation": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "const": "unitary_charge_conjugation"
+          },
+          "complex_conjugate_scalars": {
+            "const": false
+          },
+          "dirac_matrix": {
+            "type": "string",
+            "minLength": 1
+          },
+          "identities": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "field_laws_latex": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "field_maps": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "slot": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "target_field": {
+                  "enum": [
+                    "q",
+                    "bar_q"
+                  ]
+                },
+                "target_parton": {
+                  "enum": [
+                    "quark",
+                    "antiquark"
+                  ]
+                },
+                "flavor": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "position": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "color_index": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "forward_spinor_matrix": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "inverse_spinor_matrix": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "slot",
+                "target_field",
+                "target_parton",
+                "flavor",
+                "position",
+                "color_index",
+                "forward_spinor_matrix",
+                "inverse_spinor_matrix"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "field_permutation": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "momentum_map": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state_law_latex": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state_phase": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "paired_state_convention",
+                  "self_conjugate_eigenstate",
+                  "charge_bound",
+                  "ordered_daughter_product"
+                ]
+              },
+              "value": {
+                "enum": [
+                  "1",
+                  "-1",
+                  null
+                ]
+              },
+              "notes": {
+                "type": "string",
+                "minLength": 1
+              },
+              "neutral_eigenvalue": {
+                "enum": [
+                  "1",
+                  "-1"
+                ]
+              },
+              "charged_pair_phase": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "kind",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "tensor_map_latex": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tensor_index_rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "explicit_partner_record": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dirac_transpose": {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scalar_arguments": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_status": {
+                "type": "string",
+                "minLength": 1
+              },
+              "conditions": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "terms": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "twist": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "term_index": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "sign": {
+                      "enum": [
+                        -1,
+                        1
+                      ]
+                    }
+                  },
+                  "required": [
+                    "twist",
+                    "term_index",
+                    "sign"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "operation",
+              "scalar_arguments",
+              "source_status",
+              "conditions",
+              "terms"
+            ],
+            "additionalProperties": false
+          },
+          "hermitian_conjugation": {
+            "type": "object",
+            "properties": {
+              "distinct_operation": {
+                "const": true
+              },
+              "rule": {
+                "type": "string",
+                "minLength": 1
+              },
+              "strong_phases": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "distinct_operation",
+              "rule",
+              "strong_phases"
+            ],
+            "additionalProperties": false
+          },
+          "definition_status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "references": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "doi",
+                "equations",
+                "pdf_pages"
+              ],
+              "properties": {
+                "doi": {
+                  "type": "string"
+                },
+                "equations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "pdf_pages": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "notes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "operation",
+          "complex_conjugate_scalars",
+          "dirac_matrix",
+          "identities",
+          "field_laws_latex",
+          "field_maps",
+          "field_permutation",
+          "momentum_map",
+          "state_law_latex",
+          "state_phase",
+          "tensor_map_latex",
+          "tensor_index_rule",
+          "explicit_partner_record",
+          "dirac_transpose",
+          "hermitian_conjugation",
+          "definition_status",
+          "references",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "reference_vectors": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "along",
+          "opposite",
+          "normalization",
+          "source"
+        ],
+        "properties": {
+          "kind": {
+            "const": "lightlike_dual_pair"
+          },
+          "along": {
+            "const": "n"
+          },
+          "opposite": {
+            "const": "v"
+          },
+          "normalization": {
+            "const": "SP(n,v)=1"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "patternProperties": {
+      "^twist-([1-9][0-9]*|unclassified)$": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "minProperties": 2,
+              "maxProperties": 2,
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "numerical_argument_convention": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "pqcd.nlcda_arguments.v1"
+        },
+        "projector_file": {
+          "enum": [
+            "LCDA.cq",
+            "LCDA_2M_P.cq",
+            "LCDA_2M_S.cq"
+          ]
+        },
+        "projector_record": {
+          "type": "string",
+          "minLength": 1
+        },
+        "field_fractions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "field_slot": {
+                "type": "string",
+                "minLength": 1
+              },
+              "expression": {
+                "type": "string",
+                "minLength": 1
+              },
+              "parton": {
+                "enum": [
+                  "quark",
+                  "antiquark"
+                ]
+              },
+              "flavor": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "field_slot",
+              "expression",
+              "parton",
+              "flavor"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "charge_conjugation_same_slots": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "complex_conjugate_under_C": {
+          "const": false
+        },
+        "definition_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "fraction_permutation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_orientation": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "fraction_reflection": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "argument_substitution": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "exact_model_parity_with_parameters_fixed": {
+                "enum": [
+                  -1,
+                  1,
+                  null
+                ]
+              },
+              "evaluation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "qualification": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "argument_substitution",
+              "exact_model_parity_with_parameters_fixed",
+              "evaluation",
+              "qualification"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "projector_file",
+        "projector_record",
+        "field_fractions",
+        "charge_conjugation_same_slots",
+        "complex_conjugate_under_C",
+        "definition_status",
+        "notes"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

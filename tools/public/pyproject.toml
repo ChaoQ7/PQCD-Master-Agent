@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cpqcd-algebra"
+version = "0.1.0"
+description = "Four-dimensional symbolic algebra shared by manual and graph-driven PQCD calculations"
+readme = "src/pqcd_algebra_PY/README.md"
+requires-python = ">=3.10,<3.15"
+dependencies = ["sympy>=1.14,<1.15", "PyYAML>=6,<7"]
+
+[project.gui-scripts]
+cpqcd-console = "pqcd_console.app:main"
+cpqcd-notebook = "pqcd_console.notebook:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["pqcd_algebra_PY*", "pqcd_algebra_C*", "pqcd_console*", "symbolic*", "core_architecture*", "numerical*", "validation*", "utils*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.md"]
+"pqcd_console" = ["docs/*.md", "docs/*.html"]

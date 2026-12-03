@@ -1,0 +1,4547 @@
+[
+  {
+    "name": "pipi_P_L",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a2_0": {
+        "value": 0.16,
+        "unit": "1",
+        "error_plus": 0.1,
+        "error_minus": 0.1
+      },
+      "a2_s": {
+        "value": -0.11,
+        "unit": "1",
+        "error_plus": 0.14,
+        "error_minus": 0.14
+      },
+      "a2_t": {
+        "value": -0.21,
+        "unit": "1",
+        "error_plus": 0.04,
+        "error_minus": 0.04
+      },
+      "a2_trans": {
+        "value": 0.5,
+        "unit": "1",
+        "error_plus": 0.5,
+        "error_minus": 0.5
+      },
+      "a2_a": {
+        "value": 0.4,
+        "unit": "1",
+        "error_plus": 0.4,
+        "error_minus": 0.4
+      },
+      "a2_v": {
+        "value": -0.5,
+        "unit": "1",
+        "error_plus": 0.5,
+        "error_minus": 0.5
+      },
+      "n_pair": {
+        "value": 1.05,
+        "unit": "1",
+        "error_plus": 0.04,
+        "error_minus": 0.04
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_pipi_p_0": {
+        "expression": "3 * f_parallel / Sqrt(2 * nc) * z * (1 - z) * (1 + a2_0 * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pipi_p_s": {
+        "expression": "-(3 * f_perp / (2 * Sqrt(2 * nc)) * t * (1 + a2_s * (10 * z**2 - 10 * z + 1)))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pipi_p_t": {
+        "expression": "3 * f_perp / (2 * Sqrt(2 * nc)) * t**2 * (1 + a2_t * c2)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "No automatic flavor conjugation, evolution, covariance propagation, or line-shape evaluation.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.pipi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "pipi_P_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "q1"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_pipi_p_0": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_pipi_p_s": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_pipi_p_t": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    }
+  },
+  {
+    "name": "pipi_P_T",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a2_0": {
+        "value": 0.16,
+        "unit": "1",
+        "error_plus": 0.1,
+        "error_minus": 0.1
+      },
+      "a2_s": {
+        "value": -0.11,
+        "unit": "1",
+        "error_plus": 0.14,
+        "error_minus": 0.14
+      },
+      "a2_t": {
+        "value": -0.21,
+        "unit": "1",
+        "error_plus": 0.04,
+        "error_minus": 0.04
+      },
+      "a2_trans": {
+        "value": 0.5,
+        "unit": "1",
+        "error_plus": 0.5,
+        "error_minus": 0.5
+      },
+      "a2_a": {
+        "value": 0.4,
+        "unit": "1",
+        "error_plus": 0.4,
+        "error_minus": 0.4
+      },
+      "a2_v": {
+        "value": -0.5,
+        "unit": "1",
+        "error_plus": 0.5,
+        "error_minus": 0.5
+      },
+      "n_pair": {
+        "value": 1.05,
+        "unit": "1",
+        "error_plus": 0.04,
+        "error_minus": 0.04
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_pipi_p_trans": {
+        "expression": "3 * f_perp / Sqrt(2 * nc) * z * (1 - z) * (1 + a2_trans * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pipi_p_a": {
+        "expression": "-(3 * f_parallel / (4 * Sqrt(2 * nc)) * t * (1 + a2_a * (10 * z**2 - 10 * z + 1)))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pipi_p_v": {
+        "expression": "3 * f_parallel / (8 * Sqrt(2 * nc)) * (1 + t**2 + a2_v * (3 * t**2 - 1))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "No automatic flavor conjugation, evolution, covariance propagation, or line-shape evaluation.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.pipi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "pipi_P_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "q1"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_pipi_p_trans": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_pipi_p_a": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_pipi_p_v": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    }
+  },
+  {
+    "name": "kpi_P_L",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a1_parallel": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.11,
+        "error_minus": 0.11
+      },
+      "a2_parallel": {
+        "value": -0.75,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "a1_perp": {
+        "value": 0.61,
+        "unit": "1",
+        "error_plus": 0.21,
+        "error_minus": 0.21
+      },
+      "a2_perp": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "n_pair": {
+        "value": 1.48,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kpi_p_0": {
+        "expression": "3 * f_parallel / Sqrt(2 * nc) * z * (1 - z) * (1 + a1_parallel * c1 + a2_parallel * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kpi_p_s": {
+        "expression": "-(3 * f_perp / (2 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kpi_p_t": {
+        "expression": "3 * f_perp / (2 * Sqrt(2 * nc)) * t**2 * (1)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "No automatic flavor conjugation, evolution, covariance propagation, or line-shape evaluation.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kpi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Supplied model convention (2026-11-19): twist-2 uses +a1*c1 with c1=3*(2*z-1); the quoted a1 values and errors are unchanged. Relative to the previous +a1*3*(1-2*z) model at the same field fraction, the odd term changes sign. This is not a literal fixed-a1 rewrite of that previous model. Existing field binding substitutes the complete scalar model once."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kpi_P_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "q1"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kpi_p_0": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_s": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_t": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    }
+  },
+  {
+    "name": "kpi_P_T",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a1_parallel": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.11,
+        "error_minus": 0.11
+      },
+      "a2_parallel": {
+        "value": -0.75,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "a1_perp": {
+        "value": 0.61,
+        "unit": "1",
+        "error_plus": 0.21,
+        "error_minus": 0.21
+      },
+      "a2_perp": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "n_pair": {
+        "value": 1.48,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kpi_p_trans": {
+        "expression": "3 * f_perp / Sqrt(2 * nc) * z * (1 - z) * (1 + a1_perp * c1 + a2_perp * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kpi_p_a": {
+        "expression": "-(3 * f_parallel / (4 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kpi_p_v": {
+        "expression": "3 * f_parallel / (8 * Sqrt(2 * nc)) * (1 + t**2)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "No automatic flavor conjugation, evolution, covariance propagation, or line-shape evaluation.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kpi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Supplied model convention (2026-11-19): twist-2 uses +a1*c1 with c1=3*(2*z-1); the quoted a1 values and errors are unchanged. Relative to the previous +a1*3*(1-2*z) model at the same field fraction, the odd term changes sign. This is not a literal fixed-a1 rewrite of that previous model. Existing field binding substitutes the complete scalar model once."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kpi_P_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "q1"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kpi_p_trans": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_a": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_v": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    }
+  },
+  {
+    "name": "kk_P_L",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a2_0": {
+        "value": -0.54,
+        "unit": "1",
+        "error_plus": 0.14,
+        "error_minus": 0.14
+      },
+      "a2_trans": {
+        "value": 0.77,
+        "unit": "1",
+        "error_plus": 0.04,
+        "error_minus": 0.04
+      },
+      "n_pair": {
+        "value": 1.22,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kk_p_0": {
+        "expression": "3 * f_parallel / Sqrt(2 * nc) * z * (1 - z) * (1 + a2_0 * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kk_p_s": {
+        "expression": "-(3 * f_perp / (2 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kk_p_t": {
+        "expression": "3 * f_perp / (2 * Sqrt(2 * nc)) * t**2 * (1)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "No automatic flavor conjugation, evolution, covariance propagation, or line-shape evaluation.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kk",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kk_P_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "q1"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kk_p_0": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kk_p_s": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kk_p_t": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    }
+  },
+  {
+    "name": "kk_P_T",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a2_0": {
+        "value": -0.54,
+        "unit": "1",
+        "error_plus": 0.14,
+        "error_minus": 0.14
+      },
+      "a2_trans": {
+        "value": 0.77,
+        "unit": "1",
+        "error_plus": 0.04,
+        "error_minus": 0.04
+      },
+      "n_pair": {
+        "value": 1.22,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kk_p_trans": {
+        "expression": "3 * f_perp / Sqrt(2 * nc) * z * (1 - z) * (1 + a2_trans * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kk_p_a": {
+        "expression": "-(3 * f_parallel / (4 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kk_p_v": {
+        "expression": "3 * f_parallel / (8 * Sqrt(2 * nc)) * (1 + t**2)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "No automatic flavor conjugation, evolution, covariance propagation, or line-shape evaluation.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kk",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kk_P_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "q1"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kk_p_trans": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kk_p_a": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kk_p_v": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    }
+  },
+  {
+    "name": "kplus_piminus_P_L",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a1_parallel": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.11,
+        "error_minus": 0.11
+      },
+      "a2_parallel": {
+        "value": -0.75,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "a1_perp": {
+        "value": 0.61,
+        "unit": "1",
+        "error_plus": 0.21,
+        "error_minus": 0.21
+      },
+      "a2_perp": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "n_pair": {
+        "value": 1.48,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kpi_p_0": {
+        "expression": "3 * f_parallel / Sqrt(2 * nc) * z * (1 - z) * (1 + a1_parallel * c1 + a2_parallel * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kpi_p_s": {
+        "expression": "-(3 * f_perp / (2 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kpi_p_t": {
+        "expression": "3 * f_perp / (2 * Sqrt(2 * nc)) * t**2 * (1)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kpi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Raw source moments use s anti-u reference with t=2*z-1. Stage-five select converts a fresh copy by target flavor; whole-model z/1-z binding is independent. CG and n_pair are unchanged.",
+      "Charge coefficient is included ONCE in the companion projector, not in these scalar expressions. Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kplus_piminus_P_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "d"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "s"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kpi_p_0": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_s": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_t": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "pair_charge_channel": {
+      "label": "kplus_piminus",
+      "pair": "kpi",
+      "daughters": [
+        "K+",
+        "pi-"
+      ],
+      "quark": "d",
+      "antiquark": "s",
+      "coefficient": "Sqrt(2/3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG.",
+      "base_model": "kpi_P_L",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "d",
+        "antiquark": "s"
+      },
+      "moment_orders": {
+        "a1_parallel": 1,
+        "a2_parallel": 2,
+        "a1_perp": 1,
+        "a2_perp": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User Kpi review table: s anti-light keeps source odd moments; light anti-s flips before whole-DA fraction reflection."
+    }
+  },
+  {
+    "name": "kplus_piminus_P_T",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a1_parallel": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.11,
+        "error_minus": 0.11
+      },
+      "a2_parallel": {
+        "value": -0.75,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "a1_perp": {
+        "value": 0.61,
+        "unit": "1",
+        "error_plus": 0.21,
+        "error_minus": 0.21
+      },
+      "a2_perp": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "n_pair": {
+        "value": 1.48,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kpi_p_trans": {
+        "expression": "3 * f_perp / Sqrt(2 * nc) * z * (1 - z) * (1 + a1_perp * c1 + a2_perp * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kpi_p_a": {
+        "expression": "-(3 * f_parallel / (4 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kpi_p_v": {
+        "expression": "3 * f_parallel / (8 * Sqrt(2 * nc)) * (1 + t**2)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kpi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Raw source moments use s anti-u reference with t=2*z-1. Stage-five select converts a fresh copy by target flavor; whole-model z/1-z binding is independent. CG and n_pair are unchanged.",
+      "Charge coefficient is included ONCE in the companion projector, not in these scalar expressions. Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kplus_piminus_P_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "d"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "s"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kpi_p_trans": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_a": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_v": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "pair_charge_channel": {
+      "label": "kplus_piminus",
+      "pair": "kpi",
+      "daughters": [
+        "K+",
+        "pi-"
+      ],
+      "quark": "d",
+      "antiquark": "s",
+      "coefficient": "Sqrt(2/3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG.",
+      "base_model": "kpi_P_T",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "d",
+        "antiquark": "s"
+      },
+      "moment_orders": {
+        "a1_parallel": 1,
+        "a2_parallel": 2,
+        "a1_perp": 1,
+        "a2_perp": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User Kpi review table: s anti-light keeps source odd moments; light anti-s flips before whole-DA fraction reflection."
+    }
+  },
+  {
+    "name": "kzero_pi0_P_L",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a1_parallel": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.11,
+        "error_minus": 0.11
+      },
+      "a2_parallel": {
+        "value": -0.75,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "a1_perp": {
+        "value": 0.61,
+        "unit": "1",
+        "error_plus": 0.21,
+        "error_minus": 0.21
+      },
+      "a2_perp": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "n_pair": {
+        "value": 1.48,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kpi_p_0": {
+        "expression": "3 * f_parallel / Sqrt(2 * nc) * z * (1 - z) * (1 + a1_parallel * c1 + a2_parallel * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kpi_p_s": {
+        "expression": "-(3 * f_perp / (2 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kpi_p_t": {
+        "expression": "3 * f_perp / (2 * Sqrt(2 * nc)) * t**2 * (1)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kpi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Raw source moments use s anti-u reference with t=2*z-1. Stage-five select converts a fresh copy by target flavor; whole-model z/1-z binding is independent. CG and n_pair are unchanged.",
+      "Charge coefficient is included ONCE in the companion projector, not in these scalar expressions. Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kzero_pi0_P_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "d"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "s"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kpi_p_0": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_s": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_t": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "pair_charge_channel": {
+      "label": "kzero_pi0",
+      "pair": "kpi",
+      "daughters": [
+        "K0",
+        "pi0"
+      ],
+      "quark": "d",
+      "antiquark": "s",
+      "coefficient": "-1/Sqrt(3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG.",
+      "base_model": "kpi_P_L",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "d",
+        "antiquark": "s"
+      },
+      "moment_orders": {
+        "a1_parallel": 1,
+        "a2_parallel": 2,
+        "a1_perp": 1,
+        "a2_perp": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User Kpi review table: s anti-light keeps source odd moments; light anti-s flips before whole-DA fraction reflection."
+    }
+  },
+  {
+    "name": "kzero_pi0_P_T",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a1_parallel": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.11,
+        "error_minus": 0.11
+      },
+      "a2_parallel": {
+        "value": -0.75,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "a1_perp": {
+        "value": 0.61,
+        "unit": "1",
+        "error_plus": 0.21,
+        "error_minus": 0.21
+      },
+      "a2_perp": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "n_pair": {
+        "value": 1.48,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kpi_p_trans": {
+        "expression": "3 * f_perp / Sqrt(2 * nc) * z * (1 - z) * (1 + a1_perp * c1 + a2_perp * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kpi_p_a": {
+        "expression": "-(3 * f_parallel / (4 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kpi_p_v": {
+        "expression": "3 * f_parallel / (8 * Sqrt(2 * nc)) * (1 + t**2)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kpi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Raw source moments use s anti-u reference with t=2*z-1. Stage-five select converts a fresh copy by target flavor; whole-model z/1-z binding is independent. CG and n_pair are unchanged.",
+      "Charge coefficient is included ONCE in the companion projector, not in these scalar expressions. Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kzero_pi0_P_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "d"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "s"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kpi_p_trans": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_a": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_v": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "pair_charge_channel": {
+      "label": "kzero_pi0",
+      "pair": "kpi",
+      "daughters": [
+        "K0",
+        "pi0"
+      ],
+      "quark": "d",
+      "antiquark": "s",
+      "coefficient": "-1/Sqrt(3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG.",
+      "base_model": "kpi_P_T",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "d",
+        "antiquark": "s"
+      },
+      "moment_orders": {
+        "a1_parallel": 1,
+        "a2_parallel": 2,
+        "a1_perp": 1,
+        "a2_perp": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User Kpi review table: s anti-light keeps source odd moments; light anti-s flips before whole-DA fraction reflection."
+    }
+  },
+  {
+    "name": "kplus_pi0_P_L",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a1_parallel": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.11,
+        "error_minus": 0.11
+      },
+      "a2_parallel": {
+        "value": -0.75,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "a1_perp": {
+        "value": 0.61,
+        "unit": "1",
+        "error_plus": 0.21,
+        "error_minus": 0.21
+      },
+      "a2_perp": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "n_pair": {
+        "value": 1.48,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kpi_p_0": {
+        "expression": "3 * f_parallel / Sqrt(2 * nc) * z * (1 - z) * (1 + a1_parallel * c1 + a2_parallel * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kpi_p_s": {
+        "expression": "-(3 * f_perp / (2 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kpi_p_t": {
+        "expression": "3 * f_perp / (2 * Sqrt(2 * nc)) * t**2 * (1)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kpi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Raw source moments use s anti-u reference with t=2*z-1. Stage-five select converts a fresh copy by target flavor; whole-model z/1-z binding is independent. CG and n_pair are unchanged.",
+      "Charge coefficient is included ONCE in the companion projector, not in these scalar expressions. Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kplus_pi0_P_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "u"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "s"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kpi_p_0": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_s": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_t": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "pair_charge_channel": {
+      "label": "kplus_pi0",
+      "pair": "kpi",
+      "daughters": [
+        "K+",
+        "pi0"
+      ],
+      "quark": "u",
+      "antiquark": "s",
+      "coefficient": "1/Sqrt(3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG.",
+      "base_model": "kpi_P_L",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "u",
+        "antiquark": "s"
+      },
+      "moment_orders": {
+        "a1_parallel": 1,
+        "a2_parallel": 2,
+        "a1_perp": 1,
+        "a2_perp": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User Kpi review table: s anti-light keeps source odd moments; light anti-s flips before whole-DA fraction reflection."
+    }
+  },
+  {
+    "name": "kplus_pi0_P_T",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a1_parallel": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.11,
+        "error_minus": 0.11
+      },
+      "a2_parallel": {
+        "value": -0.75,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "a1_perp": {
+        "value": 0.61,
+        "unit": "1",
+        "error_plus": 0.21,
+        "error_minus": 0.21
+      },
+      "a2_perp": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "n_pair": {
+        "value": 1.48,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kpi_p_trans": {
+        "expression": "3 * f_perp / Sqrt(2 * nc) * z * (1 - z) * (1 + a1_perp * c1 + a2_perp * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kpi_p_a": {
+        "expression": "-(3 * f_parallel / (4 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kpi_p_v": {
+        "expression": "3 * f_parallel / (8 * Sqrt(2 * nc)) * (1 + t**2)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kpi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Raw source moments use s anti-u reference with t=2*z-1. Stage-five select converts a fresh copy by target flavor; whole-model z/1-z binding is independent. CG and n_pair are unchanged.",
+      "Charge coefficient is included ONCE in the companion projector, not in these scalar expressions. Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kplus_pi0_P_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "u"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "s"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kpi_p_trans": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_a": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_v": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "pair_charge_channel": {
+      "label": "kplus_pi0",
+      "pair": "kpi",
+      "daughters": [
+        "K+",
+        "pi0"
+      ],
+      "quark": "u",
+      "antiquark": "s",
+      "coefficient": "1/Sqrt(3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG.",
+      "base_model": "kpi_P_T",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "u",
+        "antiquark": "s"
+      },
+      "moment_orders": {
+        "a1_parallel": 1,
+        "a2_parallel": 2,
+        "a1_perp": 1,
+        "a2_perp": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User Kpi review table: s anti-light keeps source odd moments; light anti-s flips before whole-DA fraction reflection."
+    }
+  },
+  {
+    "name": "kzero_piplus_P_L",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a1_parallel": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.11,
+        "error_minus": 0.11
+      },
+      "a2_parallel": {
+        "value": -0.75,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "a1_perp": {
+        "value": 0.61,
+        "unit": "1",
+        "error_plus": 0.21,
+        "error_minus": 0.21
+      },
+      "a2_perp": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "n_pair": {
+        "value": 1.48,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kpi_p_0": {
+        "expression": "3 * f_parallel / Sqrt(2 * nc) * z * (1 - z) * (1 + a1_parallel * c1 + a2_parallel * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kpi_p_s": {
+        "expression": "-(3 * f_perp / (2 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kpi_p_t": {
+        "expression": "3 * f_perp / (2 * Sqrt(2 * nc)) * t**2 * (1)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kpi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Raw source moments use s anti-u reference with t=2*z-1. Stage-five select converts a fresh copy by target flavor; whole-model z/1-z binding is independent. CG and n_pair are unchanged.",
+      "Charge coefficient is included ONCE in the companion projector, not in these scalar expressions. Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kzero_piplus_P_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "u"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "s"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kpi_p_0": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_s": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_t": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "pair_charge_channel": {
+      "label": "kzero_piplus",
+      "pair": "kpi",
+      "daughters": [
+        "K0",
+        "pi+"
+      ],
+      "quark": "u",
+      "antiquark": "s",
+      "coefficient": "-Sqrt(2/3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG.",
+      "base_model": "kpi_P_L",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "u",
+        "antiquark": "s"
+      },
+      "moment_orders": {
+        "a1_parallel": 1,
+        "a2_parallel": 2,
+        "a1_perp": 1,
+        "a2_perp": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User Kpi review table: s anti-light keeps source odd moments; light anti-s flips before whole-DA fraction reflection."
+    }
+  },
+  {
+    "name": "kzero_piplus_P_T",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a1_parallel": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.11,
+        "error_minus": 0.11
+      },
+      "a2_parallel": {
+        "value": -0.75,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "a1_perp": {
+        "value": 0.61,
+        "unit": "1",
+        "error_plus": 0.21,
+        "error_minus": 0.21
+      },
+      "a2_perp": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "n_pair": {
+        "value": 1.48,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kpi_p_trans": {
+        "expression": "3 * f_perp / Sqrt(2 * nc) * z * (1 - z) * (1 + a1_perp * c1 + a2_perp * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kpi_p_a": {
+        "expression": "-(3 * f_parallel / (4 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kpi_p_v": {
+        "expression": "3 * f_parallel / (8 * Sqrt(2 * nc)) * (1 + t**2)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kpi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Raw source moments use s anti-u reference with t=2*z-1. Stage-five select converts a fresh copy by target flavor; whole-model z/1-z binding is independent. CG and n_pair are unchanged.",
+      "Charge coefficient is included ONCE in the companion projector, not in these scalar expressions. Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kzero_piplus_P_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "u"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "s"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kpi_p_trans": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_a": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_v": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "pair_charge_channel": {
+      "label": "kzero_piplus",
+      "pair": "kpi",
+      "daughters": [
+        "K0",
+        "pi+"
+      ],
+      "quark": "u",
+      "antiquark": "s",
+      "coefficient": "-Sqrt(2/3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG.",
+      "base_model": "kpi_P_T",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "u",
+        "antiquark": "s"
+      },
+      "moment_orders": {
+        "a1_parallel": 1,
+        "a2_parallel": 2,
+        "a1_perp": 1,
+        "a2_perp": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User Kpi review table: s anti-light keeps source odd moments; light anti-s flips before whole-DA fraction reflection."
+    }
+  },
+  {
+    "name": "kminus_piplus_P_L",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a1_parallel": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.11,
+        "error_minus": 0.11
+      },
+      "a2_parallel": {
+        "value": -0.75,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "a1_perp": {
+        "value": 0.61,
+        "unit": "1",
+        "error_plus": 0.21,
+        "error_minus": 0.21
+      },
+      "a2_perp": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "n_pair": {
+        "value": 1.48,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kpi_p_0": {
+        "expression": "3 * f_parallel / Sqrt(2 * nc) * z * (1 - z) * (1 + a1_parallel * c1 + a2_parallel * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kpi_p_s": {
+        "expression": "-(3 * f_perp / (2 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kpi_p_t": {
+        "expression": "3 * f_perp / (2 * Sqrt(2 * nc)) * t**2 * (1)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kpi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Raw source moments use s anti-u reference with t=2*z-1. Stage-five select converts a fresh copy by target flavor; whole-model z/1-z binding is independent. CG and n_pair are unchanged.",
+      "Charge coefficient is included ONCE in the companion projector, not in these scalar expressions. Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kminus_piplus_P_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "s"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "d"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kpi_p_0": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_s": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_t": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "pair_charge_channel": {
+      "label": "kminus_piplus",
+      "pair": "kpi",
+      "daughters": [
+        "K-",
+        "pi+"
+      ],
+      "quark": "s",
+      "antiquark": "d",
+      "coefficient": "Sqrt(2/3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG.",
+      "base_model": "kpi_P_L",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "s",
+        "antiquark": "d"
+      },
+      "moment_orders": {
+        "a1_parallel": 1,
+        "a2_parallel": 2,
+        "a1_perp": 1,
+        "a2_perp": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User Kpi review table: s anti-light keeps source odd moments; light anti-s flips before whole-DA fraction reflection."
+    }
+  },
+  {
+    "name": "kminus_piplus_P_T",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a1_parallel": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.11,
+        "error_minus": 0.11
+      },
+      "a2_parallel": {
+        "value": -0.75,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "a1_perp": {
+        "value": 0.61,
+        "unit": "1",
+        "error_plus": 0.21,
+        "error_minus": 0.21
+      },
+      "a2_perp": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "n_pair": {
+        "value": 1.48,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kpi_p_trans": {
+        "expression": "3 * f_perp / Sqrt(2 * nc) * z * (1 - z) * (1 + a1_perp * c1 + a2_perp * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kpi_p_a": {
+        "expression": "-(3 * f_parallel / (4 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kpi_p_v": {
+        "expression": "3 * f_parallel / (8 * Sqrt(2 * nc)) * (1 + t**2)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kpi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Raw source moments use s anti-u reference with t=2*z-1. Stage-five select converts a fresh copy by target flavor; whole-model z/1-z binding is independent. CG and n_pair are unchanged.",
+      "Charge coefficient is included ONCE in the companion projector, not in these scalar expressions. Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kminus_piplus_P_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "s"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "d"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kpi_p_trans": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_a": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_v": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "pair_charge_channel": {
+      "label": "kminus_piplus",
+      "pair": "kpi",
+      "daughters": [
+        "K-",
+        "pi+"
+      ],
+      "quark": "s",
+      "antiquark": "d",
+      "coefficient": "Sqrt(2/3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG.",
+      "base_model": "kpi_P_T",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "s",
+        "antiquark": "d"
+      },
+      "moment_orders": {
+        "a1_parallel": 1,
+        "a2_parallel": 2,
+        "a1_perp": 1,
+        "a2_perp": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User Kpi review table: s anti-light keeps source odd moments; light anti-s flips before whole-DA fraction reflection."
+    }
+  },
+  {
+    "name": "kbarzero_pi0_P_L",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a1_parallel": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.11,
+        "error_minus": 0.11
+      },
+      "a2_parallel": {
+        "value": -0.75,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "a1_perp": {
+        "value": 0.61,
+        "unit": "1",
+        "error_plus": 0.21,
+        "error_minus": 0.21
+      },
+      "a2_perp": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "n_pair": {
+        "value": 1.48,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kpi_p_0": {
+        "expression": "3 * f_parallel / Sqrt(2 * nc) * z * (1 - z) * (1 + a1_parallel * c1 + a2_parallel * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kpi_p_s": {
+        "expression": "-(3 * f_perp / (2 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kpi_p_t": {
+        "expression": "3 * f_perp / (2 * Sqrt(2 * nc)) * t**2 * (1)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kpi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Raw source moments use s anti-u reference with t=2*z-1. Stage-five select converts a fresh copy by target flavor; whole-model z/1-z binding is independent. CG and n_pair are unchanged.",
+      "Charge coefficient is included ONCE in the companion projector, not in these scalar expressions. Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kbarzero_pi0_P_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "s"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "d"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kpi_p_0": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_s": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_t": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "pair_charge_channel": {
+      "label": "kbarzero_pi0",
+      "pair": "kpi",
+      "daughters": [
+        "Kbar0",
+        "pi0"
+      ],
+      "quark": "s",
+      "antiquark": "d",
+      "coefficient": "-1/Sqrt(3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG.",
+      "base_model": "kpi_P_L",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "s",
+        "antiquark": "d"
+      },
+      "moment_orders": {
+        "a1_parallel": 1,
+        "a2_parallel": 2,
+        "a1_perp": 1,
+        "a2_perp": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User Kpi review table: s anti-light keeps source odd moments; light anti-s flips before whole-DA fraction reflection."
+    }
+  },
+  {
+    "name": "kbarzero_pi0_P_T",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a1_parallel": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.11,
+        "error_minus": 0.11
+      },
+      "a2_parallel": {
+        "value": -0.75,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "a1_perp": {
+        "value": 0.61,
+        "unit": "1",
+        "error_plus": 0.21,
+        "error_minus": 0.21
+      },
+      "a2_perp": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "n_pair": {
+        "value": 1.48,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kpi_p_trans": {
+        "expression": "3 * f_perp / Sqrt(2 * nc) * z * (1 - z) * (1 + a1_perp * c1 + a2_perp * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kpi_p_a": {
+        "expression": "-(3 * f_parallel / (4 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kpi_p_v": {
+        "expression": "3 * f_parallel / (8 * Sqrt(2 * nc)) * (1 + t**2)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kpi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Raw source moments use s anti-u reference with t=2*z-1. Stage-five select converts a fresh copy by target flavor; whole-model z/1-z binding is independent. CG and n_pair are unchanged.",
+      "Charge coefficient is included ONCE in the companion projector, not in these scalar expressions. Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kbarzero_pi0_P_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "s"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "d"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kpi_p_trans": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_a": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_v": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "pair_charge_channel": {
+      "label": "kbarzero_pi0",
+      "pair": "kpi",
+      "daughters": [
+        "Kbar0",
+        "pi0"
+      ],
+      "quark": "s",
+      "antiquark": "d",
+      "coefficient": "-1/Sqrt(3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG.",
+      "base_model": "kpi_P_T",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "s",
+        "antiquark": "d"
+      },
+      "moment_orders": {
+        "a1_parallel": 1,
+        "a2_parallel": 2,
+        "a1_perp": 1,
+        "a2_perp": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User Kpi review table: s anti-light keeps source odd moments; light anti-s flips before whole-DA fraction reflection."
+    }
+  },
+  {
+    "name": "kminus_pi0_P_L",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a1_parallel": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.11,
+        "error_minus": 0.11
+      },
+      "a2_parallel": {
+        "value": -0.75,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "a1_perp": {
+        "value": 0.61,
+        "unit": "1",
+        "error_plus": 0.21,
+        "error_minus": 0.21
+      },
+      "a2_perp": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "n_pair": {
+        "value": 1.48,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kpi_p_0": {
+        "expression": "3 * f_parallel / Sqrt(2 * nc) * z * (1 - z) * (1 + a1_parallel * c1 + a2_parallel * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kpi_p_s": {
+        "expression": "-(3 * f_perp / (2 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kpi_p_t": {
+        "expression": "3 * f_perp / (2 * Sqrt(2 * nc)) * t**2 * (1)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kpi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Raw source moments use s anti-u reference with t=2*z-1. Stage-five select converts a fresh copy by target flavor; whole-model z/1-z binding is independent. CG and n_pair are unchanged.",
+      "Charge coefficient is included ONCE in the companion projector, not in these scalar expressions. Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kminus_pi0_P_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "s"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "u"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kpi_p_0": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_s": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_t": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "pair_charge_channel": {
+      "label": "kminus_pi0",
+      "pair": "kpi",
+      "daughters": [
+        "K-",
+        "pi0"
+      ],
+      "quark": "s",
+      "antiquark": "u",
+      "coefficient": "1/Sqrt(3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG.",
+      "base_model": "kpi_P_L",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "moment_orders": {
+        "a1_parallel": 1,
+        "a2_parallel": 2,
+        "a1_perp": 1,
+        "a2_perp": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User Kpi review table: s anti-light keeps source odd moments; light anti-s flips before whole-DA fraction reflection."
+    }
+  },
+  {
+    "name": "kminus_pi0_P_T",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a1_parallel": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.11,
+        "error_minus": 0.11
+      },
+      "a2_parallel": {
+        "value": -0.75,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "a1_perp": {
+        "value": 0.61,
+        "unit": "1",
+        "error_plus": 0.21,
+        "error_minus": 0.21
+      },
+      "a2_perp": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "n_pair": {
+        "value": 1.48,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kpi_p_trans": {
+        "expression": "3 * f_perp / Sqrt(2 * nc) * z * (1 - z) * (1 + a1_perp * c1 + a2_perp * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kpi_p_a": {
+        "expression": "-(3 * f_parallel / (4 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kpi_p_v": {
+        "expression": "3 * f_parallel / (8 * Sqrt(2 * nc)) * (1 + t**2)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kpi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Raw source moments use s anti-u reference with t=2*z-1. Stage-five select converts a fresh copy by target flavor; whole-model z/1-z binding is independent. CG and n_pair are unchanged.",
+      "Charge coefficient is included ONCE in the companion projector, not in these scalar expressions. Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kminus_pi0_P_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "s"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "u"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kpi_p_trans": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_a": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_v": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "pair_charge_channel": {
+      "label": "kminus_pi0",
+      "pair": "kpi",
+      "daughters": [
+        "K-",
+        "pi0"
+      ],
+      "quark": "s",
+      "antiquark": "u",
+      "coefficient": "1/Sqrt(3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG.",
+      "base_model": "kpi_P_T",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "moment_orders": {
+        "a1_parallel": 1,
+        "a2_parallel": 2,
+        "a1_perp": 1,
+        "a2_perp": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User Kpi review table: s anti-light keeps source odd moments; light anti-s flips before whole-DA fraction reflection."
+    }
+  },
+  {
+    "name": "kbarzero_piminus_P_L",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a1_parallel": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.11,
+        "error_minus": 0.11
+      },
+      "a2_parallel": {
+        "value": -0.75,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "a1_perp": {
+        "value": 0.61,
+        "unit": "1",
+        "error_plus": 0.21,
+        "error_minus": 0.21
+      },
+      "a2_perp": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "n_pair": {
+        "value": 1.48,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kpi_p_0": {
+        "expression": "3 * f_parallel / Sqrt(2 * nc) * z * (1 - z) * (1 + a1_parallel * c1 + a2_parallel * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kpi_p_s": {
+        "expression": "-(3 * f_perp / (2 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kpi_p_t": {
+        "expression": "3 * f_perp / (2 * Sqrt(2 * nc)) * t**2 * (1)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kpi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Raw source moments use s anti-u reference with t=2*z-1. Stage-five select converts a fresh copy by target flavor; whole-model z/1-z binding is independent. CG and n_pair are unchanged.",
+      "Charge coefficient is included ONCE in the companion projector, not in these scalar expressions. Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kbarzero_piminus_P_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "s"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "u"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kpi_p_0": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_s": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_t": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "pair_charge_channel": {
+      "label": "kbarzero_piminus",
+      "pair": "kpi",
+      "daughters": [
+        "Kbar0",
+        "pi-"
+      ],
+      "quark": "s",
+      "antiquark": "u",
+      "coefficient": "-Sqrt(2/3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG.",
+      "base_model": "kpi_P_L",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "moment_orders": {
+        "a1_parallel": 1,
+        "a2_parallel": 2,
+        "a1_perp": 1,
+        "a2_perp": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User Kpi review table: s anti-light keeps source odd moments; light anti-s flips before whole-DA fraction reflection."
+    }
+  },
+  {
+    "name": "kbarzero_piminus_P_T",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a1_parallel": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.11,
+        "error_minus": 0.11
+      },
+      "a2_parallel": {
+        "value": -0.75,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "a1_perp": {
+        "value": 0.61,
+        "unit": "1",
+        "error_plus": 0.21,
+        "error_minus": 0.21
+      },
+      "a2_perp": {
+        "value": 0.45,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "n_pair": {
+        "value": 1.48,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kpi_p_trans": {
+        "expression": "3 * f_perp / Sqrt(2 * nc) * z * (1 - z) * (1 + a1_perp * c1 + a2_perp * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kpi_p_a": {
+        "expression": "-(3 * f_parallel / (4 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kpi_p_v": {
+        "expression": "3 * f_parallel / (8 * Sqrt(2 * nc)) * (1 + t**2)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kpi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Raw source moments use s anti-u reference with t=2*z-1. Stage-five select converts a fresh copy by target flavor; whole-model z/1-z binding is independent. CG and n_pair are unchanged.",
+      "Charge coefficient is included ONCE in the companion projector, not in these scalar expressions. Reduced Kpi input only; do not use with charge-specific form factors that already include CG."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kbarzero_piminus_P_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "s"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "u"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kpi_p_trans": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_a": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kpi_p_v": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "pair_charge_channel": {
+      "label": "kbarzero_piminus",
+      "pair": "kpi",
+      "daughters": [
+        "Kbar0",
+        "pi-"
+      ],
+      "quark": "s",
+      "antiquark": "u",
+      "coefficient": "-Sqrt(2/3)",
+      "normalization": "unit_I_half_reduced_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "SU(2) 1/2 x 1 -> 1/2; explicit chosen daughter/state phases; isospin-limit widths 2/3 and 1/3",
+      "scope": "Reduced Kpi input only; do not use with charge-specific form factors that already include CG.",
+      "base_model": "kpi_P_T",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "moment_orders": {
+        "a1_parallel": 1,
+        "a2_parallel": 2,
+        "a1_perp": 1,
+        "a2_perp": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User Kpi review table: s anti-light keeps source odd moments; light anti-s flips before whole-DA fraction reflection."
+    }
+  },
+  {
+    "name": "piplus_piminus_P_L",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a2_0": {
+        "value": 0.16,
+        "unit": "1",
+        "error_plus": 0.1,
+        "error_minus": 0.1
+      },
+      "a2_s": {
+        "value": -0.11,
+        "unit": "1",
+        "error_plus": 0.14,
+        "error_minus": 0.14
+      },
+      "a2_t": {
+        "value": -0.21,
+        "unit": "1",
+        "error_plus": 0.04,
+        "error_minus": 0.04
+      },
+      "a2_trans": {
+        "value": 0.5,
+        "unit": "1",
+        "error_plus": 0.5,
+        "error_minus": 0.5
+      },
+      "a2_a": {
+        "value": 0.4,
+        "unit": "1",
+        "error_plus": 0.4,
+        "error_minus": 0.4
+      },
+      "a2_v": {
+        "value": -0.5,
+        "unit": "1",
+        "error_plus": 0.5,
+        "error_minus": 0.5
+      },
+      "n_pair": {
+        "value": 1.05,
+        "unit": "1",
+        "error_plus": 0.04,
+        "error_minus": 0.04
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_pipi_p_0": {
+        "expression": "3 * f_parallel / Sqrt(2 * nc) * z * (1 - z) * (1 + a2_0 * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pipi_p_s": {
+        "expression": "-(3 * f_perp / (2 * Sqrt(2 * nc)) * t * (1 + a2_s * (10 * z**2 - 10 * z + 1)))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pipi_p_t": {
+        "expression": "3 * f_perp / (2 * Sqrt(2 * nc)) * t**2 * (1 + a2_t * c2)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "No automatic flavor conjugation, evolution, covariance propagation, or line-shape evaluation.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.pipi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Charge coefficient is included ONCE in the companion projector, not in these scalar expressions. Neutral-current flavor component remains explicit in YAML; no additional CG inferred."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "piplus_piminus_P_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "q1"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_pipi_p_0": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_pipi_p_s": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_pipi_p_t": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "pair_charge_channel": {
+      "label": "piplus_piminus",
+      "pair": "pipi",
+      "daughters": [
+        "pi+",
+        "pi-"
+      ],
+      "coefficient": "1",
+      "normalization": "existing_physical_piplus_piminus_reference",
+      "factor_included_in_form_factors": true,
+      "evidence": "Existing GS electromagnetic pion-pair form-factor reference; previous Bd/rho0 benchmark used isospin=1",
+      "scope": "Neutral-current flavor component remains explicit in YAML; no additional CG inferred.",
+      "base_model": "pipi_P_L",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1
+    }
+  },
+  {
+    "name": "piplus_piminus_P_T",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a2_0": {
+        "value": 0.16,
+        "unit": "1",
+        "error_plus": 0.1,
+        "error_minus": 0.1
+      },
+      "a2_s": {
+        "value": -0.11,
+        "unit": "1",
+        "error_plus": 0.14,
+        "error_minus": 0.14
+      },
+      "a2_t": {
+        "value": -0.21,
+        "unit": "1",
+        "error_plus": 0.04,
+        "error_minus": 0.04
+      },
+      "a2_trans": {
+        "value": 0.5,
+        "unit": "1",
+        "error_plus": 0.5,
+        "error_minus": 0.5
+      },
+      "a2_a": {
+        "value": 0.4,
+        "unit": "1",
+        "error_plus": 0.4,
+        "error_minus": 0.4
+      },
+      "a2_v": {
+        "value": -0.5,
+        "unit": "1",
+        "error_plus": 0.5,
+        "error_minus": 0.5
+      },
+      "n_pair": {
+        "value": 1.05,
+        "unit": "1",
+        "error_plus": 0.04,
+        "error_minus": 0.04
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_pipi_p_trans": {
+        "expression": "3 * f_perp / Sqrt(2 * nc) * z * (1 - z) * (1 + a2_trans * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pipi_p_a": {
+        "expression": "-(3 * f_parallel / (4 * Sqrt(2 * nc)) * t * (1 + a2_a * (10 * z**2 - 10 * z + 1)))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pipi_p_v": {
+        "expression": "3 * f_parallel / (8 * Sqrt(2 * nc)) * (1 + t**2 + a2_v * (3 * t**2 - 1))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "No automatic flavor conjugation, evolution, covariance propagation, or line-shape evaluation.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.pipi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Charge coefficient is included ONCE in the companion projector, not in these scalar expressions. Neutral-current flavor component remains explicit in YAML; no additional CG inferred."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "piplus_piminus_P_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "q1"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_pipi_p_trans": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_pipi_p_a": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_pipi_p_v": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "pair_charge_channel": {
+      "label": "piplus_piminus",
+      "pair": "pipi",
+      "daughters": [
+        "pi+",
+        "pi-"
+      ],
+      "coefficient": "1",
+      "normalization": "existing_physical_piplus_piminus_reference",
+      "factor_included_in_form_factors": true,
+      "evidence": "Existing GS electromagnetic pion-pair form-factor reference; previous Bd/rho0 benchmark used isospin=1",
+      "scope": "Neutral-current flavor component remains explicit in YAML; no additional CG inferred.",
+      "base_model": "pipi_P_T",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1
+    }
+  },
+  {
+    "name": "kplus_kminus_P_L",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a2_0": {
+        "value": -0.54,
+        "unit": "1",
+        "error_plus": 0.14,
+        "error_minus": 0.14
+      },
+      "a2_trans": {
+        "value": 0.77,
+        "unit": "1",
+        "error_plus": 0.04,
+        "error_minus": 0.04
+      },
+      "n_pair": {
+        "value": 1.22,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kk_p_0": {
+        "expression": "3 * f_parallel / Sqrt(2 * nc) * z * (1 - z) * (1 + a2_0 * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kk_p_s": {
+        "expression": "-(3 * f_perp / (2 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kk_p_t": {
+        "expression": "3 * f_perp / (2 * Sqrt(2 * nc)) * t**2 * (1)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "No automatic flavor conjugation, evolution, covariance propagation, or line-shape evaluation.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kk",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Charge coefficient is included ONCE in the companion projector, not in these scalar expressions. Use phi source form factors without an included charge factor; projector supplies 1/sqrt(2) once. Other resonances and neutral-kaon channels require separate matching."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kplus_kminus_P_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "q1"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kk_p_0": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kk_p_s": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kk_p_t": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "pair_charge_channel": {
+      "label": "kplus_kminus",
+      "pair": "kk",
+      "daughters": [
+        "K+",
+        "K-"
+      ],
+      "coefficient": "1/Sqrt(2)",
+      "normalization": "phi_to_charged_kaon_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "User-approved 2026-11-20 match to FFs_center.py phi -> K+ K- factor 1/sqrt(2).",
+      "scope": "Use phi source form factors without an included charge factor; projector supplies 1/sqrt(2) once. Other resonances and neutral-kaon channels require separate matching.",
+      "base_model": "kk_P_L",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1
+    }
+  },
+  {
+    "name": "kplus_kminus_P_T",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a2_0": {
+        "value": -0.54,
+        "unit": "1",
+        "error_plus": 0.14,
+        "error_minus": 0.14
+      },
+      "a2_trans": {
+        "value": 0.77,
+        "unit": "1",
+        "error_plus": 0.04,
+        "error_minus": 0.04
+      },
+      "n_pair": {
+        "value": 1.22,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kk_p_trans": {
+        "expression": "3 * f_perp / Sqrt(2 * nc) * z * (1 - z) * (1 + a2_trans * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_kk_p_a": {
+        "expression": "-(3 * f_parallel / (4 * Sqrt(2 * nc)) * t * (1))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_kk_p_v": {
+        "expression": "3 * f_parallel / (8 * Sqrt(2 * nc)) * (1 + t**2)",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "No automatic flavor conjugation, evolution, covariance propagation, or line-shape evaluation.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.kk",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Charge coefficient is included ONCE in the companion projector, not in these scalar expressions. Use phi source form factors without an included charge factor; projector supplies 1/sqrt(2) once. Other resonances and neutral-kaon channels require separate matching."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "kplus_kminus_P_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "q1"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_kk_p_trans": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kk_p_a": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kk_p_v": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "pair_charge_channel": {
+      "label": "kplus_kminus",
+      "pair": "kk",
+      "daughters": [
+        "K+",
+        "K-"
+      ],
+      "coefficient": "1/Sqrt(2)",
+      "normalization": "phi_to_charged_kaon_pair",
+      "factor_included_in_form_factors": false,
+      "evidence": "User-approved 2026-11-20 match to FFs_center.py phi -> K+ K- factor 1/sqrt(2).",
+      "scope": "Use phi source form factors without an included charge factor; projector supplies 1/sqrt(2) once. Other resonances and neutral-kaon channels require separate matching.",
+      "base_model": "kk_P_T",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1
+    }
+  },
+  {
+    "name": "piplus_piminus_P_LT",
+    "source": "10.1140/epjc/s10052-025-14130-z",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "z",
+      "f_parallel",
+      "f_perp"
+    ],
+    "domain": [
+      "0 < z < 1",
+      "f_parallel and f_perp are corresponding real OR imaginary components at the same omega**2"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "a2_0": {
+        "value": 0.16,
+        "unit": "1",
+        "error_plus": 0.1,
+        "error_minus": 0.1
+      },
+      "a2_s": {
+        "value": -0.11,
+        "unit": "1",
+        "error_plus": 0.14,
+        "error_minus": 0.14
+      },
+      "a2_t": {
+        "value": -0.21,
+        "unit": "1",
+        "error_plus": 0.04,
+        "error_minus": 0.04
+      },
+      "a2_trans": {
+        "value": 0.5,
+        "unit": "1",
+        "error_plus": 0.5,
+        "error_minus": 0.5
+      },
+      "a2_a": {
+        "value": 0.4,
+        "unit": "1",
+        "error_plus": 0.4,
+        "error_minus": 0.4
+      },
+      "a2_v": {
+        "value": -0.5,
+        "unit": "1",
+        "error_plus": 0.5,
+        "error_minus": 0.5
+      },
+      "n_pair": {
+        "value": 1.05,
+        "unit": "1",
+        "error_plus": 0.04,
+        "error_minus": 0.04
+      }
+    },
+    "auxiliary": {
+      "t": "2 * z - 1",
+      "c1": "3 * t",
+      "c2": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_pipi_p_0": {
+        "expression": "3 * f_parallel / Sqrt(2 * nc) * z * (1 - z) * (1 + a2_0 * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pipi_p_s": {
+        "expression": "-(3 * f_perp / (2 * Sqrt(2 * nc)) * t * (1 + a2_s * (10 * z**2 - 10 * z + 1)))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pipi_p_t": {
+        "expression": "3 * f_perp / (2 * Sqrt(2 * nc)) * t**2 * (1 + a2_t * c2)",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pipi_p_trans": {
+        "expression": "3 * f_perp / Sqrt(2 * nc) * z * (1 - z) * (1 + a2_trans * c2)",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_pipi_p_a": {
+        "expression": "-(3 * f_parallel / (4 * Sqrt(2 * nc)) * t * (1 + a2_a * (10 * z**2 - 10 * z + 1)))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_pipi_p_v": {
+        "expression": "3 * f_parallel / (8 * Sqrt(2 * nc)) * (1 + t**2 + a2_v * (3 * t**2 - 1))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Bare scalar DAs: n_pair is stored but is NOT multiplied into these expressions or projectors. See TWO_MESON_EPJC2025.md for its external application.",
+      "Form factors are external inputs; evaluate real and imaginary components separately and recombine. No modulus substitution.",
+      "Angular factors belong to LCDA_2M_P.cq, not to these scalar expressions.",
+      "Default fit is Table 1; transverse pipi moments are fixed external inputs, not new fits.",
+      "No automatic flavor conjugation, evolution, covariance propagation, or line-shape evaluation.",
+      "Time-like form-factor registry: TWO_MESON_FORM_FACTORS_P.cq, channels.pipi",
+      "Stored polynomial variable is t=2*z-1. The s/a scalar prefactors contain an explicit minus sign, preserving the source 1-2*z expressions at fixed z. No additional runtime basis-sign compensation is applied.",
+      "Charge coefficient is included ONCE in the companion projector, not in these scalar expressions. Neutral-current flavor component remains explicit in YAML; no additional CG inferred."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA_2M_P.cq",
+      "projector_record": "piplus_piminus_P_LT",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "z",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - z",
+          "parton": "antiquark",
+          "flavor": "q1"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "z": "z"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_pipi_p_0": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_pipi_p_s": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_pipi_p_t": {
+          "argument_substitution": {
+            "z": "1 - z"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "pair_charge_channel": {
+      "label": "piplus_piminus",
+      "pair": "pipi",
+      "daughters": [
+        "pi+",
+        "pi-"
+      ],
+      "coefficient": "1",
+      "normalization": "existing_physical_piplus_piminus_reference",
+      "factor_included_in_form_factors": true,
+      "evidence": "Existing GS electromagnetic pion-pair form-factor reference; previous Bd/rho0 benchmark used isospin=1",
+      "scope": "Coherent P-wave current basis from existing L and T projectors. Physical extraction uses their respective angular structures.",
+      "base_model": "pipi_P_L + pipi_P_T",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1
+    }
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "source": "/Users/shourong/Documents/work/my_work/科研/2026/RDLambda",
+  "files": {
+    "Program_v2/integrate.py": "372761e5da766876caa61c6923e4b056d2668b4f3670ca4f29bd6cee6620ee85",
+    "program_O7_tree/Cpp/others/SharedPart.cpp": "79aeac6f40981185c4f378fca5e99a1068a5834de0dc90c1e3f73a8d1b17f2ee"
+  },
+  "qualification": "Implementation provenance only; no physical convergence or convention equivalence claimed.",
+  "adaptation": "Generic single-parton Sudakov/RG blocks and shared-sample VEGAS only. No Lambda_b->Lambda process preset or baryon-specific weights retained. Existing radial Fourier algorithm retained.",
+  "local_crosscheck": {
+    "library/pqcd/src/numerical/btok_vegas.py": "f84128584ffc0d08292e9f1d331b0f5c58f6635d308cf8a326e7fa773613a5d3"
+  }
+}

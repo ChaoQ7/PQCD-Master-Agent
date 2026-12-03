@@ -1,0 +1,539 @@
+[
+  {
+    "name": "Bc",
+    "source": "10.1103/PhysRevD.86.074008",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x"
+    ],
+    "domain": [
+      "0 < x < 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_bc": {
+        "value": 6.274,
+        "unit": "GeV",
+        "source": "PDG",
+        "file": "LCDA 2/heavy_meson_masses.png"
+      },
+      "m_c": {
+        "value": 1.27,
+        "unit": "GeV"
+      },
+      "f_bc": {
+        "value": 0.489,
+        "unit": "GeV"
+      }
+    },
+    "auxiliary": {
+      "r_c": "m_c / m_bc"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_bc": {
+        "expression": "DiracDelta(x - r_c)",
+        "unit": "1",
+        "twist": null,
+        "kind": "delta",
+        "support": "r_c",
+        "weight": "1"
+      }
+    },
+    "notes": [
+      "f_Bc 已在 LCDA.cq 的整体归一化中；phi_Bc 不包含 f_Bc。卷积直接在 x=r_c 取值，禁止把 DiracDelta 作为普通函数采样。"
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Bc",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "c"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "b"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_bc": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    }
+  },
+  {
+    "name": "D",
+    "source": "10.1103/PhysRevD.86.074008",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x",
+      "b"
+    ],
+    "domain": [
+      "0 < x < 1",
+      "b >= 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_d": {
+        "value": 1.865,
+        "unit": "GeV",
+        "source": "PDG",
+        "file": "LCDA 2/heavy_meson_masses.png"
+      },
+      "omega_d": {
+        "value": 0.6,
+        "unit": "GeV",
+        "error_plus": 0.05,
+        "error_minus": 0.05
+      },
+      "f_d": {
+        "value": 0.2067,
+        "unit": "GeV",
+        "error_plus": 0.0089,
+        "error_minus": 0.0089
+      }
+    },
+    "auxiliary": {
+      "shape": "(x * (1 - x))**2 * Exp(-x**2 * m_d**2 / (2 * omega_d**2) - omega_d**2 * b**2 / 2)"
+    },
+    "derived": {
+      "n_d": {
+        "kind": "normalization_integral",
+        "variable": "x",
+        "bounds": [
+          0,
+          1
+        ],
+        "fixed": {
+          "b": 0
+        },
+        "integrand": "shape",
+        "target": "f_d / (2 * Sqrt(2 * nc))",
+        "unit": "GeV",
+        "basis": "由矩阵元及标准局域归一化确定；原文未单独列积分条件。"
+      }
+    },
+    "distributions": {
+      "phi_d": {
+        "expression": "n_d * shape",
+        "unit": "GeV",
+        "twist": null
+      }
+    },
+    "notes": [],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "D",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "antiquark",
+          "flavor": "q_light"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "quark",
+          "flavor": "c"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_d": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    }
+  },
+  {
+    "name": "Ds",
+    "source": "10.1103/PhysRevD.86.074008",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x",
+      "b"
+    ],
+    "domain": [
+      "0 < x < 1",
+      "b >= 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_ds": {
+        "value": 1.968,
+        "unit": "GeV",
+        "source": "PDG",
+        "file": "LCDA 2/heavy_meson_masses.png"
+      },
+      "omega_ds": {
+        "value": 0.8,
+        "unit": "GeV",
+        "error_plus": 0.05,
+        "error_minus": 0.05
+      },
+      "f_ds": {
+        "value": 0.2575,
+        "unit": "GeV",
+        "error_plus": 0.0061,
+        "error_minus": 0.0061
+      }
+    },
+    "auxiliary": {
+      "shape": "(x * (1 - x))**2 * Exp(-x**2 * m_ds**2 / (2 * omega_ds**2) - omega_ds**2 * b**2 / 2)"
+    },
+    "derived": {
+      "n_ds": {
+        "kind": "normalization_integral",
+        "variable": "x",
+        "bounds": [
+          0,
+          1
+        ],
+        "fixed": {
+          "b": 0
+        },
+        "integrand": "shape",
+        "target": "f_ds / (2 * Sqrt(2 * nc))",
+        "unit": "GeV",
+        "basis": "由矩阵元及标准局域归一化确定；原文未单独列积分条件。"
+      }
+    },
+    "distributions": {
+      "phi_ds": {
+        "expression": "n_ds * shape",
+        "unit": "GeV",
+        "twist": null
+      }
+    },
+    "notes": [],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Ds",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "antiquark",
+          "flavor": "s"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "quark",
+          "flavor": "c"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_ds": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    }
+  },
+  {
+    "name": "Dstar",
+    "source": "10.1103/PhysRevD.86.074008",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x",
+      "b"
+    ],
+    "domain": [
+      "0 < x < 1",
+      "b >= 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_dstar": {
+        "value": 2.007,
+        "unit": "GeV",
+        "source": "PDG",
+        "file": "LCDA 2/heavy_meson_masses.png"
+      },
+      "omega_dstar": {
+        "value": 0.6,
+        "unit": "GeV",
+        "error_plus": 0.05,
+        "error_minus": 0.05
+      },
+      "m_d": {
+        "value": 1.865,
+        "unit": "GeV",
+        "source": "PDG",
+        "file": "LCDA 2/heavy_meson_masses.png"
+      },
+      "f_d": {
+        "value": 0.2067,
+        "unit": "GeV",
+        "error_plus": 0.0089,
+        "error_minus": 0.0089
+      }
+    },
+    "auxiliary": {
+      "f_dstar": "Sqrt(m_d / m_dstar) * f_d",
+      "shape": "(x * (1 - x))**2 * Exp(-x**2 * m_dstar**2 / (2 * omega_dstar**2) - omega_dstar**2 * b**2 / 2)"
+    },
+    "derived": {
+      "n_dstar": {
+        "kind": "normalization_integral",
+        "variable": "x",
+        "bounds": [
+          0,
+          1
+        ],
+        "fixed": {
+          "b": 0
+        },
+        "integrand": "shape",
+        "target": "f_dstar / (2 * Sqrt(2 * nc))",
+        "unit": "GeV",
+        "basis": "由矩阵元及标准局域归一化确定；原文未单独列积分条件。"
+      }
+    },
+    "distributions": {
+      "phi_dstar": {
+        "expression": "n_dstar * shape",
+        "unit": "GeV",
+        "twist": null
+      }
+    },
+    "notes": [],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Dstar",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "antiquark",
+          "flavor": "s"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "quark",
+          "flavor": "c"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_dstar": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    }
+  },
+  {
+    "name": "Dsstar",
+    "source": "10.1103/PhysRevD.86.074008",
+    "scale": {
+      "value": null,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x",
+      "b"
+    ],
+    "domain": [
+      "0 < x < 1",
+      "b >= 0"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m_dsstar": {
+        "value": 2.107,
+        "unit": "GeV",
+        "source": "PDG",
+        "file": "LCDA 2/heavy_meson_masses.png"
+      },
+      "omega_dsstar": {
+        "value": 0.8,
+        "unit": "GeV",
+        "error_plus": 0.05,
+        "error_minus": 0.05
+      },
+      "m_ds": {
+        "value": 1.968,
+        "unit": "GeV",
+        "source": "PDG",
+        "file": "LCDA 2/heavy_meson_masses.png"
+      },
+      "f_ds": {
+        "value": 0.2575,
+        "unit": "GeV",
+        "error_plus": 0.0061,
+        "error_minus": 0.0061
+      }
+    },
+    "auxiliary": {
+      "f_dsstar": "Sqrt(m_ds / m_dsstar) * f_ds",
+      "shape": "(x * (1 - x))**2 * Exp(-x**2 * m_dsstar**2 / (2 * omega_dsstar**2) - omega_dsstar**2 * b**2 / 2)"
+    },
+    "derived": {
+      "n_dsstar": {
+        "kind": "normalization_integral",
+        "variable": "x",
+        "bounds": [
+          0,
+          1
+        ],
+        "fixed": {
+          "b": 0
+        },
+        "integrand": "shape",
+        "target": "f_dsstar / (2 * Sqrt(2 * nc))",
+        "unit": "GeV",
+        "basis": "由矩阵元及标准局域归一化确定；原文未单独列积分条件。"
+      }
+    },
+    "distributions": {
+      "phi_dsstar": {
+        "expression": "n_dsstar * shape",
+        "unit": "GeV",
+        "twist": null
+      }
+    },
+    "notes": [],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Dsstar",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "antiquark",
+          "flavor": "s"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "quark",
+          "flavor": "c"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_reflection": {
+        "phi_dsstar": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    }
+  }
+]

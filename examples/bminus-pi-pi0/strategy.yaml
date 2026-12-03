@@ -1,0 +1,27 @@
+matrix_element_definitions:
+- interaction: H_b_to_d
+  current: scalar
+  matrix_element: <pim,pi0|H_b_to_d|Bm[b anti_u]>
+  decomposition_type: covariant
+  decomposition: M00=a
+  basis:
+  - '1'
+  coefficients:
+  - a
+  observables:
+    A_Bm_pim_pi0: a
+  conventions: Full physical flavor sum in X-amplitude; fixed p2 plus and p3 minus.
+    GF/CKM/Wilson included once. For identical final particles A=M_labeled/sqrt(2),
+    absorbing the rate symmetry factor. Other channels use A=M_labeled. Compare the
+    archived general LL/SP program without imposing P19 LL=SP.
+extraction_method:
+- interaction: H_b_to_d
+  method: component_solve
+  steps:
+  - Extract the supplied scalar in the unit basis; map observables according to their
+    explicitly declared normalization.
+  checks:
+  - Reconstruct the scalar basis coefficient before the observable normalization.
+pqcd_reduction:
+  enabled: true
+  exchange_topologies: true

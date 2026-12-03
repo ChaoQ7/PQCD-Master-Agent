@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-03",
+  "platform": "macOS",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "python_syntax",
+      "passed": true,
+      "files": 202
+    },
+    {
+      "name": "json_syntax",
+      "passed": true,
+      "files": 40
+    },
+    {
+      "name": "shell_syntax",
+      "passed": true,
+      "files": 5
+    },
+    {
+      "name": "source_snapshot_unchanged",
+      "passed": true,
+      "files": 347
+    },
+    {
+      "name": "no_credentials_or_cache_files",
+      "passed": true
+    },
+    {
+      "name": "unit_tests",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 80.09,
+      "log": "unit_tests.log",
+      "tests": 290
+    },
+    {
+      "name": "launcher_help",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 1.51,
+      "log": "launcher_help.log"
+    },
+    {
+      "name": "launcher_check",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 0.51,
+      "log": "launcher_check.log"
+    },
+    {
+      "name": "current_environment",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 0.92,
+      "log": "current_environment.log"
+    }
+  ],
+  "scope": "Packaging, syntax, deterministic planning/dialogue/pipeline tests and local launch; no physical decay integration, no external model request, no clean-machine installation.",
+  "secrets_included": false
+}

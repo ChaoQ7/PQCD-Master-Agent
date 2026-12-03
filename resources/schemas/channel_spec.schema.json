@@ -1,0 +1,327 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CPQCD channel specification v2",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "channel",
+    "process_family",
+    "backend_profile",
+    "observables",
+    "momentum_basis",
+    "graphs",
+    "convention_lock",
+    "precision_matrix",
+    "unresolved",
+    "projectors",
+    "fields"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "pqcd.channel.v2"
+      ]
+    },
+    "channel": {
+      "type": "string",
+      "minLength": 1
+    },
+    "process_family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "backend_profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observables": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "[A-Za-z][A-Za-z0-9_]*"
+      }
+    },
+    "momentum_basis": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "[A-Za-z][A-Za-z0-9_]*"
+      }
+    },
+    "graphs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "vertices",
+          "edges",
+          "free_indices",
+          "prefactor",
+          "topology_id",
+          "current_id",
+          "observables"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "[A-Za-z][A-Za-z0-9_]*"
+          },
+          "vertices": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "rule_id",
+                "indices",
+                "bindings",
+                "injection"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "[A-Za-z][A-Za-z0-9_]*"
+                },
+                "rule_id": {
+                  "type": "string",
+                  "pattern": "[A-Za-z][A-Za-z0-9_]*"
+                },
+                "indices": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "pattern": "[A-Za-z][A-Za-z0-9_]*"
+                  }
+                },
+                "bindings": {
+                  "type": "object"
+                },
+                "injection": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "pattern": "-?[0-9]+(?:/[1-9][0-9]*)?"
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "edges": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "from",
+                "to",
+                "kind",
+                "rule_id",
+                "indices",
+                "bindings",
+                "particle",
+                "fermion_flow"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "[A-Za-z][A-Za-z0-9_]*"
+                },
+                "rule_id": {
+                  "type": "string",
+                  "pattern": "[A-Za-z][A-Za-z0-9_]*"
+                },
+                "indices": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "pattern": "[A-Za-z][A-Za-z0-9_]*"
+                  }
+                },
+                "bindings": {
+                  "type": "object"
+                },
+                "from": {
+                  "type": "string",
+                  "pattern": "[A-Za-z][A-Za-z0-9_]*"
+                },
+                "to": {
+                  "type": "string",
+                  "pattern": "[A-Za-z][A-Za-z0-9_]*"
+                },
+                "kind": {
+                  "enum": [
+                    "internal",
+                    "amputated"
+                  ]
+                },
+                "momentum": {
+                  "description": "Required for amputated external legs. Optional candidate routing for internal edges; AMPLITUDE independently derives or verifies it before substitution.",
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "pattern": "-?[0-9]+(?:/[1-9][0-9]*)?"
+                  }
+                },
+                "particle": {
+                  "type": "string",
+                  "pattern": "[A-Za-z][A-Za-z0-9_]*"
+                },
+                "fermion_flow": {
+                  "enum": [
+                    "from_to",
+                    "to_from",
+                    "not_applicable",
+                    "unresolved"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "free_indices": {
+            "type": "object",
+            "additionalProperties": {
+              "enum": [
+                "spinor",
+                "fundamental",
+                "adjoint",
+                "lorentz"
+              ]
+            }
+          },
+          "prefactor": {
+            "type": "string",
+            "pattern": "-?[0-9]+(?:/[1-9][0-9]*)?"
+          },
+          "topology_id": {
+            "type": "string",
+            "pattern": "[A-Za-z][A-Za-z0-9_]*"
+          },
+          "current_id": {
+            "type": "string",
+            "pattern": "[A-Za-z][A-Za-z0-9_]*"
+          },
+          "observables": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "[A-Za-z][A-Za-z0-9_]*"
+            }
+          },
+          "generation": {
+            "type": "object",
+            "required": [
+              "source",
+              "canonical_key",
+              "multiplicity",
+              "symmetry_factor",
+              "sign_status",
+              "momentum_residuals",
+              "routing_status"
+            ],
+            "properties": {
+              "source": {
+                "enum": [
+                  "meson_tree_enumerator"
+                ]
+              },
+              "canonical_key": {
+                "type": "string"
+              },
+              "multiplicity": {
+                "type": "integer",
+                "enum": [
+                  1
+                ]
+              },
+              "symmetry_factor": {
+                "enum": [
+                  "1"
+                ]
+              },
+              "sign_status": {
+                "enum": [
+                  "amplitude_field_order_and_projector_signs_not_evaluated"
+                ]
+              },
+              "momentum_residuals": {
+                "type": "object"
+              },
+              "routing_status": {
+                "enum": [
+                  "conservation_solved_phase_verification_pending"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "convention_lock": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "precision_matrix": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "projectors": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "normalization",
+          "matrix",
+          "amplitude",
+          "status"
+        ],
+        "properties": {
+          "twists": {"type": "array", "minItems": 1, "items": {"type": "integer"}},
+          "cq_twist_labels": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "twist-([1-9][0-9]*|unclassified)"}},
+          "twist": {"type": "integer"},
+          "type": {"type": "string"},
+          "source": {"type": "string"}
+        }
+      }
+    },
+    "fields": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "flavor",
+          "spin",
+          "representation"
+        ]
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "pqcd.s_wave_conventions.v1",
+  "variable": "t=2*z-1",
+  "z_owner": "positive_quark",
+  "mixing": {
+    "piplus_piminus_f980_S": {
+      "theta_deg": 145,
+      "flavor_components": [
+        [
+          "Sin(145*Pi/180)/(Sqrt(2)*Cos(145*Pi/180))",
+          "u",
+          "anti_u"
+        ],
+        [
+          "Sin(145*Pi/180)/(Sqrt(2)*Cos(145*Pi/180))",
+          "d",
+          "anti_d"
+        ],
+        [
+          "1",
+          "s",
+          "anti_s"
+        ]
+      ],
+      "weight_location": "kinematics.states[].flavor_components",
+      "application_count": 1,
+      "reference": "ssbar weight 1; each nonstrange flavor weight R",
+      "notes": [
+        "Keep the existing Fref, with no additional cos(theta).",
+        "Use the existing X-amplitude flavor expansion and coherent sum; DAs contain no R."
+      ]
+    },
+    "kplus_kminus_f980_S": {
+      "theta_deg": 145,
+      "flavor_components": [
+        [
+          "Sin(145*Pi/180)/(Sqrt(2)*Cos(145*Pi/180))",
+          "u",
+          "anti_u"
+        ],
+        [
+          "Sin(145*Pi/180)/(Sqrt(2)*Cos(145*Pi/180))",
+          "d",
+          "anti_d"
+        ],
+        [
+          "1",
+          "s",
+          "anti_s"
+        ]
+      ],
+      "weight_location": "kinematics.states[].flavor_components",
+      "application_count": 1,
+      "reference": "ssbar weight 1; each nonstrange flavor weight R",
+      "notes": [
+        "Keep the existing Fref, with no additional cos(theta).",
+        "Use the existing X-amplitude flavor expansion and coherent sum; DAs contain no R."
+      ]
+    }
+  },
+  "scope": [
+    "pi+pi-: f500 BW/Bugg and f980",
+    "Kpi: eight I=1/2 LASS channels",
+    "K+K-: f980 with nnbar and ssbar"
+  ],
+  "limitations": [
+    "Other neutral pipi/KK charge channels are not inferred.",
+    "No automatic angle scan; changing theta requires a declared reference normalization.",
+    "No general angular S/P/D projection or independent B-to-pair form factor calculation is supplied by these input models."
+  ]
+}

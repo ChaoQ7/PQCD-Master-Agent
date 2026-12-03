@@ -1,0 +1,117 @@
+{
+  "schema": "pqcd.lcda_flavor_mixing.v1",
+  "source": {
+    "reference": "Physical Review D 95, 056008 (2017)",
+    "doi": "10.1103/PhysRevD.95.056008",
+    "equations": [
+      19,
+      20
+    ],
+    "evidence": "User-provided page screenshot; equations checked visually. Numerical angle is from the existing library, not this screenshot."
+  },
+  "basis_order": [
+    "eta_q",
+    "eta_s"
+  ],
+  "physical_order": [
+    "eta",
+    "eta_prime"
+  ],
+  "angle": {
+    "symbol": "phi",
+    "unit": "degree",
+    "parameter_reference": {
+      "file": "NLCDA_PM.cq",
+      "state": "eta_q",
+      "parameter": "theta_deg"
+    },
+    "consistency_reference": {
+      "file": "NLCDA_PM.cq",
+      "state": "eta_s",
+      "parameter": "theta_deg"
+    },
+    "note": "phi is the quark-flavor mixing angle, not the octet-singlet mixing angle. Existing theta_deg is its library parameter name."
+  },
+  "rotation": [
+    [
+      "Cos(phi)",
+      "-Sin(phi)"
+    ],
+    [
+      "Sin(phi)",
+      "Cos(phi)"
+    ]
+  ],
+  "basis_states": {
+    "eta_q": {
+      "projector": "eta_q",
+      "numerical_model": "eta_q",
+      "components": [
+        {
+          "quark": "u",
+          "antiquark": "anti_u",
+          "coefficient": "1/Sqrt(2)"
+        },
+        {
+          "quark": "d",
+          "antiquark": "anti_d",
+          "coefficient": "1/Sqrt(2)"
+        }
+      ]
+    },
+    "eta_s": {
+      "projector": "eta_s",
+      "numerical_model": "eta_s",
+      "components": [
+        {
+          "quark": "s",
+          "antiquark": "anti_s",
+          "coefficient": "1"
+        }
+      ]
+    }
+  },
+  "physical_states": {
+    "eta": {
+      "components": [
+        {
+          "basis": "eta_q",
+          "coefficient": "Cos(phi)"
+        },
+        {
+          "basis": "eta_s",
+          "coefficient": "-Sin(phi)"
+        }
+      ]
+    },
+    "eta_prime": {
+      "components": [
+        {
+          "basis": "eta_q",
+          "coefficient": "Sin(phi)"
+        },
+        {
+          "basis": "eta_s",
+          "coefficient": "Cos(phi)"
+        }
+      ]
+    }
+  },
+  "normalization": {
+    "application": "Combine flavor-labeled matrix elements linearly at a common physical external momentum before extracting form factors. Do not sum rates or use basis-state masses for physical-state tensor normalization.",
+    "basis_flavor_weights": "Apply eta_q 1/Sqrt(2) once to a pure u/anti_u or d/anti_d component; eta_s coefficient is 1. If a matrix element already denotes normalized eta_q, do not apply again.",
+    "decay_constants": "f_eta_q and f_eta_s are already in scalar DAs; do not multiply them again. This registration does not alter existing projector normalizations.",
+    "twist3": "Keep m0_eta_q and m0_eta_s with their own projectors; do not replace by a shared physical eta mass."
+  },
+  "scope": {
+    "fock_sector": "two_parton_qqbar",
+    "neglected": [
+      "gluonic Fock components",
+      "glueball mixing"
+    ],
+    "automatic_full_mixed_state_execution": false,
+    "note": "Physical names alone resolve the explicitly selected pure component as before. Complete coherent flavor sums use kinematics.states[].flavor_components with indexed constituent slots. Explicit plan coefficients are applied once by X-amplitude, replacing the implicit single-component library weight. Gluonic components require their own projector and rules.",
+    "automatic_single_component_spectator_execution": true,
+    "explicit_flavor_components_execution": true
+  }
+}

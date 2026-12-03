@@ -1,0 +1,1072 @@
+[
+  {
+    "name": "Lambda_c",
+    "source": "10.1007/JHEP12(2024)159",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x2",
+      "x3"
+    ],
+    "domain": [
+      "x2 > 0",
+      "x3 > 0",
+      "x2 + x3 < 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m": {
+        "value": 2.286,
+        "unit": "GeV"
+      },
+      "f_lambda_c_1": {
+        "value": 0.022,
+        "unit": "GeV**3",
+        "error_plus": 0.008,
+        "error_minus": 0.008
+      },
+      "f_lambda_c_2": {
+        "value": 0.022,
+        "unit": "GeV**3",
+        "error_plus": 0.008,
+        "error_minus": 0.008
+      },
+      "a_2_0": {
+        "value": 1,
+        "unit": "1"
+      },
+      "epsilon_2_0": {
+        "value": 0.201,
+        "unit": "GeV",
+        "error_plus": 0.143,
+        "error_minus": 0.059
+      },
+      "a_2_1": {
+        "value": 0,
+        "unit": "1",
+        "allowed_values": [
+          0
+        ]
+      },
+      "epsilon_2_1": {
+        "value": 0,
+        "unit": "GeV",
+        "allowed_values": [
+          0
+        ]
+      },
+      "a_2_2": {
+        "value": 0.391,
+        "unit": "1",
+        "error_plus": 0.279,
+        "error_minus": 0.279
+      },
+      "epsilon_2_2": {
+        "value": 0.551,
+        "unit": "GeV",
+        "error_plus": "unbounded",
+        "error_minus": 0.356
+      },
+      "a_3s_0": {
+        "value": 1,
+        "unit": "1"
+      },
+      "epsilon_3s_0": {
+        "value": 0.232,
+        "unit": "GeV",
+        "error_plus": 0.047,
+        "error_minus": 0.056
+      },
+      "a_3s_1": {
+        "value": 0,
+        "unit": "1",
+        "allowed_values": [
+          0
+        ]
+      },
+      "epsilon_3s_1": {
+        "value": 0,
+        "unit": "GeV",
+        "allowed_values": [
+          0
+        ]
+      },
+      "a_3s_2": {
+        "value": -0.161,
+        "unit": "1",
+        "error_plus": 0.108,
+        "error_minus": 0.207
+      },
+      "epsilon_3s_2": {
+        "value": 0.055,
+        "unit": "GeV",
+        "error_plus": 0.01,
+        "error_minus": 0.02
+      },
+      "a_4_0": {
+        "value": 1,
+        "unit": "1"
+      },
+      "epsilon_4_0": {
+        "value": 0.352,
+        "unit": "GeV",
+        "error_plus": 0.067,
+        "error_minus": 0.083
+      },
+      "a_4_1": {
+        "value": 0,
+        "unit": "1",
+        "allowed_values": [
+          0
+        ]
+      },
+      "epsilon_4_1": {
+        "value": 0,
+        "unit": "GeV",
+        "allowed_values": [
+          0
+        ]
+      },
+      "a_4_2": {
+        "value": -0.541,
+        "unit": "1",
+        "error_plus": 0.173,
+        "error_minus": 0.09
+      },
+      "epsilon_4_2": {
+        "value": 0.262,
+        "unit": "GeV",
+        "error_plus": 0.116,
+        "error_minus": 0.132
+      },
+      "a_3a_1": {
+        "value": 1,
+        "unit": "1"
+      },
+      "epsilon_3a_1": {
+        "value": 0.324,
+        "unit": "GeV",
+        "error_plus": 0.054,
+        "error_minus": 0.026
+      },
+      "a_3a_2": {
+        "value": 0,
+        "unit": "1",
+        "allowed_values": [
+          0
+        ]
+      },
+      "epsilon_3a_2": {
+        "value": 0,
+        "unit": "GeV",
+        "allowed_values": [
+          0
+        ]
+      },
+      "a_3a_3": {
+        "value": -0.24,
+        "unit": "1",
+        "error_plus": 0.24,
+        "error_minus": 0.147
+      },
+      "epsilon_3a_3": {
+        "value": 0.633,
+        "unit": "GeV",
+        "uncertainty_status": "not_given",
+        "printed_uncertainty": "0.0??"
+      }
+    },
+    "auxiliary": {
+      "t": "(x2 - x3) / (x2 + x3)",
+      "c0_half": "1",
+      "c1_half": "t",
+      "c2_half": "(3 * t**2 - 1) / 2",
+      "c3_half": "(5 * t**3 - 3 * t) / 2",
+      "c0_threehalf": "1",
+      "c1_threehalf": "3 * t",
+      "c2_threehalf": "3 * (5 * t**2 - 1) / 2",
+      "m_lambda_c": "m"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_lambda_c_2": {
+        "expression": "x2 * x3 * m**4 * (a_2_0 / epsilon_2_0**4 * c0_threehalf * Exp(-(x2 + x3) * m / epsilon_2_0) + a_2_2 / epsilon_2_2**4 * c2_threehalf * Exp(-(x2 + x3) * m / epsilon_2_2))",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_lambda_c_3s": {
+        "expression": "(x2 + x3) * m**3 * (a_3s_0 / epsilon_3s_0**3 * c0_half * Exp(-(x2 + x3) * m / epsilon_3s_0) + a_3s_2 / epsilon_3s_2**3 * c2_half * Exp(-(x2 + x3) * m / epsilon_3s_2))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_lambda_c_4": {
+        "expression": "m**2 * (a_4_0 / epsilon_4_0**2 * c0_half * Exp(-(x2 + x3) * m / epsilon_4_0) + a_4_2 / epsilon_4_2**2 * c2_half * Exp(-(x2 + x3) * m / epsilon_4_2))",
+        "unit": "1",
+        "twist": 4
+      },
+      "phi_lambda_c_3a": {
+        "expression": "(x2 + x3) * m**3 * (a_3a_1 / epsilon_3a_1**3 * c1_half * Exp(-(x2 + x3) * m / epsilon_3a_1) + a_3a_3 / epsilon_3a_3**3 * c3_half * Exp(-(x2 + x3) * m / epsilon_3a_3))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "active_scales": [
+      "epsilon_2_0",
+      "epsilon_2_2",
+      "epsilon_3s_0",
+      "epsilon_3s_2",
+      "epsilon_4_0",
+      "epsilon_4_2",
+      "epsilon_3a_1",
+      "epsilon_3a_3"
+    ],
+    "notes": [
+      "论文的粲重子模型不含 Gegenbauer 范数分母，不能沿用底重子的范数。a0=1、b1=1；零系数项已去掉，避免 epsilon=0 的0/0。",
+      "f1/f2 在 LCDA.cq 投影中已显式相乘，标量 phi 不包含衰变常数。误差原样记录，epsilon 扰动仍须严格大于0；未提供相关矩阵，不自动独立采样。"
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Lambda_c",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x2",
+          "parton": "quark",
+          "flavor": "q1"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "x3",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f3",
+          "expression": "1 - x2 - x3",
+          "parton": "quark",
+          "flavor": "Q"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x2": "x2",
+        "x3": "x3"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_permutation": "Permute the field_fractions as a joint map; do not infer a symmetry of the complete flavor-dependent baryon model."
+    }
+  },
+  {
+    "name": "anti_Lambda_c",
+    "source": "10.1007/JHEP12(2024)159",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x2",
+      "x3"
+    ],
+    "domain": [
+      "x2 > 0",
+      "x3 > 0",
+      "x2 + x3 < 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m": {
+        "value": 2.286,
+        "unit": "GeV"
+      },
+      "f_lambda_c_1": {
+        "value": 0.022,
+        "unit": "GeV**3",
+        "error_plus": 0.008,
+        "error_minus": 0.008
+      },
+      "f_lambda_c_2": {
+        "value": 0.022,
+        "unit": "GeV**3",
+        "error_plus": 0.008,
+        "error_minus": 0.008
+      },
+      "a_2_0": {
+        "value": 1,
+        "unit": "1"
+      },
+      "epsilon_2_0": {
+        "value": 0.201,
+        "unit": "GeV",
+        "error_plus": 0.143,
+        "error_minus": 0.059
+      },
+      "a_2_1": {
+        "value": 0,
+        "unit": "1",
+        "allowed_values": [
+          0
+        ]
+      },
+      "epsilon_2_1": {
+        "value": 0,
+        "unit": "GeV",
+        "allowed_values": [
+          0
+        ]
+      },
+      "a_2_2": {
+        "value": 0.391,
+        "unit": "1",
+        "error_plus": 0.279,
+        "error_minus": 0.279
+      },
+      "epsilon_2_2": {
+        "value": 0.551,
+        "unit": "GeV",
+        "error_plus": "unbounded",
+        "error_minus": 0.356
+      },
+      "a_3s_0": {
+        "value": 1,
+        "unit": "1"
+      },
+      "epsilon_3s_0": {
+        "value": 0.232,
+        "unit": "GeV",
+        "error_plus": 0.047,
+        "error_minus": 0.056
+      },
+      "a_3s_1": {
+        "value": 0,
+        "unit": "1",
+        "allowed_values": [
+          0
+        ]
+      },
+      "epsilon_3s_1": {
+        "value": 0,
+        "unit": "GeV",
+        "allowed_values": [
+          0
+        ]
+      },
+      "a_3s_2": {
+        "value": -0.161,
+        "unit": "1",
+        "error_plus": 0.108,
+        "error_minus": 0.207
+      },
+      "epsilon_3s_2": {
+        "value": 0.055,
+        "unit": "GeV",
+        "error_plus": 0.01,
+        "error_minus": 0.02
+      },
+      "a_4_0": {
+        "value": 1,
+        "unit": "1"
+      },
+      "epsilon_4_0": {
+        "value": 0.352,
+        "unit": "GeV",
+        "error_plus": 0.067,
+        "error_minus": 0.083
+      },
+      "a_4_1": {
+        "value": 0,
+        "unit": "1",
+        "allowed_values": [
+          0
+        ]
+      },
+      "epsilon_4_1": {
+        "value": 0,
+        "unit": "GeV",
+        "allowed_values": [
+          0
+        ]
+      },
+      "a_4_2": {
+        "value": -0.541,
+        "unit": "1",
+        "error_plus": 0.173,
+        "error_minus": 0.09
+      },
+      "epsilon_4_2": {
+        "value": 0.262,
+        "unit": "GeV",
+        "error_plus": 0.116,
+        "error_minus": 0.132
+      },
+      "a_3a_1": {
+        "value": 1,
+        "unit": "1"
+      },
+      "epsilon_3a_1": {
+        "value": 0.324,
+        "unit": "GeV",
+        "error_plus": 0.054,
+        "error_minus": 0.026
+      },
+      "a_3a_2": {
+        "value": 0,
+        "unit": "1",
+        "allowed_values": [
+          0
+        ]
+      },
+      "epsilon_3a_2": {
+        "value": 0,
+        "unit": "GeV",
+        "allowed_values": [
+          0
+        ]
+      },
+      "a_3a_3": {
+        "value": -0.24,
+        "unit": "1",
+        "error_plus": 0.24,
+        "error_minus": 0.147
+      },
+      "epsilon_3a_3": {
+        "value": 0.633,
+        "unit": "GeV",
+        "uncertainty_status": "not_given",
+        "printed_uncertainty": "0.0??"
+      }
+    },
+    "auxiliary": {
+      "t": "(x2 - x3) / (x2 + x3)",
+      "c0_half": "1",
+      "c1_half": "t",
+      "c2_half": "(3 * t**2 - 1) / 2",
+      "c3_half": "(5 * t**3 - 3 * t) / 2",
+      "c0_threehalf": "1",
+      "c1_threehalf": "3 * t",
+      "c2_threehalf": "3 * (5 * t**2 - 1) / 2",
+      "m_lambda_c": "m"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_lambda_c_2": {
+        "expression": "x2 * x3 * m**4 * (a_2_0 / epsilon_2_0**4 * c0_threehalf * Exp(-(x2 + x3) * m / epsilon_2_0) + a_2_2 / epsilon_2_2**4 * c2_threehalf * Exp(-(x2 + x3) * m / epsilon_2_2))",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_lambda_c_3s": {
+        "expression": "(x2 + x3) * m**3 * (a_3s_0 / epsilon_3s_0**3 * c0_half * Exp(-(x2 + x3) * m / epsilon_3s_0) + a_3s_2 / epsilon_3s_2**3 * c2_half * Exp(-(x2 + x3) * m / epsilon_3s_2))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_lambda_c_4": {
+        "expression": "m**2 * (a_4_0 / epsilon_4_0**2 * c0_half * Exp(-(x2 + x3) * m / epsilon_4_0) + a_4_2 / epsilon_4_2**2 * c2_half * Exp(-(x2 + x3) * m / epsilon_4_2))",
+        "unit": "1",
+        "twist": 4
+      },
+      "phi_lambda_c_3a": {
+        "expression": "(x2 + x3) * m**3 * (a_3a_1 / epsilon_3a_1**3 * c1_half * Exp(-(x2 + x3) * m / epsilon_3a_1) + a_3a_3 / epsilon_3a_3**3 * c3_half * Exp(-(x2 + x3) * m / epsilon_3a_3))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "active_scales": [
+      "epsilon_2_0",
+      "epsilon_2_2",
+      "epsilon_3s_0",
+      "epsilon_3s_2",
+      "epsilon_4_0",
+      "epsilon_4_2",
+      "epsilon_3a_1",
+      "epsilon_3a_3"
+    ],
+    "notes": [
+      "论文的粲重子模型不含 Gegenbauer 范数分母，不能沿用底重子的范数。a0=1、b1=1；零系数项已去掉，避免 epsilon=0 的0/0。",
+      "f1/f2 在 LCDA.cq 投影中已显式相乘，标量 phi 不包含衰变常数。误差原样记录，epsilon 扰动仍须严格大于0；未提供相关矩阵，不自动独立采样。",
+      "反粒子共用同名标量函数；相位和旋量共轭由 LCDA.cq 的反粒子投影给出。"
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "anti_Lambda_c",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x2",
+          "parton": "antiquark",
+          "flavor": "q1"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "x3",
+          "parton": "antiquark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f3",
+          "expression": "1 - x2 - x3",
+          "parton": "antiquark",
+          "flavor": "Q"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x2": "x2",
+        "x3": "x3"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_permutation": "Permute the field_fractions as a joint map; do not infer a symmetry of the complete flavor-dependent baryon model."
+    }
+  },
+  {
+    "name": "Xi_c",
+    "source": "10.1007/JHEP12(2024)159",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x2",
+      "x3"
+    ],
+    "domain": [
+      "x2 > 0",
+      "x3 > 0",
+      "x2 + x3 < 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m": {
+        "value": 2.47,
+        "unit": "GeV"
+      },
+      "f_xi_c_1": {
+        "value": 0.027,
+        "unit": "GeV**3",
+        "error_plus": 0.008,
+        "error_minus": 0.008
+      },
+      "f_xi_c_2": {
+        "value": 0.027,
+        "unit": "GeV**3",
+        "error_plus": 0.008,
+        "error_minus": 0.008
+      },
+      "a_2_0": {
+        "value": 1,
+        "unit": "1"
+      },
+      "epsilon_2_0": {
+        "value": 0.228,
+        "unit": "GeV",
+        "error_plus": 0.068,
+        "error_minus": 0.061
+      },
+      "a_2_1": {
+        "value": 0.057,
+        "unit": "1",
+        "error_plus": 0.055,
+        "error_minus": 0.034
+      },
+      "epsilon_2_1": {
+        "value": 0.429,
+        "unit": "GeV",
+        "error_plus": 0.654,
+        "error_minus": 0.281
+      },
+      "a_2_2": {
+        "value": 0.449,
+        "unit": "1",
+        "error_plus": 0.236,
+        "error_minus": 0.38
+      },
+      "epsilon_2_2": {
+        "value": 0.449,
+        "unit": "GeV",
+        "error_plus": "unbounded",
+        "error_minus": 0.473
+      },
+      "a_3s_0": {
+        "value": 1,
+        "unit": "1"
+      },
+      "epsilon_3s_0": {
+        "value": 0.258,
+        "unit": "GeV",
+        "error_plus": 0.031,
+        "error_minus": 0.038
+      },
+      "a_3s_1": {
+        "value": 0.339,
+        "unit": "1",
+        "error_plus": 0.261,
+        "error_minus": 0.16
+      },
+      "epsilon_3s_1": {
+        "value": 0.75,
+        "unit": "GeV",
+        "error_plus": 0.308,
+        "error_minus": 0.093
+      },
+      "a_3s_2": {
+        "value": 5.244,
+        "unit": "1",
+        "error_plus": 0.696,
+        "error_minus": 1.132
+      },
+      "epsilon_3s_2": {
+        "value": 0.52,
+        "unit": "GeV",
+        "error_plus": 0.229,
+        "error_minus": 0.06
+      },
+      "a_4_0": {
+        "value": 1,
+        "unit": "1"
+      },
+      "epsilon_4_0": {
+        "value": 0.378,
+        "unit": "GeV",
+        "error_plus": 0.065,
+        "error_minus": 0.08
+      },
+      "a_4_1": {
+        "value": 0.039,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.018
+      },
+      "epsilon_4_1": {
+        "value": 2.291,
+        "unit": "GeV",
+        "error_plus": "unbounded",
+        "error_minus": 0.842
+      },
+      "a_4_2": {
+        "value": -0.09,
+        "unit": "1",
+        "error_plus": 0.037,
+        "error_minus": 0.021
+      },
+      "epsilon_4_2": {
+        "value": 0.286,
+        "unit": "GeV",
+        "error_plus": 0.13,
+        "error_minus": 0.15
+      },
+      "a_3a_1": {
+        "value": 1,
+        "unit": "1"
+      },
+      "epsilon_3a_1": {
+        "value": 0.218,
+        "unit": "GeV",
+        "error_plus": 0.043,
+        "error_minus": 0.047
+      },
+      "a_3a_2": {
+        "value": 0.037,
+        "unit": "1",
+        "error_plus": 0.032,
+        "error_minus": 0.019
+      },
+      "epsilon_3a_2": {
+        "value": 0.877,
+        "unit": "GeV",
+        "error_plus": 0.82,
+        "error_minus": 0.152
+      },
+      "a_3a_3": {
+        "value": -0.027,
+        "unit": "1",
+        "error_plus": 0.016,
+        "error_minus": 0.027
+      },
+      "epsilon_3a_3": {
+        "value": 0.049,
+        "unit": "GeV",
+        "error_plus": 0.005,
+        "error_minus": 0.012
+      }
+    },
+    "auxiliary": {
+      "t": "(x2 - x3) / (x2 + x3)",
+      "c0_half": "1",
+      "c1_half": "t",
+      "c2_half": "(3 * t**2 - 1) / 2",
+      "c3_half": "(5 * t**3 - 3 * t) / 2",
+      "c0_threehalf": "1",
+      "c1_threehalf": "3 * t",
+      "c2_threehalf": "3 * (5 * t**2 - 1) / 2",
+      "m_xi_c": "m"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_xi_c_2": {
+        "expression": "x2 * x3 * m**4 * (a_2_0 / epsilon_2_0**4 * c0_threehalf * Exp(-(x2 + x3) * m / epsilon_2_0) + a_2_1 / epsilon_2_1**4 * c1_threehalf * Exp(-(x2 + x3) * m / epsilon_2_1) + a_2_2 / epsilon_2_2**4 * c2_threehalf * Exp(-(x2 + x3) * m / epsilon_2_2))",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_xi_c_3s": {
+        "expression": "(x2 + x3) * m**3 * (a_3s_0 / epsilon_3s_0**3 * c0_half * Exp(-(x2 + x3) * m / epsilon_3s_0) + a_3s_1 / epsilon_3s_1**3 * c1_half * Exp(-(x2 + x3) * m / epsilon_3s_1) + a_3s_2 / epsilon_3s_2**3 * c2_half * Exp(-(x2 + x3) * m / epsilon_3s_2))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_xi_c_4": {
+        "expression": "m**2 * (a_4_0 / epsilon_4_0**2 * c0_half * Exp(-(x2 + x3) * m / epsilon_4_0) + a_4_1 / epsilon_4_1**2 * c1_half * Exp(-(x2 + x3) * m / epsilon_4_1) + a_4_2 / epsilon_4_2**2 * c2_half * Exp(-(x2 + x3) * m / epsilon_4_2))",
+        "unit": "1",
+        "twist": 4
+      },
+      "phi_xi_c_3a": {
+        "expression": "(x2 + x3) * m**3 * (a_3a_1 / epsilon_3a_1**3 * c1_half * Exp(-(x2 + x3) * m / epsilon_3a_1) + a_3a_2 / epsilon_3a_2**3 * c2_half * Exp(-(x2 + x3) * m / epsilon_3a_2) + a_3a_3 / epsilon_3a_3**3 * c3_half * Exp(-(x2 + x3) * m / epsilon_3a_3))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "active_scales": [
+      "epsilon_2_0",
+      "epsilon_2_1",
+      "epsilon_2_2",
+      "epsilon_3s_0",
+      "epsilon_3s_1",
+      "epsilon_3s_2",
+      "epsilon_4_0",
+      "epsilon_4_1",
+      "epsilon_4_2",
+      "epsilon_3a_1",
+      "epsilon_3a_2",
+      "epsilon_3a_3"
+    ],
+    "notes": [
+      "论文的粲重子模型不含 Gegenbauer 范数分母，不能沿用底重子的范数。a0=1、b1=1；零系数项已去掉，避免 epsilon=0 的0/0。",
+      "f1/f2 在 LCDA.cq 投影中已显式相乘，标量 phi 不包含衰变常数。误差原样记录，epsilon 扰动仍须严格大于0；未提供相关矩阵，不自动独立采样。"
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Xi_c",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x2",
+          "parton": "quark",
+          "flavor": "q1"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "x3",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f3",
+          "expression": "1 - x2 - x3",
+          "parton": "quark",
+          "flavor": "Q"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x2": "x2",
+        "x3": "x3"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_permutation": "Permute the field_fractions as a joint map; do not infer a symmetry of the complete flavor-dependent baryon model."
+    }
+  },
+  {
+    "name": "anti_Xi_c",
+    "source": "10.1007/JHEP12(2024)159",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x2",
+      "x3"
+    ],
+    "domain": [
+      "x2 > 0",
+      "x3 > 0",
+      "x2 + x3 < 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "m": {
+        "value": 2.47,
+        "unit": "GeV"
+      },
+      "f_xi_c_1": {
+        "value": 0.027,
+        "unit": "GeV**3",
+        "error_plus": 0.008,
+        "error_minus": 0.008
+      },
+      "f_xi_c_2": {
+        "value": 0.027,
+        "unit": "GeV**3",
+        "error_plus": 0.008,
+        "error_minus": 0.008
+      },
+      "a_2_0": {
+        "value": 1,
+        "unit": "1"
+      },
+      "epsilon_2_0": {
+        "value": 0.228,
+        "unit": "GeV",
+        "error_plus": 0.068,
+        "error_minus": 0.061
+      },
+      "a_2_1": {
+        "value": 0.057,
+        "unit": "1",
+        "error_plus": 0.055,
+        "error_minus": 0.034
+      },
+      "epsilon_2_1": {
+        "value": 0.429,
+        "unit": "GeV",
+        "error_plus": 0.654,
+        "error_minus": 0.281
+      },
+      "a_2_2": {
+        "value": 0.449,
+        "unit": "1",
+        "error_plus": 0.236,
+        "error_minus": 0.38
+      },
+      "epsilon_2_2": {
+        "value": 0.449,
+        "unit": "GeV",
+        "error_plus": "unbounded",
+        "error_minus": 0.473
+      },
+      "a_3s_0": {
+        "value": 1,
+        "unit": "1"
+      },
+      "epsilon_3s_0": {
+        "value": 0.258,
+        "unit": "GeV",
+        "error_plus": 0.031,
+        "error_minus": 0.038
+      },
+      "a_3s_1": {
+        "value": 0.339,
+        "unit": "1",
+        "error_plus": 0.261,
+        "error_minus": 0.16
+      },
+      "epsilon_3s_1": {
+        "value": 0.75,
+        "unit": "GeV",
+        "error_plus": 0.308,
+        "error_minus": 0.093
+      },
+      "a_3s_2": {
+        "value": 5.244,
+        "unit": "1",
+        "error_plus": 0.696,
+        "error_minus": 1.132
+      },
+      "epsilon_3s_2": {
+        "value": 0.52,
+        "unit": "GeV",
+        "error_plus": 0.229,
+        "error_minus": 0.06
+      },
+      "a_4_0": {
+        "value": 1,
+        "unit": "1"
+      },
+      "epsilon_4_0": {
+        "value": 0.378,
+        "unit": "GeV",
+        "error_plus": 0.065,
+        "error_minus": 0.08
+      },
+      "a_4_1": {
+        "value": 0.039,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.018
+      },
+      "epsilon_4_1": {
+        "value": 2.291,
+        "unit": "GeV",
+        "error_plus": "unbounded",
+        "error_minus": 0.842
+      },
+      "a_4_2": {
+        "value": -0.09,
+        "unit": "1",
+        "error_plus": 0.037,
+        "error_minus": 0.021
+      },
+      "epsilon_4_2": {
+        "value": 0.286,
+        "unit": "GeV",
+        "error_plus": 0.13,
+        "error_minus": 0.15
+      },
+      "a_3a_1": {
+        "value": 1,
+        "unit": "1"
+      },
+      "epsilon_3a_1": {
+        "value": 0.218,
+        "unit": "GeV",
+        "error_plus": 0.043,
+        "error_minus": 0.047
+      },
+      "a_3a_2": {
+        "value": 0.037,
+        "unit": "1",
+        "error_plus": 0.032,
+        "error_minus": 0.019
+      },
+      "epsilon_3a_2": {
+        "value": 0.877,
+        "unit": "GeV",
+        "error_plus": 0.82,
+        "error_minus": 0.152
+      },
+      "a_3a_3": {
+        "value": -0.027,
+        "unit": "1",
+        "error_plus": 0.016,
+        "error_minus": 0.027
+      },
+      "epsilon_3a_3": {
+        "value": 0.049,
+        "unit": "GeV",
+        "error_plus": 0.005,
+        "error_minus": 0.012
+      }
+    },
+    "auxiliary": {
+      "t": "(x2 - x3) / (x2 + x3)",
+      "c0_half": "1",
+      "c1_half": "t",
+      "c2_half": "(3 * t**2 - 1) / 2",
+      "c3_half": "(5 * t**3 - 3 * t) / 2",
+      "c0_threehalf": "1",
+      "c1_threehalf": "3 * t",
+      "c2_threehalf": "3 * (5 * t**2 - 1) / 2",
+      "m_xi_c": "m"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_xi_c_2": {
+        "expression": "x2 * x3 * m**4 * (a_2_0 / epsilon_2_0**4 * c0_threehalf * Exp(-(x2 + x3) * m / epsilon_2_0) + a_2_1 / epsilon_2_1**4 * c1_threehalf * Exp(-(x2 + x3) * m / epsilon_2_1) + a_2_2 / epsilon_2_2**4 * c2_threehalf * Exp(-(x2 + x3) * m / epsilon_2_2))",
+        "unit": "1",
+        "twist": 2
+      },
+      "phi_xi_c_3s": {
+        "expression": "(x2 + x3) * m**3 * (a_3s_0 / epsilon_3s_0**3 * c0_half * Exp(-(x2 + x3) * m / epsilon_3s_0) + a_3s_1 / epsilon_3s_1**3 * c1_half * Exp(-(x2 + x3) * m / epsilon_3s_1) + a_3s_2 / epsilon_3s_2**3 * c2_half * Exp(-(x2 + x3) * m / epsilon_3s_2))",
+        "unit": "1",
+        "twist": 3
+      },
+      "phi_xi_c_4": {
+        "expression": "m**2 * (a_4_0 / epsilon_4_0**2 * c0_half * Exp(-(x2 + x3) * m / epsilon_4_0) + a_4_1 / epsilon_4_1**2 * c1_half * Exp(-(x2 + x3) * m / epsilon_4_1) + a_4_2 / epsilon_4_2**2 * c2_half * Exp(-(x2 + x3) * m / epsilon_4_2))",
+        "unit": "1",
+        "twist": 4
+      },
+      "phi_xi_c_3a": {
+        "expression": "(x2 + x3) * m**3 * (a_3a_1 / epsilon_3a_1**3 * c1_half * Exp(-(x2 + x3) * m / epsilon_3a_1) + a_3a_2 / epsilon_3a_2**3 * c2_half * Exp(-(x2 + x3) * m / epsilon_3a_2) + a_3a_3 / epsilon_3a_3**3 * c3_half * Exp(-(x2 + x3) * m / epsilon_3a_3))",
+        "unit": "1",
+        "twist": 3
+      }
+    },
+    "active_scales": [
+      "epsilon_2_0",
+      "epsilon_2_1",
+      "epsilon_2_2",
+      "epsilon_3s_0",
+      "epsilon_3s_1",
+      "epsilon_3s_2",
+      "epsilon_4_0",
+      "epsilon_4_1",
+      "epsilon_4_2",
+      "epsilon_3a_1",
+      "epsilon_3a_2",
+      "epsilon_3a_3"
+    ],
+    "notes": [
+      "论文的粲重子模型不含 Gegenbauer 范数分母，不能沿用底重子的范数。a0=1、b1=1；零系数项已去掉，避免 epsilon=0 的0/0。",
+      "f1/f2 在 LCDA.cq 投影中已显式相乘，标量 phi 不包含衰变常数。误差原样记录，epsilon 扰动仍须严格大于0；未提供相关矩阵，不自动独立采样。",
+      "反粒子共用同名标量函数；相位和旋量共轭由 LCDA.cq 的反粒子投影给出。"
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "anti_Xi_c",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x2",
+          "parton": "antiquark",
+          "flavor": "q1"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "x3",
+          "parton": "antiquark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f3",
+          "expression": "1 - x2 - x3",
+          "parton": "antiquark",
+          "flavor": "Q"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x2": "x2",
+        "x3": "x3"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "These argument definitions accompany the existing scalar functions; no expression, coefficient, fit parameter or normalization was changed.",
+        "At fixed field slots C preserves fraction arguments. A change to the opposite endpoint fraction must substitute in the whole model once.",
+        "The indexed matrix element, field C matrices and state phases live in the referenced projector record."
+      ],
+      "fraction_permutation": "Permute the field_fractions as a joint map; do not infer a symmetry of the complete flavor-dependent baryon model."
+    }
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "enabled_skills": [
+    "pqcd-calculation"
+  ],
+  "stage_forced_skills": {
+    "planner": [
+      "pqcd-calculation"
+    ],
+    "specification_review": [
+      "pqcd-calculation"
+    ],
+    "formula_review": [
+      "pqcd-calculation"
+    ],
+    "repair": [
+      "pqcd-calculation"
+    ],
+    "engine_review": [
+      "pqcd-calculation"
+    ]
+  },
+  "stage_resources": {
+    "planner": {
+      "pqcd-calculation": [
+        "references/two-meson-interface.md",
+        "references/channel-spec.md",
+        "references/symbolic-rules.md",
+        "references/workflow-contracts.md"
+      ]
+    },
+    "specification_review": {
+      "pqcd-calculation": [
+        "references/two-meson-interface.md",
+        "references/channel-spec.md",
+        "references/symbolic-rules.md",
+        "references/review-rules.md",
+        "references/workflow-contracts.md"
+      ]
+    },
+    "formula_review": {
+      "pqcd-calculation": [
+        "references/two-meson-interface.md",
+        "references/symbolic-rules.md",
+        "references/review-rules.md",
+        "references/workflow-contracts.md"
+      ]
+    },
+    "repair": {
+      "pqcd-calculation": [
+        "references/two-meson-interface.md",
+        "references/channel-spec.md",
+        "references/symbolic-rules.md",
+        "references/review-rules.md",
+        "references/workflow-contracts.md"
+      ]
+    },
+    "engine_review": {
+      "pqcd-calculation": [
+        "references/two-meson-interface.md",
+        "references/channel-spec.md",
+        "references/symbolic-rules.md",
+        "references/review-rules.md",
+        "references/workflow-contracts.md"
+      ]
+    }
+  },
+  "fixed_tools": [
+    "Mathematica/FeynCalc (general handlers pending)"
+  ],
+  "deferred_tools": [
+    "C++",
+    "GSL/VEGAS"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "object", "required": ["version", "profile", "gs_power", "loops", "initial", "final", "currents", "momentum_basis"], "additionalProperties": false,
+  "properties": {
+    "version": {"enum": ["pqcd.graph_process.v2"]}, "profile": {"enum": ["qqbar_bilinear_lo"]},
+    "gs_power": {"type": "integer", "enum": [2]}, "loops": {"type": "integer", "enum": [0]},
+    "initial": {"$ref": "#/$defs/state"}, "final": {"$ref": "#/$defs/state"},
+    "momentum_basis": {"type": "array", "items": {"type": "string", "pattern": "[A-Za-z][A-Za-z0-9_]*"}},
+    "currents": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["id", "kind", "observables"], "additionalProperties": false,
+      "properties": {"id": {"type": "string", "pattern": "[A-Za-z][A-Za-z0-9_]*"}, "kind": {"enum": ["vector", "tensor"]},
+        "observables": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "[A-Za-z][A-Za-z0-9_]*"}}}}}
+  },
+  "$defs": {
+    "particle": {"type": "object", "required": ["flavor", "antiparticle", "mass"], "additionalProperties": false,
+      "properties": {"flavor": {"type": "string", "pattern": "[a-z][a-z0-9_]*"}, "antiparticle": {"type": "boolean"}, "mass": {"type": "string", "pattern": "0|[A-Za-z][A-Za-z0-9_]*"}}},
+    "state": {"type": "object", "required": ["name", "projector", "momentum", "spectator_momentum", "active", "spectator"], "additionalProperties": false,
+      "properties": {"name": {"type": "string", "minLength": 1}, "projector": {"type": "string", "pattern": "[A-Za-z][A-Za-z0-9_]*"},
+        "momentum": {"type": "string"}, "spectator_momentum": {"type": "string"}, "active": {"$ref": "#/$defs/particle"}, "spectator": {"$ref": "#/$defs/particle"}}}
+  }
+}

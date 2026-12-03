@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-26",
+  "status": "passed",
+  "scope": "local macOS standalone source only",
+  "tool": "tools/calculation_reduction.py",
+  "automatic_entry": "save_plan_draft via physical_plan.compile_plan",
+  "preview_tool": "calculation_reduction",
+  "fixed_conventions": {
+    "coordinates": "light_cone",
+    "component_order": [
+      "plus",
+      "minus",
+      "x",
+      "y"
+    ],
+    "initial_frame": "rest",
+    "initial_total": [
+      "M/Sqrt(2)",
+      "M/Sqrt(2)",
+      0,
+      0
+    ]
+  },
+  "fixed_internal_fields": [
+    "task.name",
+    "task.task_mode",
+    "task.matrix_element",
+    "output.items"
+  ],
+  "removed_public_fields": [
+    "kinematics.coordinates",
+    "kinematics.component_order",
+    "vectors[].coordinates",
+    "vectors[].component_order"
+  ],
+  "mass_source": "selected external-hadron mass role or explicit host mass override",
+  "parton_policy": "retain supplied physical distribution; complete exactly one missing initial parton from conservation; verify total against rest frame",
+  "evidence": "calculation-reduction.json, also included in frozen flavor-selection.json",
+  "verification": [
+    "meson and three-parton baryon share the same rest-frame rule",
+    "explicit mass override retained",
+    "moving initial state rejected",
+    "fixed coordinate questions suppressed",
+    "Cartesian import converts all actual vectors",
+    "preview, saved record and review payload agree",
+    "schema and full host pipeline regression passed"
+  ],
+  "regression": {
+    "tests": 270,
+    "seconds": 68.572,
+    "result": "OK"
+  },
+  "skill_validation": "Skill is valid!",
+  "example": "计算示例/B0_pipi.plan.yaml",
+  "excluded": [
+    "plugin distributions",
+    "Windows package",
+    "zip archives",
+    "external model requests",
+    "physical numerical integrations"
+  ]
+}

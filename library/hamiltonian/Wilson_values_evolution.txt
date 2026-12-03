@@ -1,0 +1,64 @@
+# Wilson 数值与演化表 v1
+# UTF-8 TXT；区块为制表符分隔数据。不是已接通的运行程序。
+# BASIS=BBL hep-ph/9512380v1；必须显式选择方案、尺度、参数集，禁止静默默认。
+
+[FIXED_SCALE_BENCHMARK]
+mu_GeV=4.40; mt_GeV=170; nf=5; source=heffpew.tex/tab:wc10b
+C7-C10 列是 Ci/alpha_em；恢复 Ci 时乘一次 alpha_em。
+Lambda5_GeV	scheme	C1	C2	C3	C4	C5	C6	C7/alpha_em	C8/alpha_em	C9/alpha_em	C10/alpha_em
+0.14	LO	-0.273	1.125	0.013	-0.027	0.008	-0.033	0.042	0.041	-1.264	0.291
+0.14	NDR	-0.165	1.072	0.013	-0.031	0.008	-0.036	-0.003	0.047	-1.279	0.234
+0.14	HV	-0.202	1.091	0.012	-0.026	0.008	-0.029	0.006	0.052	-1.269	0.237
+0.225	LO	-0.308	1.144	0.014	-0.03	0.009	-0.038	0.045	0.048	-1.28	0.328
+0.225	NDR	-0.185	1.082	0.014	-0.035	0.009	-0.041	-0.002	0.054	-1.292	0.263
+0.225	HV	-0.228	1.105	0.013	-0.029	0.009	-0.033	0.005	0.06	-1.283	0.266
+0.31	LO	-0.339	1.161	0.016	-0.033	0.009	-0.043	0.047	0.054	-1.294	0.36
+0.31	NDR	-0.203	1.092	0.016	-0.039	0.009	-0.046	-0.001	0.061	-1.303	0.288
+0.31	HV	-0.251	1.117	0.015	-0.033	0.01	-0.037	0.005	0.067	-1.296	0.291
+
+[LO_QCD_EVOLUTION_NF5]
+source=heffbxs.tex/coeffs,C7eff,C7Geff,tab:akh
+domain=mb附近至MW之间，固定nf=5，不跨阈值；LO纯QCD，无QED混合。
+boundary=C2(MW)=1,C1(MW)=C3(MW)=...=C6(MW)=0; dipole matching values supplied separately.
+eta=alpha_s(MW)/alpha_s(mu)
+Cj(mu)=sum_i k[j,i]*eta**a[i], j=1..6
+C7gamma_eff(mu)=eta**(16/23)*C7gamma(MW)+(8/3)*(eta**(14/23)-eta**(16/23))*C8G(MW)+C2(MW)*sum_i h[i]*eta**a[i]
+C8G_eff(mu)=eta**(14/23)*C8G(MW)+C2(MW)*sum_i hbar[i]*eta**a[i]
+row	i1	i2	i3	i4	i5	i6	i7	i8
+a	14/23	16/23	6/23	-12/23	0.4086	-0.4230	-0.8994	0.1456
+k1	0	0	1/2	-1/2	0	0	0	0
+k2	0	0	1/2	1/2	0	0	0	0
+k3	0	0	-1/14	1/6	0.051	-0.1403	-0.0113	0.0054
+k4	0	0	-1/14	-1/6	0.0984	0.1214	0.0156	0.0026
+k5	0	0	0	0	-0.0397	0.0117	-0.0025	0.0304
+k6	0	0	0	0	0.0335	0.0239	-0.0462	-0.0112
+h	2.2996	-1.088	-3/7	-1/14	-0.6494	-0.038	-0.0185	-0.0057
+hbar	0.8623	0	0	0	-0.9135	0.0873	-0.0571	0.0209
+系数按原表有限小数精度转录；eta=1 的部分零值存在约1e-4舍入残差，不应声称精确匹配。
+
+[EFFECTIVE_DIPOLE_CONVERSION]
+source=heffbxs.tex/eq:defy,eq:defc7eff
+NDR: C7gamma_eff=C7gamma-C5/3-C6; C8G_eff=C8G+C5
+HV: C7gamma_eff=C7gamma; C8G_eff=C8G
+不可把上述eff数值直接绑定到库中裸C7gamma/C8G；先按相同方案反解。
+BBL dipole normalization=e/(8*pi**2)*mb*(1+gamma5), GF/sqrt(2); not the -4GF basis.
+
+[CHARGED_CURRENT_NO_PENGUIN_MIXING]
+source=heffcc.tex/B7-B14
+zplus=C2+C1; zminus=C2-C1; C1=(zplus-zminus)/2; C2=(zplus+zminus)/2
+LO: zplus=eta**(6/23); zminus=eta**(-12/23), nf=5, MW tree boundary.
+仅适用于无企鹅混合的带电流扇区；不要用完整企鹅表的C1/C2替代该扇区NLO匹配。
+
+[OTHER_COEFFICIENTS]
+O_SL_u,O_SL_c: wilson=1 at tree weak matching; no QCD running of the full-QCD nonsinglet V-A current. Electroweak corrections not supplied.
+O9V: C9V=alpha_em/(2*pi)*C9tilde; not the four-quark C9. Numeric value and full mixing evolution not supplied here.
+O10A: no QCD anomalous dimension in this approximation; weak-scale matching value still required.
+O_nunu: X(xt), xt=mt**2/MW**2; top-dominant, matching/QCD-correction prescription and numeric inputs required.
+O_ll_Y: Y(xt); alternative exclusive short-distance expression; do not add to O10A channel.
+
+[NUMERICAL_INPUTS_REQUIRED]
+mu, MW, alpha_s(MW), alpha_s(mu) consistent with perturbative order/nf/threshold prescription; alpha_em for EW entries; scheme; BBL-compatible dipole matching; mt definition for X/Y.
+Fixed historical table: mu=4.4 only; no interpolation/extrapolation or mixing of columns.
+For variable scale Q1-Q10 including QED/NLO: full anomalous-dimension matrices, matching and threshold data are not supplied by this TXT. Fail explicitly if requested, do not freeze Ci or use LO pure-QCD running as NLO/QED.
+This TXT supplies checked fixed-scale benchmarks and the explicit LO nf=5 pure-QCD evolution coefficients above; not a complete numerical prescription for every catalogue entry.
+This historical TXT is not auto-loaded. Runtime Q1-Q10 two-region evolution is supplied separately by tools/numeric_evaluate/wilson (archived B2pik profile; t>4.8 nf=5, t<=4.8 nf=4); do not mix its matching inputs with this table.

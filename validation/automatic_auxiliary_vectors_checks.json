@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-26",
+  "status": "passed",
+  "scope": "local macOS standalone source only",
+  "tool": "tools/calculation_reduction.py",
+  "automatic_entry": "save_plan_draft via physical_plan.compile_plan",
+  "generated_vectors": [
+    "form-factor transfer q = initial total - final total",
+    "LCDA lightlike reference pair from determined flight direction",
+    "longitudinal polarization for timelike momentum at nonzero recoil",
+    "second ordered daughter from pair total and first daughter"
+  ],
+  "public_vectors": "only independent physical components; empty lists and expression fields rejected; determined duplicate vectors rejected",
+  "independent_inputs_preserved": [
+    "transverse polarization",
+    "one ordered daughter momentum",
+    "undefined flight direction or zero-recoil polarization axis"
+  ],
+  "validation": [
+    "q matches total momentum difference",
+    "reference vectors are null and mutually normalized",
+    "longitudinal polarization is transverse and unit spacelike",
+    "ordered daughter momenta sum to pair total",
+    "independent transverse polarization is preserved",
+    "preview, saved record and review payload agree"
+  ],
+  "regression": {
+    "tests": 275,
+    "seconds": 68.479,
+    "result": "OK"
+  },
+  "skill_validation": "Skill is valid!",
+  "example": "计算示例/B0_pipi.plan.yaml",
+  "excluded": [
+    "plugin distributions",
+    "Windows package",
+    "zip archives",
+    "external model requests",
+    "physical numerical integrations"
+  ]
+}

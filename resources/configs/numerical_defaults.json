@@ -1,0 +1,24 @@
+{
+  "integration": {
+    "endpoint_cut": 1e-06,
+    "bmax": 3.99999996,
+    "warmup": 3,
+    "nitn": 5,
+    "neval": 20000,
+    "seed": 20261022,
+    "batch_size": 1000
+  },
+  "evolution": {
+    "scheme": "nll",
+    "nf": 4,
+    "lambda_qcd": 0.25,
+    "mu_min": 1.0,
+    "threshold_c": 0.3,
+    "exponent_min": -50.0,
+    "exponent_max": 5.0
+  },
+  "qualification": "Generic numerical defaults; bmax follows (1-1e-8)/active Lambda_QCD unless a smaller cutoff is requested; state masses, fractions and quark RG weights come from task/CQ, not a process preset. Numerical epsilon=0 denotes the boundary value of the declared Feynman +i0 prescription; analytic continuation retains its branch. Explicit task bindings override this boundary value.",
+  "symbols": {
+    "epsilon": 0
+  }
+}

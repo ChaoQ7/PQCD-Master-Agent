@@ -1,0 +1,393 @@
+{
+  "schema": "pqcd.two_meson_s_form_factors.v1",
+  "models": {
+    "f980_pipi": {
+      "parameters": {
+        "m_f": {
+          "value": 0.99,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided",
+          "source": "user_programs"
+        },
+        "g_pi": {
+          "value": 0.167,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided"
+        },
+        "g_ratio": {
+          "value": 3.47,
+          "unit": "1",
+          "uncertainty_status": "not_provided"
+        },
+        "alpha": {
+          "value": 2.0,
+          "unit": "GeV**-2",
+          "error_plus": 0.25,
+          "error_minus": 0.25,
+          "source": "EPJC83_974_and_PRD105_093001"
+        },
+        "m_pi": {
+          "value": 0.14,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided",
+          "source": "plugin_mass_input"
+        },
+        "m_pi0": {
+          "value": 0.135,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided",
+          "source": "plugin_mass_input"
+        },
+        "m_k": {
+          "value": 0.494,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided",
+          "source": "plugin_mass_input"
+        },
+        "m_k0": {
+          "value": 0.498,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided",
+          "source": "plugin_mass_input"
+        },
+        "c_pipi": {
+          "value": 0.9,
+          "unit": "1",
+          "uncertainty_status": "not_provided",
+          "source": "B0f0rho0"
+        }
+      },
+      "recipe": {
+        "auxiliary": {
+          "s": "omega**2",
+          "rho_pi": "(2*CSqrt(1-4*m_pi**2/s)+CSqrt(1-4*m_pi0**2/s))/3",
+          "rho_k": "(CSqrt(1-4*m_k**2/s)+CSqrt(1-4*m_k0**2/s))/2",
+          "damping_squared": "Exp(-alpha*Abs(s-4*m_k**2)/2)",
+          "line": "m_f**2/(m_f**2-s-I*m_f*g_pi*(rho_pi+g_ratio*rho_k*damping_squared))"
+        },
+        "expression": "-I*c_pipi*line"
+      },
+      "source": "B0f0rho0; EPJC83_974; EPJC76_675",
+      "pair": "pipi"
+    },
+    "f980_kk": {
+      "parameters": {
+        "m_f": {
+          "value": 0.99,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided",
+          "source": "user_programs"
+        },
+        "g_pi": {
+          "value": 0.167,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided"
+        },
+        "g_ratio": {
+          "value": 3.47,
+          "unit": "1",
+          "uncertainty_status": "not_provided"
+        },
+        "alpha": {
+          "value": 2.0,
+          "unit": "GeV**-2",
+          "error_plus": 0.25,
+          "error_minus": 0.25,
+          "source": "EPJC83_974_and_PRD105_093001"
+        },
+        "m_pi": {
+          "value": 0.14,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided",
+          "source": "plugin_mass_input"
+        },
+        "m_pi0": {
+          "value": 0.135,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided",
+          "source": "plugin_mass_input"
+        },
+        "m_k": {
+          "value": 0.494,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided",
+          "source": "plugin_mass_input"
+        },
+        "m_k0": {
+          "value": 0.498,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided",
+          "source": "plugin_mass_input"
+        },
+        "c_kk": {
+          "value": 0.12,
+          "unit": "1",
+          "uncertainty_status": "not_provided",
+          "source": "B0_f0_KK_rho0_pipi"
+        }
+      },
+      "recipe": {
+        "auxiliary": {
+          "s": "omega**2",
+          "rho_pi": "(2*CSqrt(1-4*m_pi**2/s)+CSqrt(1-4*m_pi0**2/s))/3",
+          "rho_k": "(CSqrt(1-4*m_k**2/s)+CSqrt(1-4*m_k0**2/s))/2",
+          "damping_squared": "Exp(-alpha*Abs(s-4*m_k**2)/2)",
+          "line": "m_f**2/(m_f**2-s-I*m_f*g_pi*(rho_pi+g_ratio*rho_k*damping_squared))"
+        },
+        "expression": "line/(1-I*c_kk)"
+      },
+      "source": "B0_f0_KK_rho0_pipi; EPJC84_754",
+      "pair": "kk"
+    },
+    "f500_bw": {
+      "parameters": {
+        "m_f": {
+          "value": 0.471,
+          "unit": "GeV",
+          "error_plus": 0.021,
+          "error_minus": 0.021,
+          "source": "EPJC81_806_Table3"
+        },
+        "width": {
+          "value": 0.534,
+          "unit": "GeV",
+          "error_plus": 0.053,
+          "error_minus": 0.053,
+          "source": "EPJC81_806_Table3"
+        },
+        "m_pi": {
+          "value": 0.14,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided",
+          "source": "plugin_mass_input"
+        }
+      },
+      "recipe": {
+        "auxiliary": {
+          "s": "omega**2",
+          "q": "Sqrt(Max(s-4*m_pi**2,0))/2",
+          "q0": "Sqrt(m_f**2-4*m_pi**2)/2",
+          "gamma": "width*m_f/omega*q/q0"
+        },
+        "expression": "m_f**2/(m_f**2-s-I*m_f*gamma)"
+      },
+      "source": "EPJC81_806_Eq55_56",
+      "pair": "pipi"
+    },
+    "f500_bugg": {
+      "parameters": {
+        "m_f": {
+          "value": 0.953,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided"
+        },
+        "b_one": {
+          "value": 1.302,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided"
+        },
+        "b_two": {
+          "value": 0.34,
+          "unit": "GeV**-1",
+          "uncertainty_status": "not_provided"
+        },
+        "a_bugg": {
+          "value": 2.426,
+          "unit": "GeV**2",
+          "uncertainty_status": "not_provided"
+        },
+        "g_fourpi": {
+          "value": 0.011,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided"
+        },
+        "adler": {
+          "value": 0.41,
+          "unit": "1",
+          "uncertainty_status": "not_provided"
+        },
+        "c_k": {
+          "value": 0.6,
+          "unit": "1",
+          "uncertainty_status": "not_provided"
+        },
+        "c_eta": {
+          "value": 0.2,
+          "unit": "1",
+          "uncertainty_status": "not_provided"
+        },
+        "alpha_above": {
+          "value": 1.3,
+          "unit": "GeV**-2",
+          "uncertainty_status": "not_provided"
+        },
+        "alpha_below": {
+          "value": 2.1,
+          "unit": "GeV**-2",
+          "uncertainty_status": "not_provided"
+        },
+        "logistic_a": {
+          "value": 7.082,
+          "unit": "1",
+          "uncertainty_status": "not_provided"
+        },
+        "logistic_b": {
+          "value": 2.845,
+          "unit": "GeV**-2",
+          "uncertainty_status": "not_provided"
+        },
+        "m_pi": {
+          "value": 0.14,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided",
+          "source": "plugin_mass_input"
+        },
+        "m_k": {
+          "value": 0.494,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided",
+          "source": "plugin_mass_input"
+        },
+        "m_eta": {
+          "value": 0.547862,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided",
+          "source": "user_program"
+        }
+      },
+      "recipe": {
+        "auxiliary": {
+          "s": "omega**2",
+          "s_a": "adler*m_pi**2",
+          "rho_pi": "Sqrt(Max(1-4*m_pi**2/s,0))",
+          "rho_pi0": "Sqrt(1-4*m_pi**2/m_f**2)",
+          "j": "(2+rho_pi*Log((1-rho_pi)/(1+rho_pi)))/Pi",
+          "j0": "(2+rho_pi0*Log((1-rho_pi0)/(1+rho_pi0)))/Pi",
+          "g_one": "m_f*(b_one+b_two*s)*Exp(-(s-m_f**2)/a_bugg)",
+          "mg_one": "g_one*(s-s_a)/(m_f**2-s_a)*rho_pi",
+          "alpha_k": "Select(s<=4*m_k**2,alpha_below,alpha_above)",
+          "alpha_eta": "Select(s<=4*m_eta**2,alpha_below,alpha_above)",
+          "mg_two": "c_k*g_one*s/m_f**2*Exp(-alpha_k*Abs(s-4*m_k**2))*CSqrt(1-4*m_k**2/s)",
+          "mg_three": "c_eta*g_one*s/m_f**2*Exp(-alpha_eta*Abs(s-4*m_eta**2))*CSqrt(1-4*m_eta**2/s)",
+          "rho_four": "1/(1+Exp(logistic_a-logistic_b*s))",
+          "rho_four0": "1/(1+Exp(logistic_a-logistic_b*m_f**2))",
+          "mg_four": "m_f*g_fourpi*rho_four/rho_four0"
+        },
+        "expression": "mg_one/(m_f**2-s-g_one*(s-s_a)/(m_f**2-s_a)*(j-j0)-I*(mg_one+mg_two+mg_three+mg_four))"
+      },
+      "source": "EPJC81_806_Eq64_67; Bugg2007_fit_iii; user_no_4pi_cutoff",
+      "pair": "pipi",
+      "notes": [
+        "Numerator is M*Gamma1(s), not the legacy constant 2.6.",
+        "j(M**2) and rho4pi(M**2) are recomputed with the selected masses, not rounded legacy constants.",
+        "4pi logistic has no threshold cutoff, by user selection."
+      ]
+    },
+    "lass_epjc2021": {
+      "parameters": {
+        "m_f": {
+          "value": 1.425,
+          "unit": "GeV",
+          "error_plus": 0.05,
+          "error_minus": 0.05,
+          "source": "EPJC81_806_Table3"
+        },
+        "width": {
+          "value": 0.27,
+          "unit": "GeV",
+          "error_plus": 0.08,
+          "error_minus": 0.08,
+          "source": "EPJC81_806_Table3"
+        },
+        "a_lass": {
+          "value": 3.1,
+          "unit": "GeV**-1",
+          "error_plus": 1.0,
+          "error_minus": 1.0,
+          "source": "EPJC81_806"
+        },
+        "r_lass": {
+          "value": 7.0,
+          "unit": "GeV**-1",
+          "error_plus": 2.4,
+          "error_minus": 2.4,
+          "source": "EPJC81_806"
+        },
+        "cutoff": {
+          "value": 1.7,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided"
+        },
+        "m_one": {
+          "value": 0.494,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided",
+          "source": "plugin_charge_bound_mass"
+        },
+        "m_two": {
+          "value": 0.14,
+          "unit": "GeV",
+          "uncertainty_status": "not_provided",
+          "source": "plugin_charge_bound_mass"
+        }
+      },
+      "recipe": {
+        "auxiliary": {
+          "s": "omega**2",
+          "q": "Select(omega<=m_one+m_two,0,Sqrt(Max((s-(m_one+m_two)**2)*(s-(m_one-m_two)**2),0))/(2*omega))",
+          "q0": "Sqrt((m_f**2-(m_one+m_two)**2)*(m_f**2-(m_one-m_two)**2))/(2*m_f)",
+          "aq": "1/a_lass+r_lass*q**2/2",
+          "phase": "(aq+I*q)/(aq-I*q)",
+          "nr": "Select(omega<=cutoff,omega/(aq-I*q),0)",
+          "resonance": "phase*m_f**2*width/q0/(m_f**2-s-I*m_f**2*width/omega*q/q0)"
+        },
+        "expression": "nr+resonance"
+      },
+      "source": "EPJC81_806_Eq59_60",
+      "pair": "kpi",
+      "notes": [
+        "Only the additive nonresonant term switches off above 1.7 GeV; the resonance and its elastic phase remain.",
+        "aq=q*cot(delta) avoids the removable 1/q singularity at threshold."
+      ],
+      "charge_normalization": {
+        "kind": "physical_charged_pion_reference",
+        "reference_channel": "K0*(1430)+ -> K0 pi+ (chosen isospin-related physical reference)",
+        "additional_reference_coefficient": "1",
+        "other_charge_channels": "isospin-relative coefficients in PAIR_CHARGE_CHANNELS_S.cq; charged-pion references +1, neutral-pion partners -1/Sqrt(2)",
+        "source": "user_physical_reference_choice_2026-11-23",
+        "notes": [
+          "The extra coefficient 1 is a declared physical-reference convention for F_S, replacing the 1.1.0 reduced-isospin assumption.",
+          "LHCb EPJC78,1019(2018), Eq.(9), models the K+pi- S wave in B0->etac K+pi-; Eqs.(4)-(6) normalize each amplitude and fit its complex coefficient.",
+          "The isolated line shape and a,r do not determine an absolute scalar-current form factor or prove an embedded sqrt(2/3).",
+          "Extension to K0pi+ uses the stated isospin and phase convention; LHCb did not measure that channel in this analysis.",
+          "Use the physical-reference F_S consistently, without another absolute CG; no claim of an independent normalization matching is made."
+        ],
+        "provenance": {
+          "paper": "LHCb, EPJC78,1019(2018)",
+          "doi": "10.1140/epjc/s10052-018-6447-z",
+          "measured_channel": "B0 -> etac K+ pi-",
+          "equations": [
+            "4",
+            "5",
+            "6",
+            "9",
+            "10"
+          ],
+          "parameters_page": 11,
+          "normalization_status": "declared_application_convention; absolute_scalar_current_matching_not_established_by_isobar_fit"
+        }
+      }
+    }
+  },
+  "mass_source": {
+    "file": "TWO_MESON_FORM_FACTORS_P.cq",
+    "section": "paper_mass_inputs",
+    "selection": "Use plugin values, not legacy Fortran masses."
+  },
+  "notes": [
+    "S wave only. Not B-to-pair transition form factors.",
+    "Models f980_pipi and f980_kk have separate coefficients, even though pole parameters coincide.",
+    "Missing uncertainties are not zero uncertainties.",
+    "The complete form-factor recipe is embedded in each selected NLCDA record for frozen C++ regeneration."
+  ]
+}

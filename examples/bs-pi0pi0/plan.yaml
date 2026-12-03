@@ -1,0 +1,102 @@
+task:
+  name: Bs_pi0pi0_flavor_components
+  task_mode: standard
+  description:
+    process:
+      initial: Bs_b_sbar
+      finals:
+      - id: final1
+        name: pi0
+      - id: final2
+        name: pi0
+    observable: Full coherent physical-state amplitude; test standard-tool flavor
+      completeness, not a standalone flavor component.
+  matrix_element:
+    definition: <pi0,pi0|H_b_to_s|Bs[b anti_s]>
+    coefficient_policy: library
+    insertion_factor: '1'
+    kinematic_variables:
+      s23: (p2+p3)^2=mB^2; massless final hard kinematics
+interaction:
+  kind: hamiltonian
+  names:
+  - H_b_to_s
+kinematics:
+  coordinates: light_cone
+  component_order:
+  - plus
+  - minus
+  - x
+  - y
+  vectors:
+  - id: ell_plus
+    components: [1, 0, 0, 0]
+  - id: ell_minus
+    components: [0, 1, 0, 0]
+  states:
+  - state: initial
+    lcda: Bs
+    momentum: pB
+    lcda_symbols:
+      m_bs: mB
+    partons:
+    - constituent: b
+      momentum: kb
+      components: [mB*(1-x1)/Sqrt(2), mB/Sqrt(2), -k1x, -k1y]
+    - constituent: anti_s
+      momentum: ks
+      components: [mB*x1/Sqrt(2), 0, k1x, k1y]
+  - state: final1
+    lcda: pi
+    momentum: p2
+    lcda_symbols:
+      n: ell_plus
+      v: ell_minus
+      m0_pi: m02
+    flavor_components:
+      - ['1/Sqrt(2)', u, anti_u]
+      - ['-1/Sqrt(2)', d, anti_d]
+    partons:
+    - constituent: 1
+      momentum: kq2
+      components: [mB*x2/Sqrt(2), 0, k2x, k2y]
+    - constituent: 2
+      momentum: ka2
+      components: [mB*(1-x2)/Sqrt(2), 0, -k2x, -k2y]
+  - state: final2
+    lcda: pi
+    momentum: p3
+    lcda_symbols:
+      n: ell_minus
+      v: ell_plus
+      m0_pi: m03
+    flavor_components:
+      - ['1/Sqrt(2)', u, anti_u]
+      - ['-1/Sqrt(2)', d, anti_d]
+    partons:
+    - constituent: 1
+      momentum: kq3
+      components: [0, mB*x3/Sqrt(2), k3x, k3y]
+    - constituent: 2
+      momentum: ka3
+      components: [0, mB*(1-x3)/Sqrt(2), -k3x, -k3y]
+calculation:
+  order: LO
+  gs_power: 2
+  loops: 0
+  twists:
+  - twist-unclassified
+  - 2
+  - 3
+  approximations:
+  - P19 massless hard external kinematics; x2,x3 are QUARK fractions, related to P19
+    anti-quark fractions y2,y3 by x=1-y. CQ binding owns the scalar-DA arguments.
+  - 'numerator: k1x=0,k1y=0,k2x=0,k2y=0,k3x=0,k3y=0'
+  - 'numerator: m_b=mB,m_s=0,m_d=0,m_u=0'
+  - 'numerator: x1=0'
+  - 'denominator: m_b=mB,m_s=0,m_d=0,m_u=0'
+  - LCDA functions, fraction arguments and chiral masses are not altered by hard numerator
+    approximations.
+output:
+  items:
+  - convolution_formula

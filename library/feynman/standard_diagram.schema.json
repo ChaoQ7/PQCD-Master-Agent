@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Three-part endpoint diagram",
+  "type": "object",
+  "required": ["states", "vertices", "rules"],
+  "additionalProperties": false,
+  "properties": {
+    "states": {
+      "type": "array", "minItems": 2,
+      "items": {
+        "type": "object", "required": ["id", "components", "structure", "lcda"], "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"}, "structure": {"type": "string"}, "lcda": {"type": "string"},
+          "components": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}}
+        }
+      }
+    },
+    "vertices": {
+      "type": "array", "minItems": 3,
+      "items": {
+        "type": "object", "required": ["id", "components", "coupling", "rule_id"], "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"}, "rule_id": {"type": "string", "enum": ["quark_gluon", "vector_current", "tensor_current"]},
+          "coupling": {"enum": ["g_s", 1]},
+          "components": {"type": "object", "additionalProperties": {
+            "type": "object", "required": ["ports"], "additionalProperties": false,
+            "properties": {"ports": {"type": "array", "items": {"type": "string"}}}
+          }}
+        }
+      }
+    },
+    "rules": {
+      "type": "array", "minItems": 6,
+      "items": {
+        "type": "object", "required": ["lhs", "rhs", "status"], "additionalProperties": false,
+        "properties": {"lhs": {"type": "string"}, "rhs": {"type": "string"}, "status": {"enum": ["active"]}}
+      }
+    }
+  }
+}

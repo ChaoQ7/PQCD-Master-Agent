@@ -1,0 +1,18 @@
+# Calculation dependencies match plugin 1.1.0; SDK/dotenv below belong only to the standalone dialogue host.
+mcp>=1.30,<2
+PyYAML>=6,<7
+sympy>=1.14,<1.15
+symengine==0.14.1
+python-flint==0.9.0
+mpmath>=1.3,<1.5
+certifi>=2024.2.2
+numpy>=1.24
+scipy>=1.10
+vegas>=6.1
+gvar>=13
+clang-format==21.1.8
+matplotlib>=3.8
+
+# Standalone model conversation host
+openai>=1.30.0
+python-dotenv>=1.0.0

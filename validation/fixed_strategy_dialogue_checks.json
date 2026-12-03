@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-26",
+  "status": "passed",
+  "scope": "local macOS standalone agent only",
+  "full_suite": {
+    "tests": 244,
+    "failures": 0,
+    "errors": 0,
+    "log": "/Users/shourong/Documents/work/my_work/科研/2026/PQCDmaster/计算结果/standalone_agent_prompt_cleanup_20261126/tests.log"
+  },
+  "final_question_guard_suite": {
+    "tests": 26,
+    "failures": 0,
+    "errors": 0,
+    "log": "/Users/shourong/Documents/work/my_work/科研/2026/PQCDmaster/计算结果/standalone_agent_prompt_cleanup_20261126/final-question-guard-tests.log"
+  },
+  "behavior": [
+    "generic form-factor requests use the complete built-in current-dependent group without a subset answer",
+    "obsolete form-factor, extraction, reduction-switch and delivery-mode questions do not reach the input reader",
+    "no synthetic user answer or observables fact is recorded for defaults",
+    "explicit user subsets remain enforced; model descriptions cannot silently narrow generic requests",
+    "real process/flow, q2, wave and lineshape questions remain enabled",
+    "shared preflight verifies the exact deterministic strategy before accepting absent subset confirmation",
+    "missing physical process or q2 remains a failure",
+    "pair finite names are preserved without being parsed as P-to-P F0/FT"
+  ],
+  "skill_validation": "passed",
+  "original_plan_template_and_both_schemas_unchanged": true,
+  "plugins_modified": false,
+  "external_model_requests": 0,
+  "new_decay_integration_performed": false,
+  "distribution_archives_updated": false
+}

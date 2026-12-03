@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "targets",
+    "reason"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "[A-Za-z][A-Za-z0-9_]*"
+    },
+    "kind": {
+      "enum": [
+        "artifact_integrity",
+        "graph_coverage",
+        "amplitude_construction",
+        "basis_reconstruction",
+        "color_contraction",
+        "dimensions",
+        "fourier_consistency",
+        "applicable_identity"
+      ]
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "[A-Za-z][A-Za-z0-9_]*"
+      }
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

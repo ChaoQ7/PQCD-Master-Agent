@@ -1,0 +1,270 @@
+{
+  "build": {
+    "type": "object",
+    "required": [
+      "status",
+      "context",
+      "graphs",
+      "representation",
+      "amplitudes_generated"
+    ],
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "context": {
+        "type": "object",
+        "required": [
+          "revision",
+          "fingerprint",
+          "spec_sha256"
+        ]
+      },
+      "graphs": {
+        "type": "array",
+        "minItems": 1
+      },
+      "representation": {
+        "enum": ["indexed_graph_template_v2"]
+      },
+      "amplitudes_generated": {
+        "type": "boolean",
+        "enum": [false]
+      }
+    }
+  },
+  "amplitude": {
+    "type": "object",
+    "required": ["status", "context", "amplitudes", "unresolved"],
+    "properties": {
+      "status": {"enum": ["generated"]},
+      "context": {
+        "type": "object",
+        "required": ["revision", "fingerprint", "spec_sha256"]
+      },
+      "unresolved": {"type": "array"},
+      "amplitudes": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "graph_id", "expression", "rule_matches", "phase_constraints",
+            "momentum_solution", "routing_residuals", "fermion_chains",
+            "sign_ledger", "normalization_ledger", "hard_kernel_approximations_applied"
+          ],
+          "properties": {
+            "graph_id": {"type": "string", "minLength": 1},
+            "expression": {"type": "object", "minProperties": 1},
+            "rule_matches": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["rule_id", "source_ids", "convention_id", "derivation_reference"],
+                "properties": {
+                  "rule_id": {"type": "string", "minLength": 1},
+                  "source_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+                  "convention_id": {"type": "string", "minLength": 1},
+                  "derivation_reference": {"type": "string", "minLength": 1}
+                }
+              }
+            },
+            "phase_constraints": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["source_ids", "expression"],
+                "properties": {
+                  "source_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+                  "expression": {"type": "object", "minProperties": 1}
+                }
+              }
+            },
+            "momentum_solution": {
+              "type": "object",
+              "required": ["internal_momenta", "loop_momenta", "candidate_comparison"],
+              "properties": {
+                "internal_momenta": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "additionalProperties": {"type": "string", "pattern": "-?[0-9]+(?:/[1-9][0-9]*)?"}
+                  }
+                },
+                "loop_momenta": {"type": "array", "items": {"type": "string", "minLength": 1}},
+                "candidate_comparison": {"type": "array", "items": {"type": "object"}}
+              }
+            },
+            "routing_residuals": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["constraint_id", "expression", "is_zero"],
+                "properties": {
+                  "constraint_id": {"type": "string", "minLength": 1},
+                  "expression": {"type": "object", "minProperties": 1},
+                  "is_zero": {"type": "boolean", "enum": [true]}
+                }
+              }
+            },
+            "fermion_chains": {"type": "array", "items": {"type": "object"}},
+            "sign_ledger": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+            "normalization_ledger": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+            "hard_kernel_approximations_applied": {"type": "boolean", "enum": [false]}
+          }
+        }
+      }
+    }
+  },
+  "algebra": {
+    "type": "object",
+    "required": [
+      "status",
+      "context",
+      "coefficients"
+    ],
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "context": {
+        "type": "object",
+        "required": [
+          "revision",
+          "fingerprint",
+          "spec_sha256"
+        ]
+      },
+      "coefficients": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "graph_id",
+            "expression"
+          ],
+          "properties": {
+            "graph_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "fourier": {
+    "type": "object",
+    "required": [
+      "status",
+      "context",
+      "kernels",
+      "measures"
+    ],
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "context": {
+        "type": "object",
+        "required": [
+          "revision",
+          "fingerprint",
+          "spec_sha256"
+        ]
+      },
+      "kernels": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "graph_id",
+            "expression"
+          ],
+          "properties": {
+            "graph_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "measures": {
+        "type": "array",
+        "minItems": 1
+      }
+    }
+  },
+  "assembly": {
+    "type": "object",
+    "required": [
+      "status",
+      "context",
+      "terms",
+      "definitions",
+      "scales",
+      "evolution",
+      "precision",
+      "readable_formula",
+      "unresolved_symbols"
+    ],
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "context": {
+        "type": "object",
+        "required": [
+          "revision",
+          "fingerprint",
+          "spec_sha256"
+        ]
+      },
+      "terms": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "graph_id",
+            "expression"
+          ],
+          "properties": {
+            "graph_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "definitions": {
+        "type": "object",
+        "minProperties": 1
+      },
+      "scales": {
+        "type": "object",
+        "minProperties": 1
+      },
+      "evolution": {
+        "type": "object",
+        "minProperties": 1
+      },
+      "precision": {
+        "type": "object",
+        "minProperties": 1
+      },
+      "readable_formula": {
+        "type": "string",
+        "minLength": 1
+      },
+      "unresolved_symbols": {
+        "type": "array"
+      }
+    }
+  }
+}

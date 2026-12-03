@@ -1,0 +1,47 @@
+# Single-graph CXZ template.
+# Replace ids, endpoint names, lcda IDs, rule_id and coupling for the target task.
+# Multiple graphs in one .cxz are separated by a line containing only ---.
+states:
+  - id: initial
+    components:
+      F: [a_i]
+      ΔF: [b_i]
+      B: []
+    structure: "F * φ_i * ΔF"
+    lcda: B
+  - id: final1
+    components:
+      F': [a_f]
+      ΔF': [b_f]
+      B': []
+    structure: "F' * φ_f * ΔF'"
+    lcda: K
+vertices:
+  - id: SC1
+    components:
+      F': {ports: [a_s]}
+      ΔF': {ports: [b_s]}
+      B': {ports: [c_s]}
+    rule_id: quark_gluon
+    coupling: g_s
+  - id: J
+    components:
+      F: {ports: [a_J]}
+      ΔF: {ports: [b_J]}
+      B: {ports: []}
+    rule_id: vector_current
+    coupling: 1
+  - id: SC2
+    components:
+      F': {ports: [a_c]}
+      ΔF': {ports: [b_c]}
+      B': {ports: [c_c]}
+    rule_id: quark_gluon
+    coupling: g_s
+rules:
+  - {lhs: b_i, rhs: a_s, status: active}
+  - {lhs: b_s, rhs: a_J, status: active}
+  - {lhs: b_J, rhs: a_f, status: active}
+  - {lhs: a_i, rhs: b_c, status: active}
+  - {lhs: a_c, rhs: b_f, status: active}
+  - {lhs: c_s, rhs: c_c, status: active}

@@ -1,0 +1,68 @@
+task:
+  name: Lambdab_Lambda_gamma_raw
+  task_mode: standard
+  description:
+    process:
+      initial: Lambda_b
+      finals:
+      - id: final1
+        name: Lambda
+      - id: final2
+        name: photon
+    observable: raw O7gamma amplitude with gluon self interactions
+  matrix_element:
+    definition: <Lambda gamma|X|Lambda_b>
+    coefficient_policy: library
+    insertion_factor: -I
+interaction:
+  kind: operator
+  names:
+  - O7gamma
+  bindings:
+    q: s
+kinematics:
+  coordinates: light_cone
+  component_order:
+  - plus
+  - minus
+  - x
+  - y
+  states:
+  - state: initial
+    momentum: Pb
+    partons:
+    - constituent: u
+      momentum: ku_in
+    - constituent: d
+      momentum: kd_in
+    - constituent: b
+      momentum: kb
+  - state: final1
+    momentum: Pl
+    partons:
+    - constituent: u
+      momentum: ku_out
+    - constituent: d
+      momentum: kd_out
+    - constituent: s
+      momentum: ks
+  - state: final2
+    momentum: q
+    partons:
+    - constituent: photon
+      momentum: q_gamma
+calculation:
+  order: LO
+  gs_power: 4
+  loops: 0
+  twists:
+  - twist-unclassified
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  approximations: []
+output:
+  items:
+  - amplitude

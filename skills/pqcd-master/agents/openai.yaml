@@ -1,0 +1,4 @@
+interface:
+  display_name: "PQCD Master"
+  short_description: "由 Codex 规划并调用固定五步工具，完成 pQCD 解析和 C++ 数值计算"
+  default_prompt: "使用 $pqcd-master 计算 B 到 K 的 Fplus、F0、FT，给出数值结果、积分误差和文件位置。"

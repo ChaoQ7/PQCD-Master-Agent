@@ -1,0 +1,42 @@
+# 独立 agent 的公开物理计划；标准名称见 resources/planning/PARTICLES.md。
+# 不填写味道、流、哈密顿量、matrix_element；程序生成内部计算计划。
+# 只填写实际计算输入；任务标签、描述文字和固定输出项不属于公开 plan。
+# partons 只描述各固定槽的动量，槽顺序采用标准表。
+# 坐标固定为 [plus, minus, x, y]，初态静止系由 calculation_reduction 生成并核验。
+# q、可确定的参考矢量/纵向极化由程序生成；vectors 只在有独立物理输入时填写。
+# 标准单重初态与标准两体衰变末态的动量和积分坐标由程序生成。
+# 两体 amplitude 在 finals 列出两个末态，省略下面的示例 states；如需指定投影，仅保留该态的 state、momentum 和 lcda。
+# LCDA 由 task.process 的标准粒子名查目录；只有多个投影时才需要选择。
+# 费米常数、CKM 和已登记的 Wilson 演化由所选哈密顿量库绑定。
+# gs_power 由圈数、已选算符和连通图确定。硬核分子横动量和两侧夸克质量替换由程序补入。
+task:
+  # 必填、二选一：form_factor 或 amplitude。不得保留斜杠或同时填写两项。
+  calculation_type: <form_factor/amplitude>
+  process:
+    initial: <standard_initial_name>
+    finals:
+    - id: final1
+      name: <standard_final_name>
+kinematics:
+  states:
+  - state: final1
+    momentum: p_prime
+    partons:
+    - momentum: k1_prime
+      components:
+      - <plus>
+      - <minus>
+      - <x>
+      - <y>
+    - momentum: k2_prime
+      components:
+      - <plus>
+      - <minus>
+      - <x>
+      - <y>
+calculation:
+  loops: <integer_loop_count>  # 当前支持 0（树级）
+  twists:
+  - <retained_twist>
+# 只有另行选择的硬核替换才填写 calculation.approximations。
+# 需要数值参数时添加 output.numeric_parameters；完整五步输出项由程序固定。

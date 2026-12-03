@@ -1,0 +1,168 @@
+{
+  "title": "Task-local four-dimensional qqbar process definitions",
+  "type": "object",
+  "required": [
+    "version",
+    "symbols",
+    "functions",
+    "derived",
+    "vectors",
+    "epsilon",
+    "coupling",
+    "coupling_substitutions",
+    "field_order",
+    "approximations",
+    "projections",
+    "fourier",
+    "convolution",
+    "observable_dimensions",
+    "validation_samples",
+    "identities",
+    "phase_convention"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "enum": [
+        "pqcd.process_definitions.v1"
+      ]
+    },
+    "symbols": {
+      "type": "object",
+      "description": "Lowercase identifier -> {name: lowercase symbolic label, dimension: integer, assumptions: real/positive/nonnegative booleans}. No uppercase variable names.",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      }
+    },
+    "functions": {
+      "type": "object",
+      "description": "Uppercase-starting external function identifier -> mass dimension; e.g. Phi_B, Alpha_s. Builtin scalar calls use Sqrt, Exp, Sin, Cos, Tan, Log, Abs, Beta, Gamma, SP, Wedge; constants I, E, Pi, Infinity; nc=3. No lowercase function spellings.",
+      "propertyNames": {
+        "pattern": "^[A-Z][A-Za-z0-9_]*$"
+      }
+    },
+    "derived": {
+      "type": "array",
+      "description": "Ordered list of {id, expression}; scalar expressions over earlier definitions."
+    },
+    "vectors": {
+      "type": "array",
+      "description": "Ordered list of {id, coordinates: light_cone or cartesian, components: four arithmetic expressions}. Declare p1,p2,k1,k2 and any projector vectors."
+    },
+    "epsilon": {
+      "type": "string",
+      "description": "ID of a declared positive scalar regulator with mass dimension 2; +I*epsilon is retained in raw propagators."
+    },
+    "coupling": {
+      "type": "string",
+      "description": "ID of the scalar strong vertex coupling, normally gs, dimension 0."
+    },
+    "coupling_substitutions": {
+      "type": "array",
+      "description": "Ordered simultaneous symbol substitution maps, applied to the numerator including its prefactor, e.g. [{\"gs\":\"Sqrt(4*Pi*alpha)\"}]. No automatic coupling substitution is injected."
+    },
+    "field_order": {
+      "type": "array",
+      "description": "Ten ordered {vertex,bar:boolean} objects: barred and unbarred field for each B,K,current,active,spectator graph vertex. Edges determine Wick pairings."
+    },
+    "approximations": {
+      "type": "object",
+      "description": "{numerator:[{symbol:expression},...], denominator:[{symbol:expression},...]}. Each map substitutes simultaneously; maps are applied in order. Denominator operations must retain transverse dependence required by Fourier."
+    },
+    "projections": {
+      "type": "object",
+      "description": "current kind -> {basis:[vector or Wedge expression], coefficients:[distinct local names], observables:{name:expression in those coefficients}}. Vector basis solved by Gram inversion; tensor accepts one antisymmetric basis."
+    },
+    "fourier": {
+      "type": "object",
+      "description": "{transverse_symbols:[k1x,k1y,k2x,k2y IDs], impact_symbols:[b1,b2 IDs], fraction_symbols:[x1,x2 IDs]}; names are task choices, positions specify roles."
+    },
+    "convolution": {
+      "type": "object",
+      "description": "{distributions:{symbol:external function expression}, coupling_factor:expression, measure:expression, limits:[[symbol,lower,upper],...]}. Evolution is assembled by stage four from the declared valence partons and Fourier routing; task-supplied evolution expressions are not accepted. The Fourier kernel is multiplied separately.",
+      "required": [
+        "distributions",
+        "coupling_factor",
+        "measure",
+        "limits"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "distributions": {
+          "type": "object"
+        },
+        "coupling_factor": {
+          "type": "string"
+        },
+        "measure": {
+          "type": "string"
+        },
+        "limits": {
+          "type": "array"
+        }
+      }
+    },
+    "observable_dimensions": {
+      "type": "object",
+      "description": "observable name -> integer mass dimension of the final convolution, covering all requested observables."
+    },
+    "validation_samples": {
+      "type": "array",
+      "description": "Nonempty list of exact rational substitutions covering every symbol in raw traces. Checks all independent Lorentz components via Clifford recurrence."
+    },
+    "identities": {
+      "type": "array",
+      "description": "Optional additional checks: [{id,left:observable,right:observable,substitutions:{symbol:expression}}]. Never infer a B/K identity for a different process."
+    },
+    "phase_convention": {
+      "enum": [
+        "incoming_spectator_minus_outgoing_plus"
+      ],
+      "description": "incoming spectator Exp(-ik1.z_initial), outgoing spectator Exp(+ik2.z_final), quark propagator Exp(-ip.(x-y)); routing must use these endpoint conventions."
+    }
+  },
+  "description": "All fields are supplied by AI A for this task. No B/K defaults are injected. Arithmetic expressions use a restricted interpreter; no executable Python.",
+  "expression_language": {
+    "operators": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "**"
+    ],
+    "constants": [
+      "I",
+      "E",
+      "Pi",
+      "Infinity",
+      "nc=3"
+    ],
+    "functions": [
+      "Sqrt",
+      "Exp",
+      "Sin",
+      "Cos",
+      "Tan",
+      "Log",
+      "Abs",
+      "Beta",
+      "Gamma",
+      "SP",
+      "Wedge",
+      "declared uppercase external functions"
+    ],
+    "projector_AST": [
+      "Symbol",
+      "Identity",
+      "Gamma5",
+      "Gamma",
+      "ChargeConjugationMatrix",
+      "Transpose",
+      "Slash",
+      "Power",
+      "Plus",
+      "Times",
+      "NCProduct"
+    ]
+  }
+}

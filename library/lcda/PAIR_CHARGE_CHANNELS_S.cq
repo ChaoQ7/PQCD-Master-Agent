@@ -1,0 +1,238 @@
+{
+  "schema": "pqcd.s_wave_charge_channels.v1",
+  "channels": [
+    {
+      "label": "kplus_piminus",
+      "pair": "kpi",
+      "wave": "S",
+      "daughters": [
+        "K+",
+        "pi-"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_pion_reference",
+      "factor_included_in_form_factors": true,
+      "model": "lass_epjc2021",
+      "reference_channel": "kplus_piminus",
+      "coefficient_kind": "relative_charge_amplitude",
+      "reference_convention": "F_S is explicitly defined here in the physical charged-pion reference convention; no additional sqrt(2/3). The isolated LHCb line shape does not fix an absolute scalar-current normalization.",
+      "phase_convention": "charged-pion reference amplitude +1; neutral-pion partner -1/sqrt(2); conjugates use the same real convention",
+      "mass_treatment": "each charge channel retains its own daughter masses; relative coefficient is an isospin amplitude convention, not an exact rate ratio",
+      "source": "user_physical_reference_choice_2026-11-23; LHCb_EPJC78_1019_Eqs4_6_9_10"
+    },
+    {
+      "label": "kzero_pi0",
+      "pair": "kpi",
+      "wave": "S",
+      "daughters": [
+        "K0",
+        "pi0"
+      ],
+      "coefficient": "-1/Sqrt(2)",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_pion_reference",
+      "factor_included_in_form_factors": true,
+      "model": "lass_epjc2021",
+      "reference_channel": "kplus_piminus",
+      "coefficient_kind": "relative_charge_amplitude",
+      "reference_convention": "F_S is explicitly defined here in the physical charged-pion reference convention; no additional sqrt(2/3). The isolated LHCb line shape does not fix an absolute scalar-current normalization.",
+      "phase_convention": "charged-pion reference amplitude +1; neutral-pion partner -1/sqrt(2); conjugates use the same real convention",
+      "mass_treatment": "each charge channel retains its own daughter masses; relative coefficient is an isospin amplitude convention, not an exact rate ratio",
+      "source": "user_physical_reference_choice_2026-11-23; LHCb_EPJC78_1019_Eqs4_6_9_10"
+    },
+    {
+      "label": "kplus_pi0",
+      "pair": "kpi",
+      "wave": "S",
+      "daughters": [
+        "K+",
+        "pi0"
+      ],
+      "coefficient": "-1/Sqrt(2)",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_pion_reference",
+      "factor_included_in_form_factors": true,
+      "model": "lass_epjc2021",
+      "reference_channel": "kzero_piplus",
+      "coefficient_kind": "relative_charge_amplitude",
+      "reference_convention": "F_S is explicitly defined here in the physical charged-pion reference convention; no additional sqrt(2/3). The isolated LHCb line shape does not fix an absolute scalar-current normalization.",
+      "phase_convention": "charged-pion reference amplitude +1; neutral-pion partner -1/sqrt(2); conjugates use the same real convention",
+      "mass_treatment": "each charge channel retains its own daughter masses; relative coefficient is an isospin amplitude convention, not an exact rate ratio",
+      "source": "user_physical_reference_choice_2026-11-23; LHCb_EPJC78_1019_Eqs4_6_9_10"
+    },
+    {
+      "label": "kzero_piplus",
+      "pair": "kpi",
+      "wave": "S",
+      "daughters": [
+        "K0",
+        "pi+"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_pion_reference",
+      "factor_included_in_form_factors": true,
+      "model": "lass_epjc2021",
+      "reference_channel": "kzero_piplus",
+      "coefficient_kind": "relative_charge_amplitude",
+      "reference_convention": "F_S is explicitly defined here in the physical charged-pion reference convention; no additional sqrt(2/3). The isolated LHCb line shape does not fix an absolute scalar-current normalization.",
+      "phase_convention": "charged-pion reference amplitude +1; neutral-pion partner -1/sqrt(2); conjugates use the same real convention",
+      "mass_treatment": "each charge channel retains its own daughter masses; relative coefficient is an isospin amplitude convention, not an exact rate ratio",
+      "source": "user_physical_reference_choice_2026-11-23; LHCb_EPJC78_1019_Eqs4_6_9_10"
+    },
+    {
+      "label": "kminus_piplus",
+      "pair": "kpi",
+      "wave": "S",
+      "daughters": [
+        "K-",
+        "pi+"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_pion_reference",
+      "factor_included_in_form_factors": true,
+      "model": "lass_epjc2021",
+      "reference_channel": "kminus_piplus",
+      "coefficient_kind": "relative_charge_amplitude",
+      "reference_convention": "F_S is explicitly defined here in the physical charged-pion reference convention; no additional sqrt(2/3). The isolated LHCb line shape does not fix an absolute scalar-current normalization.",
+      "phase_convention": "charged-pion reference amplitude +1; neutral-pion partner -1/sqrt(2); conjugates use the same real convention",
+      "mass_treatment": "each charge channel retains its own daughter masses; relative coefficient is an isospin amplitude convention, not an exact rate ratio",
+      "source": "user_physical_reference_choice_2026-11-23; LHCb_EPJC78_1019_Eqs4_6_9_10"
+    },
+    {
+      "label": "kbarzero_pi0",
+      "pair": "kpi",
+      "wave": "S",
+      "daughters": [
+        "Kbar0",
+        "pi0"
+      ],
+      "coefficient": "-1/Sqrt(2)",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_pion_reference",
+      "factor_included_in_form_factors": true,
+      "model": "lass_epjc2021",
+      "reference_channel": "kminus_piplus",
+      "coefficient_kind": "relative_charge_amplitude",
+      "reference_convention": "F_S is explicitly defined here in the physical charged-pion reference convention; no additional sqrt(2/3). The isolated LHCb line shape does not fix an absolute scalar-current normalization.",
+      "phase_convention": "charged-pion reference amplitude +1; neutral-pion partner -1/sqrt(2); conjugates use the same real convention",
+      "mass_treatment": "each charge channel retains its own daughter masses; relative coefficient is an isospin amplitude convention, not an exact rate ratio",
+      "source": "user_physical_reference_choice_2026-11-23; LHCb_EPJC78_1019_Eqs4_6_9_10"
+    },
+    {
+      "label": "kminus_pi0",
+      "pair": "kpi",
+      "wave": "S",
+      "daughters": [
+        "K-",
+        "pi0"
+      ],
+      "coefficient": "-1/Sqrt(2)",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_pion_reference",
+      "factor_included_in_form_factors": true,
+      "model": "lass_epjc2021",
+      "reference_channel": "kbarzero_piminus",
+      "coefficient_kind": "relative_charge_amplitude",
+      "reference_convention": "F_S is explicitly defined here in the physical charged-pion reference convention; no additional sqrt(2/3). The isolated LHCb line shape does not fix an absolute scalar-current normalization.",
+      "phase_convention": "charged-pion reference amplitude +1; neutral-pion partner -1/sqrt(2); conjugates use the same real convention",
+      "mass_treatment": "each charge channel retains its own daughter masses; relative coefficient is an isospin amplitude convention, not an exact rate ratio",
+      "source": "user_physical_reference_choice_2026-11-23; LHCb_EPJC78_1019_Eqs4_6_9_10"
+    },
+    {
+      "label": "kbarzero_piminus",
+      "pair": "kpi",
+      "wave": "S",
+      "daughters": [
+        "Kbar0",
+        "pi-"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_pion_reference",
+      "factor_included_in_form_factors": true,
+      "model": "lass_epjc2021",
+      "reference_channel": "kbarzero_piminus",
+      "coefficient_kind": "relative_charge_amplitude",
+      "reference_convention": "F_S is explicitly defined here in the physical charged-pion reference convention; no additional sqrt(2/3). The isolated LHCb line shape does not fix an absolute scalar-current normalization.",
+      "phase_convention": "charged-pion reference amplitude +1; neutral-pion partner -1/sqrt(2); conjugates use the same real convention",
+      "mass_treatment": "each charge channel retains its own daughter masses; relative coefficient is an isospin amplitude convention, not an exact rate ratio",
+      "source": "user_physical_reference_choice_2026-11-23; LHCb_EPJC78_1019_Eqs4_6_9_10"
+    },
+    {
+      "label": "piplus_piminus",
+      "pair": "pipi",
+      "wave": "S",
+      "daughters": [
+        "pi+",
+        "pi-"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_reference",
+      "factor_included_in_form_factors": true,
+      "model": "f500_bw"
+    },
+    {
+      "label": "piplus_piminus",
+      "pair": "pipi",
+      "wave": "S",
+      "daughters": [
+        "pi+",
+        "pi-"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_reference",
+      "factor_included_in_form_factors": true,
+      "model": "f500_bugg"
+    },
+    {
+      "label": "piplus_piminus",
+      "pair": "pipi",
+      "wave": "S",
+      "daughters": [
+        "pi+",
+        "pi-"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_reference",
+      "factor_included_in_form_factors": true,
+      "model": "f980_pipi"
+    },
+    {
+      "label": "kplus_kminus",
+      "pair": "kk",
+      "wave": "S",
+      "daughters": [
+        "K+",
+        "K-"
+      ],
+      "coefficient": "1",
+      "coefficient_location": "projector_normalization",
+      "application_count": 1,
+      "normalization": "physical_charged_reference",
+      "factor_included_in_form_factors": true,
+      "model": "f980_kk"
+    }
+  ],
+  "notes": [
+    "Stored projector coefficients only; no runtime CG multiplication.",
+    "Kpi F_S is defined by the selected physical charged-pion reference convention, not inferred from the bare LASS line shape. Charged-pion references are +1; neutral-pion partners use -1/sqrt(2). Never attach an extra absolute CG to this fixed physical-reference input.",
+    "pipi/KK retain physical charged references with extra factor 1."
+  ]
+}

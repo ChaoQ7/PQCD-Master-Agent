@@ -1,0 +1,173 @@
+{
+  "schema": "pqcd.wilson_benchmark.draft.v1",
+  "status": "historical_reference_only_not_runtime_defaults",
+  "mu_GeV": 4.4,
+  "mu_definition": "mu=mbbar(mb)",
+  "mt_GeV": 170,
+  "nf": 5,
+  "stored_normalization": {
+    "C1": "Ci",
+    "C2": "Ci",
+    "C3": "Ci",
+    "C4": "Ci",
+    "C5": "Ci",
+    "C6": "Ci",
+    "C7": "Ci/alpha_em",
+    "C8": "Ci/alpha_em",
+    "C9": "Ci/alpha_em",
+    "C10": "Ci/alpha_em"
+  },
+  "columns": [
+    {
+      "lambda_msbar5_GeV": 0.14,
+      "scheme": "LO",
+      "values": {
+        "C1": -0.273,
+        "C2": 1.125,
+        "C3": 0.013,
+        "C4": -0.027,
+        "C5": 0.008,
+        "C6": -0.033,
+        "C7": 0.042,
+        "C8": 0.041,
+        "C9": -1.264,
+        "C10": 0.291
+      }
+    },
+    {
+      "lambda_msbar5_GeV": 0.14,
+      "scheme": "NDR",
+      "values": {
+        "C1": -0.165,
+        "C2": 1.072,
+        "C3": 0.013,
+        "C4": -0.031,
+        "C5": 0.008,
+        "C6": -0.036,
+        "C7": -0.003,
+        "C8": 0.047,
+        "C9": -1.279,
+        "C10": 0.234
+      }
+    },
+    {
+      "lambda_msbar5_GeV": 0.14,
+      "scheme": "HV",
+      "values": {
+        "C1": -0.202,
+        "C2": 1.091,
+        "C3": 0.012,
+        "C4": -0.026,
+        "C5": 0.008,
+        "C6": -0.029,
+        "C7": 0.006,
+        "C8": 0.052,
+        "C9": -1.269,
+        "C10": 0.237
+      }
+    },
+    {
+      "lambda_msbar5_GeV": 0.225,
+      "scheme": "LO",
+      "values": {
+        "C1": -0.308,
+        "C2": 1.144,
+        "C3": 0.014,
+        "C4": -0.03,
+        "C5": 0.009,
+        "C6": -0.038,
+        "C7": 0.045,
+        "C8": 0.048,
+        "C9": -1.28,
+        "C10": 0.328
+      }
+    },
+    {
+      "lambda_msbar5_GeV": 0.225,
+      "scheme": "NDR",
+      "values": {
+        "C1": -0.185,
+        "C2": 1.082,
+        "C3": 0.014,
+        "C4": -0.035,
+        "C5": 0.009,
+        "C6": -0.041,
+        "C7": -0.002,
+        "C8": 0.054,
+        "C9": -1.292,
+        "C10": 0.263
+      }
+    },
+    {
+      "lambda_msbar5_GeV": 0.225,
+      "scheme": "HV",
+      "values": {
+        "C1": -0.228,
+        "C2": 1.105,
+        "C3": 0.013,
+        "C4": -0.029,
+        "C5": 0.009,
+        "C6": -0.033,
+        "C7": 0.005,
+        "C8": 0.06,
+        "C9": -1.283,
+        "C10": 0.266
+      }
+    },
+    {
+      "lambda_msbar5_GeV": 0.31,
+      "scheme": "LO",
+      "values": {
+        "C1": -0.339,
+        "C2": 1.161,
+        "C3": 0.016,
+        "C4": -0.033,
+        "C5": 0.009,
+        "C6": -0.043,
+        "C7": 0.047,
+        "C8": 0.054,
+        "C9": -1.294,
+        "C10": 0.36
+      }
+    },
+    {
+      "lambda_msbar5_GeV": 0.31,
+      "scheme": "NDR",
+      "values": {
+        "C1": -0.203,
+        "C2": 1.092,
+        "C3": 0.016,
+        "C4": -0.039,
+        "C5": 0.009,
+        "C6": -0.046,
+        "C7": -0.001,
+        "C8": 0.061,
+        "C9": -1.303,
+        "C10": 0.288
+      }
+    },
+    {
+      "lambda_msbar5_GeV": 0.31,
+      "scheme": "HV",
+      "values": {
+        "C1": -0.251,
+        "C2": 1.117,
+        "C3": 0.015,
+        "C4": -0.033,
+        "C5": 0.01,
+        "C6": -0.037,
+        "C7": 0.005,
+        "C8": 0.067,
+        "C9": -1.296,
+        "C10": 0.291
+      }
+    }
+  ],
+  "source": {
+    "arxiv": "hep-ph/9512380v1",
+    "file": "chaps/heffpew.tex",
+    "latex_label": "tab:wc10b",
+    "line": 801
+  },
+  "warning": "1995 benchmark inputs; C7-C10 entries must be multiplied by alpha_em. Do not mix schemes or substitute as modern defaults; matrix elements and Wilson coefficients must use compatible schemes. Full numerical input conventions remain in the archived paper."
+}

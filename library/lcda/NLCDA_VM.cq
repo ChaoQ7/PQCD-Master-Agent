@@ -1,0 +1,3226 @@
+[
+  {
+    "name": "rho_L",
+    "source": "10.1140/epjc/s10052-025-14130-z; single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x"
+    ],
+    "domain": [
+      "0 < x < 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "f_rho": {
+        "value": 0.216,
+        "unit": "GeV",
+        "error_plus": null,
+        "error_minus": null,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        }
+      },
+      "f_rho_t": {
+        "value": 0.184,
+        "unit": "GeV",
+        "error_plus": null,
+        "error_minus": null,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        }
+      },
+      "a1l": {
+        "value": 0,
+        "unit": "1"
+      },
+      "a2l": {
+        "value": 0.15,
+        "unit": "1",
+        "error_plus": 0.07,
+        "error_minus": 0.07
+      },
+      "a1t": {
+        "value": 0,
+        "unit": "1"
+      },
+      "a2t": {
+        "value": 0.14,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "m_rho": {
+        "value": 0.775,
+        "unit": "GeV",
+        "source": "PDG"
+      }
+    },
+    "auxiliary": {
+      "t": "2 * x - 1",
+      "c1_half": "t",
+      "c2_half": "(3 * t**2 - 1) / 2",
+      "c3_half": "(5 * t**3 - 3 * t) / 2",
+      "c1_threehalf": "3 * t",
+      "c2_threehalf": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_rho": {
+        "expression": "3 * f_rho / Sqrt(6) * x * (1 - x) * (1 + a1l * c1_threehalf + a2l * c2_threehalf)",
+        "unit": "GeV",
+        "twist": 2
+      },
+      "phi_rho_t": {
+        "expression": "3 * f_rho_t / (2 * Sqrt(6)) * t**2",
+        "unit": "GeV",
+        "twist": 3
+      },
+      "phi_rho_s": {
+        "expression": "-3 * f_rho_t / (2 * Sqrt(6)) * t",
+        "unit": "GeV",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "2026-11-19: decay constants use EPJC85:444 (2025) (51), without an uncertainty specified there. Single-vector Gegenbauer moments are not provided in this article and are unchanged. Fitted two-meson moments from Tables 1/5 are not single-vector inputs."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "rho_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "q1"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Single-meson scalar model, parameters and errors use the supplied 1.0.2 record.",
+        "Field-slot fractions and projector bindings are retained.",
+        "Explicit charge-state source-moment conversion and complete argument binding remain separate."
+      ],
+      "fraction_reflection": {
+        "phi_rho": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_rho_t": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_rho_s": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "parameter_update": {
+      "doi": "10.1140/epjc/s10052-025-14130-z",
+      "file": "sources/EPJC85-444(2025).pdf",
+      "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+      "page": 6,
+      "equations": [
+        "51"
+      ],
+      "updated_at": "2026-11-19",
+      "scope": "single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+      "previous_model_source": "10.1103/PhysRevD.76.074018"
+    }
+  },
+  {
+    "name": "rho_T",
+    "source": "10.1140/epjc/s10052-025-14130-z; single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x"
+    ],
+    "domain": [
+      "0 < x < 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "f_rho": {
+        "value": 0.216,
+        "unit": "GeV",
+        "error_plus": null,
+        "error_minus": null,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        }
+      },
+      "f_rho_t": {
+        "value": 0.184,
+        "unit": "GeV",
+        "error_plus": null,
+        "error_minus": null,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        }
+      },
+      "a1l": {
+        "value": 0,
+        "unit": "1"
+      },
+      "a2l": {
+        "value": 0.15,
+        "unit": "1",
+        "error_plus": 0.07,
+        "error_minus": 0.07
+      },
+      "a1t": {
+        "value": 0,
+        "unit": "1"
+      },
+      "a2t": {
+        "value": 0.14,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "m_rho": {
+        "value": 0.775,
+        "unit": "GeV",
+        "source": "PDG"
+      }
+    },
+    "auxiliary": {
+      "t": "2 * x - 1",
+      "c1_half": "t",
+      "c2_half": "(3 * t**2 - 1) / 2",
+      "c3_half": "(5 * t**3 - 3 * t) / 2",
+      "c1_threehalf": "3 * t",
+      "c2_threehalf": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_rho_t": {
+        "expression": "3 * f_rho_t / Sqrt(6) * x * (1 - x) * (1 + a1t * c1_threehalf + a2t * c2_threehalf)",
+        "unit": "GeV",
+        "twist": 2
+      },
+      "phi_rho_v": {
+        "expression": "3 * f_rho / (8 * Sqrt(6)) * (1 + t**2)",
+        "unit": "GeV",
+        "twist": 3
+      },
+      "phi_rho_a": {
+        "expression": "-3 * f_rho / (4 * Sqrt(6)) * t",
+        "unit": "GeV",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "2026-11-19: decay constants use EPJC85:444 (2025) (51), without an uncertainty specified there. Single-vector Gegenbauer moments are not provided in this article and are unchanged. Fitted two-meson moments from Tables 1/5 are not single-vector inputs."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "rho_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "q1"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Single-meson scalar model, parameters and errors use the supplied 1.0.2 record.",
+        "Field-slot fractions and projector bindings are retained.",
+        "Explicit charge-state source-moment conversion and complete argument binding remain separate."
+      ],
+      "fraction_reflection": {
+        "phi_rho_t": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_rho_v": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_rho_a": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "parameter_update": {
+      "doi": "10.1140/epjc/s10052-025-14130-z",
+      "file": "sources/EPJC85-444(2025).pdf",
+      "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+      "page": 6,
+      "equations": [
+        "51"
+      ],
+      "updated_at": "2026-11-19",
+      "scope": "single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+      "previous_model_source": "10.1103/PhysRevD.76.074018"
+    }
+  },
+  {
+    "name": "omega_L",
+    "source": "10.1103/PhysRevD.76.074018",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x"
+    ],
+    "domain": [
+      "0 < x < 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "f_omega": {
+        "value": 0.195,
+        "unit": "GeV",
+        "error_plus": 0.003,
+        "error_minus": 0.003
+      },
+      "f_omega_t": {
+        "value": 0.145,
+        "unit": "GeV",
+        "error_plus": 0.01,
+        "error_minus": 0.01
+      },
+      "a1l": {
+        "value": 0,
+        "unit": "1"
+      },
+      "a2l": {
+        "value": 0.15,
+        "unit": "1",
+        "error_plus": 0.07,
+        "error_minus": 0.07
+      },
+      "a1t": {
+        "value": 0,
+        "unit": "1"
+      },
+      "a2t": {
+        "value": 0.14,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "m_omega": {
+        "value": 0.783,
+        "unit": "GeV",
+        "source": "PDG"
+      }
+    },
+    "auxiliary": {
+      "t": "2 * x - 1",
+      "c1_half": "t",
+      "c2_half": "(3 * t**2 - 1) / 2",
+      "c3_half": "(5 * t**3 - 3 * t) / 2",
+      "c1_threehalf": "3 * t",
+      "c2_threehalf": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_omega": {
+        "expression": "3 * f_omega / Sqrt(6) * x * (1 - x) * (1 + a1l * c1_threehalf + a2l * c2_threehalf)",
+        "unit": "GeV",
+        "twist": 2
+      },
+      "phi_omega_t": {
+        "expression": "3 * f_omega_t / (2 * Sqrt(6)) * t**2",
+        "unit": "GeV",
+        "twist": 3
+      },
+      "phi_omega_s": {
+        "expression": "-3 * f_omega_t / (2 * Sqrt(6)) * t",
+        "unit": "GeV",
+        "twist": 3
+      }
+    },
+    "notes": [],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "omega_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "q1"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Single-meson scalar model, parameters and errors use the supplied 1.0.2 record.",
+        "Field-slot fractions and projector bindings are retained.",
+        "Explicit charge-state source-moment conversion and complete argument binding remain separate."
+      ],
+      "fraction_reflection": {
+        "phi_omega": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_omega_t": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_omega_s": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    }
+  },
+  {
+    "name": "omega_T",
+    "source": "10.1103/PhysRevD.76.074018",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x"
+    ],
+    "domain": [
+      "0 < x < 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "f_omega": {
+        "value": 0.195,
+        "unit": "GeV",
+        "error_plus": 0.003,
+        "error_minus": 0.003
+      },
+      "f_omega_t": {
+        "value": 0.145,
+        "unit": "GeV",
+        "error_plus": 0.01,
+        "error_minus": 0.01
+      },
+      "a1l": {
+        "value": 0,
+        "unit": "1"
+      },
+      "a2l": {
+        "value": 0.15,
+        "unit": "1",
+        "error_plus": 0.07,
+        "error_minus": 0.07
+      },
+      "a1t": {
+        "value": 0,
+        "unit": "1"
+      },
+      "a2t": {
+        "value": 0.14,
+        "unit": "1",
+        "error_plus": 0.06,
+        "error_minus": 0.06
+      },
+      "m_omega": {
+        "value": 0.783,
+        "unit": "GeV",
+        "source": "PDG"
+      }
+    },
+    "auxiliary": {
+      "t": "2 * x - 1",
+      "c1_half": "t",
+      "c2_half": "(3 * t**2 - 1) / 2",
+      "c3_half": "(5 * t**3 - 3 * t) / 2",
+      "c1_threehalf": "3 * t",
+      "c2_threehalf": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_omega_t": {
+        "expression": "3 * f_omega_t / Sqrt(6) * x * (1 - x) * (1 + a1t * c1_threehalf + a2t * c2_threehalf)",
+        "unit": "GeV",
+        "twist": 2
+      },
+      "phi_omega_v": {
+        "expression": "3 * f_omega / (8 * Sqrt(6)) * (1 + t**2)",
+        "unit": "GeV",
+        "twist": 3
+      },
+      "phi_omega_a": {
+        "expression": "-3 * f_omega / (4 * Sqrt(6)) * t",
+        "unit": "GeV",
+        "twist": 3
+      }
+    },
+    "notes": [],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "omega_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "q1"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Single-meson scalar model, parameters and errors use the supplied 1.0.2 record.",
+        "Field-slot fractions and projector bindings are retained.",
+        "Explicit charge-state source-moment conversion and complete argument binding remain separate."
+      ],
+      "fraction_reflection": {
+        "phi_omega_t": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_omega_v": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_omega_a": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    }
+  },
+  {
+    "name": "Kstar_L",
+    "source": "10.1140/epjc/s10052-025-14130-z; single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x"
+    ],
+    "domain": [
+      "0 < x < 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "f_kstar": {
+        "value": 0.217,
+        "unit": "GeV",
+        "error_plus": 0.005,
+        "error_minus": 0.005,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_source": {
+          "kind": "user_provided_screenshot",
+          "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+          "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+          "date": "2026-11-19",
+          "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+        }
+      },
+      "f_kstar_t": {
+        "value": 0.185,
+        "unit": "GeV",
+        "error_plus": 0.01,
+        "error_minus": 0.01,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_source": {
+          "kind": "user_provided_screenshot",
+          "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+          "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+          "date": "2026-11-19",
+          "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+        }
+      },
+      "a1l": {
+        "value": 0.03,
+        "unit": "1",
+        "error_plus": 0.02,
+        "error_minus": 0.02
+      },
+      "a2l": {
+        "value": 0.11,
+        "unit": "1",
+        "error_plus": 0.09,
+        "error_minus": 0.09
+      },
+      "a1t": {
+        "value": 0.04,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      },
+      "a2t": {
+        "value": 0.1,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "m_kstar": {
+        "value": 0.896,
+        "unit": "GeV",
+        "source": "PDG"
+      }
+    },
+    "auxiliary": {
+      "t": "2 * x - 1",
+      "c1_half": "t",
+      "c2_half": "(3 * t**2 - 1) / 2",
+      "c3_half": "(5 * t**3 - 3 * t) / 2",
+      "c1_threehalf": "3 * t",
+      "c2_threehalf": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kstar": {
+        "expression": "3 * f_kstar / Sqrt(6) * x * (1 - x) * (1 + a1l * c1_threehalf + a2l * c2_threehalf)",
+        "unit": "GeV",
+        "twist": 2
+      },
+      "phi_kstar_t": {
+        "expression": "3 * f_kstar_t / (2 * Sqrt(6)) * t**2",
+        "unit": "GeV",
+        "twist": 3
+      },
+      "phi_kstar_s": {
+        "expression": "-3 * f_kstar_t / (2 * Sqrt(6)) * t",
+        "unit": "GeV",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "2026-11-19: decay constants use EPJC85:444 (2025) (51), without an uncertainty specified there. Single-vector Gegenbauer moments are not provided in this article and are unchanged. Fitted two-meson moments from Tables 1/5 are not single-vector inputs.",
+      "2026-11-19: User requests symmetric errors f_Kstar=0.217 +/- 0.005 GeV and f_Kstar_T=0.185 +/- 0.010 GeV from the supplied screenshot. Central values retain their EPJC85:444 (2025) source; the added errors are separately attributed to the user screenshot, not Eq. (51)."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Kstar_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "q1"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Single-meson scalar model, parameters and errors use the supplied 1.0.2 record.",
+        "Field-slot fractions and projector bindings are retained.",
+        "Explicit charge-state source-moment conversion and complete argument binding remain separate."
+      ],
+      "fraction_reflection": {
+        "phi_kstar": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kstar_t": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kstar_s": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "selection_status": "legacy_generic",
+    "parameter_update": {
+      "doi": "10.1140/epjc/s10052-025-14130-z",
+      "file": "sources/EPJC85-444(2025).pdf",
+      "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+      "page": 6,
+      "equations": [
+        "51"
+      ],
+      "updated_at": "2026-11-19",
+      "scope": "single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+      "previous_model_source": "10.1103/PhysRevD.76.074018"
+    }
+  },
+  {
+    "name": "Kstar_T",
+    "source": "10.1140/epjc/s10052-025-14130-z; single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x"
+    ],
+    "domain": [
+      "0 < x < 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "f_kstar": {
+        "value": 0.217,
+        "unit": "GeV",
+        "error_plus": 0.005,
+        "error_minus": 0.005,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_source": {
+          "kind": "user_provided_screenshot",
+          "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+          "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+          "date": "2026-11-19",
+          "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+        }
+      },
+      "f_kstar_t": {
+        "value": 0.185,
+        "unit": "GeV",
+        "error_plus": 0.01,
+        "error_minus": 0.01,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_source": {
+          "kind": "user_provided_screenshot",
+          "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+          "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+          "date": "2026-11-19",
+          "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+        }
+      },
+      "a1l": {
+        "value": 0.03,
+        "unit": "1",
+        "error_plus": 0.02,
+        "error_minus": 0.02
+      },
+      "a2l": {
+        "value": 0.11,
+        "unit": "1",
+        "error_plus": 0.09,
+        "error_minus": 0.09
+      },
+      "a1t": {
+        "value": 0.04,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      },
+      "a2t": {
+        "value": 0.1,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "m_kstar": {
+        "value": 0.896,
+        "unit": "GeV",
+        "source": "PDG"
+      }
+    },
+    "auxiliary": {
+      "t": "2 * x - 1",
+      "c1_half": "t",
+      "c2_half": "(3 * t**2 - 1) / 2",
+      "c3_half": "(5 * t**3 - 3 * t) / 2",
+      "c1_threehalf": "3 * t",
+      "c2_threehalf": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kstar_t": {
+        "expression": "3 * f_kstar_t / Sqrt(6) * x * (1 - x) * (1 + a1t * c1_threehalf + a2t * c2_threehalf)",
+        "unit": "GeV",
+        "twist": 2
+      },
+      "phi_kstar_v": {
+        "expression": "3 * f_kstar / (8 * Sqrt(6)) * (1 + t**2)",
+        "unit": "GeV",
+        "twist": 3
+      },
+      "phi_kstar_a": {
+        "expression": "-3 * f_kstar / (4 * Sqrt(6)) * t",
+        "unit": "GeV",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "2026-11-19: decay constants use EPJC85:444 (2025) (51), without an uncertainty specified there. Single-vector Gegenbauer moments are not provided in this article and are unchanged. Fitted two-meson moments from Tables 1/5 are not single-vector inputs.",
+      "2026-11-19: User requests symmetric errors f_Kstar=0.217 +/- 0.005 GeV and f_Kstar_T=0.185 +/- 0.010 GeV from the supplied screenshot. Central values retain their EPJC85:444 (2025) source; the added errors are separately attributed to the user screenshot, not Eq. (51)."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Kstar_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "q1"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Single-meson scalar model, parameters and errors use the supplied 1.0.2 record.",
+        "Field-slot fractions and projector bindings are retained.",
+        "Explicit charge-state source-moment conversion and complete argument binding remain separate."
+      ],
+      "fraction_reflection": {
+        "phi_kstar_t": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kstar_v": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kstar_a": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "selection_status": "legacy_generic",
+    "parameter_update": {
+      "doi": "10.1140/epjc/s10052-025-14130-z",
+      "file": "sources/EPJC85-444(2025).pdf",
+      "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+      "page": 6,
+      "equations": [
+        "51"
+      ],
+      "updated_at": "2026-11-19",
+      "scope": "single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+      "previous_model_source": "10.1103/PhysRevD.76.074018"
+    }
+  },
+  {
+    "name": "phi_L",
+    "source": "10.1140/epjc/s10052-025-14130-z; single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x"
+    ],
+    "domain": [
+      "0 < x < 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "f_phi": {
+        "value": 0.215,
+        "unit": "GeV",
+        "error_plus": null,
+        "error_minus": null,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        }
+      },
+      "f_phi_t": {
+        "value": 0.186,
+        "unit": "GeV",
+        "error_plus": null,
+        "error_minus": null,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        }
+      },
+      "a1l": {
+        "value": 0,
+        "unit": "1"
+      },
+      "a2l": {
+        "value": 0.18,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "a1t": {
+        "value": 0,
+        "unit": "1"
+      },
+      "a2t": {
+        "value": 0.14,
+        "unit": "1",
+        "error_plus": 0.07,
+        "error_minus": 0.07
+      },
+      "m_phi": {
+        "value": 1.019,
+        "unit": "GeV",
+        "source": "PDG"
+      }
+    },
+    "auxiliary": {
+      "t": "2 * x - 1",
+      "c1_half": "t",
+      "c2_half": "(3 * t**2 - 1) / 2",
+      "c3_half": "(5 * t**3 - 3 * t) / 2",
+      "c1_threehalf": "3 * t",
+      "c2_threehalf": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_phi": {
+        "expression": "3 * f_phi / Sqrt(6) * x * (1 - x) * (1 + a1l * c1_threehalf + a2l * c2_threehalf)",
+        "unit": "GeV",
+        "twist": 2
+      },
+      "phi_phi_t": {
+        "expression": "3 * f_phi_t / (2 * Sqrt(6)) * t**2",
+        "unit": "GeV",
+        "twist": 3
+      },
+      "phi_phi_s": {
+        "expression": "-3 * f_phi_t / (2 * Sqrt(6)) * t",
+        "unit": "GeV",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "2026-11-19: decay constants use EPJC85:444 (2025) (51), without an uncertainty specified there. Single-vector Gegenbauer moments are not provided in this article and are unchanged. Fitted two-meson moments from Tables 1/5 are not single-vector inputs."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "phi_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "q1"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Single-meson scalar model, parameters and errors use the supplied 1.0.2 record.",
+        "Field-slot fractions and projector bindings are retained.",
+        "Explicit charge-state source-moment conversion and complete argument binding remain separate."
+      ],
+      "fraction_reflection": {
+        "phi_phi": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_phi_t": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_phi_s": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "parameter_update": {
+      "doi": "10.1140/epjc/s10052-025-14130-z",
+      "file": "sources/EPJC85-444(2025).pdf",
+      "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+      "page": 6,
+      "equations": [
+        "51"
+      ],
+      "updated_at": "2026-11-19",
+      "scope": "single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+      "previous_model_source": "10.1103/PhysRevD.76.074018"
+    }
+  },
+  {
+    "name": "phi_T",
+    "source": "10.1140/epjc/s10052-025-14130-z; single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x"
+    ],
+    "domain": [
+      "0 < x < 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "f_phi": {
+        "value": 0.215,
+        "unit": "GeV",
+        "error_plus": null,
+        "error_minus": null,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        }
+      },
+      "f_phi_t": {
+        "value": 0.186,
+        "unit": "GeV",
+        "error_plus": null,
+        "error_minus": null,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        }
+      },
+      "a1l": {
+        "value": 0,
+        "unit": "1"
+      },
+      "a2l": {
+        "value": 0.18,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "a1t": {
+        "value": 0,
+        "unit": "1"
+      },
+      "a2t": {
+        "value": 0.14,
+        "unit": "1",
+        "error_plus": 0.07,
+        "error_minus": 0.07
+      },
+      "m_phi": {
+        "value": 1.019,
+        "unit": "GeV",
+        "source": "PDG"
+      }
+    },
+    "auxiliary": {
+      "t": "2 * x - 1",
+      "c1_half": "t",
+      "c2_half": "(3 * t**2 - 1) / 2",
+      "c3_half": "(5 * t**3 - 3 * t) / 2",
+      "c1_threehalf": "3 * t",
+      "c2_threehalf": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_phi_t": {
+        "expression": "3 * f_phi_t / Sqrt(6) * x * (1 - x) * (1 + a1t * c1_threehalf + a2t * c2_threehalf)",
+        "unit": "GeV",
+        "twist": 2
+      },
+      "phi_phi_v": {
+        "expression": "3 * f_phi / (8 * Sqrt(6)) * (1 + t**2)",
+        "unit": "GeV",
+        "twist": 3
+      },
+      "phi_phi_a": {
+        "expression": "-3 * f_phi / (4 * Sqrt(6)) * t",
+        "unit": "GeV",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "2026-11-19: decay constants use EPJC85:444 (2025) (51), without an uncertainty specified there. Single-vector Gegenbauer moments are not provided in this article and are unchanged. Fitted two-meson moments from Tables 1/5 are not single-vector inputs."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "phi_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "q2"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "q1"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "Single-meson scalar model, parameters and errors use the supplied 1.0.2 record.",
+        "Field-slot fractions and projector bindings are retained.",
+        "Explicit charge-state source-moment conversion and complete argument binding remain separate."
+      ],
+      "fraction_reflection": {
+        "phi_phi_t": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_phi_v": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_phi_a": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      }
+    },
+    "parameter_update": {
+      "doi": "10.1140/epjc/s10052-025-14130-z",
+      "file": "sources/EPJC85-444(2025).pdf",
+      "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+      "page": 6,
+      "equations": [
+        "51"
+      ],
+      "updated_at": "2026-11-19",
+      "scope": "single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+      "previous_model_source": "10.1103/PhysRevD.76.074018"
+    }
+  },
+  {
+    "name": "Kstar_minus_L",
+    "source": "10.1140/epjc/s10052-025-14130-z; single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x"
+    ],
+    "domain": [
+      "0 < x < 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "f_kstar": {
+        "value": 0.217,
+        "unit": "GeV",
+        "error_plus": 0.005,
+        "error_minus": 0.005,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_source": {
+          "kind": "user_provided_screenshot",
+          "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+          "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+          "date": "2026-11-19",
+          "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+        }
+      },
+      "f_kstar_t": {
+        "value": 0.185,
+        "unit": "GeV",
+        "error_plus": 0.01,
+        "error_minus": 0.01,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_source": {
+          "kind": "user_provided_screenshot",
+          "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+          "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+          "date": "2026-11-19",
+          "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+        }
+      },
+      "a1l": {
+        "value": 0.03,
+        "unit": "1",
+        "error_plus": 0.02,
+        "error_minus": 0.02
+      },
+      "a2l": {
+        "value": 0.11,
+        "unit": "1",
+        "error_plus": 0.09,
+        "error_minus": 0.09
+      },
+      "a1t": {
+        "value": 0.04,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      },
+      "a2t": {
+        "value": 0.1,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "m_kstar": {
+        "value": 0.896,
+        "unit": "GeV",
+        "source": "PDG"
+      }
+    },
+    "auxiliary": {
+      "t": "2 * x - 1",
+      "c1_half": "t",
+      "c2_half": "(3 * t**2 - 1) / 2",
+      "c3_half": "(5 * t**3 - 3 * t) / 2",
+      "c1_threehalf": "3 * t",
+      "c2_threehalf": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kstar": {
+        "expression": "3 * f_kstar / Sqrt(6) * x * (1 - x) * (1 + a1l * c1_threehalf + a2l * c2_threehalf)",
+        "unit": "GeV",
+        "twist": 2
+      },
+      "phi_kstar_t": {
+        "expression": "3 * f_kstar_t / (2 * Sqrt(6)) * t**2",
+        "unit": "GeV",
+        "twist": 3
+      },
+      "phi_kstar_s": {
+        "expression": "-3 * f_kstar_t / (2 * Sqrt(6)) * t",
+        "unit": "GeV",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Generated charge-state model; original formulas and magnitudes retained. Sign evidence: User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Kstar_minus_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "s"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "u"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "x is the physical quark fraction. Use the existing binding for the whole DA at x or 1-x once.",
+        "Stored moments use the common source convention; stage-five select converts a fresh copy.",
+        "Projector field order and phases remain separate from source-moment signs."
+      ],
+      "fraction_reflection": {
+        "phi_kstar": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kstar_t": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kstar_s": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      },
+      "model_orientation": {
+        "fraction": "x belongs to s; 1-x belongs to anti_u",
+        "source": "Kstar_L_quark_reference_20261119",
+        "odd_moment": "Stored source moments; numerical_conversion selects the target sign only in stage five.",
+        "caveat": "User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+      }
+    },
+    "parameter_update": {
+      "doi": "10.1140/epjc/s10052-025-14130-z",
+      "file": "sources/EPJC85-444(2025).pdf",
+      "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+      "page": 6,
+      "equations": [
+        "51"
+      ],
+      "updated_at": "2026-11-19",
+      "scope": "single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+      "previous_model_source": "10.1103/PhysRevD.76.074018"
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "moment_orders": {
+        "a1l": 1,
+        "a1t": 1,
+        "a2l": 2,
+        "a2t": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+    },
+    "physical_state": {
+      "quark": "s",
+      "antiquark": "u",
+      "constituents": [
+        "s",
+        "anti_u"
+      ],
+      "coordinate": "quark_fraction",
+      "expansion_variable": "2*x-1",
+      "isospin_approximation": false
+    }
+  },
+  {
+    "name": "Kstar_plus_L",
+    "source": "10.1140/epjc/s10052-025-14130-z; single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x"
+    ],
+    "domain": [
+      "0 < x < 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "f_kstar": {
+        "value": 0.217,
+        "unit": "GeV",
+        "error_plus": 0.005,
+        "error_minus": 0.005,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_source": {
+          "kind": "user_provided_screenshot",
+          "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+          "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+          "date": "2026-11-19",
+          "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+        }
+      },
+      "f_kstar_t": {
+        "value": 0.185,
+        "unit": "GeV",
+        "error_plus": 0.01,
+        "error_minus": 0.01,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_source": {
+          "kind": "user_provided_screenshot",
+          "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+          "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+          "date": "2026-11-19",
+          "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+        }
+      },
+      "a1l": {
+        "value": 0.03,
+        "unit": "1",
+        "error_plus": 0.02,
+        "error_minus": 0.02
+      },
+      "a2l": {
+        "value": 0.11,
+        "unit": "1",
+        "error_plus": 0.09,
+        "error_minus": 0.09
+      },
+      "a1t": {
+        "value": 0.04,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      },
+      "a2t": {
+        "value": 0.1,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "m_kstar": {
+        "value": 0.896,
+        "unit": "GeV",
+        "source": "PDG"
+      }
+    },
+    "auxiliary": {
+      "t": "2 * x - 1",
+      "c1_half": "t",
+      "c2_half": "(3 * t**2 - 1) / 2",
+      "c3_half": "(5 * t**3 - 3 * t) / 2",
+      "c1_threehalf": "3 * t",
+      "c2_threehalf": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kstar": {
+        "expression": "3 * f_kstar / Sqrt(6) * x * (1 - x) * (1 + a1l * c1_threehalf + a2l * c2_threehalf)",
+        "unit": "GeV",
+        "twist": 2
+      },
+      "phi_kstar_t": {
+        "expression": "3 * f_kstar_t / (2 * Sqrt(6)) * t**2",
+        "unit": "GeV",
+        "twist": 3
+      },
+      "phi_kstar_s": {
+        "expression": "-3 * f_kstar_t / (2 * Sqrt(6)) * t",
+        "unit": "GeV",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Generated charge-state model; original formulas and magnitudes retained. Sign evidence: User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Kstar_plus_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "u"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "s"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "x is the physical quark fraction. Use the existing binding for the whole DA at x or 1-x once.",
+        "Stored moments use the common source convention; stage-five select converts a fresh copy.",
+        "Projector field order and phases remain separate from source-moment signs."
+      ],
+      "fraction_reflection": {
+        "phi_kstar": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kstar_t": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kstar_s": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      },
+      "model_orientation": {
+        "fraction": "x belongs to u; 1-x belongs to anti_s",
+        "source": "Kstar_L_quark_reference_20261119",
+        "odd_moment": "Stored source moments; numerical_conversion selects the target sign only in stage five.",
+        "caveat": "User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+      }
+    },
+    "parameter_update": {
+      "doi": "10.1140/epjc/s10052-025-14130-z",
+      "file": "sources/EPJC85-444(2025).pdf",
+      "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+      "page": 6,
+      "equations": [
+        "51"
+      ],
+      "updated_at": "2026-11-19",
+      "scope": "single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+      "previous_model_source": "10.1103/PhysRevD.76.074018"
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "u",
+        "antiquark": "s"
+      },
+      "moment_orders": {
+        "a1l": 1,
+        "a1t": 1,
+        "a2l": 2,
+        "a2t": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+    },
+    "physical_state": {
+      "quark": "u",
+      "antiquark": "s",
+      "constituents": [
+        "u",
+        "anti_s"
+      ],
+      "coordinate": "quark_fraction",
+      "expansion_variable": "2*x-1",
+      "isospin_approximation": false
+    }
+  },
+  {
+    "name": "Kstar_zero_L",
+    "source": "10.1140/epjc/s10052-025-14130-z; single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x"
+    ],
+    "domain": [
+      "0 < x < 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "f_kstar": {
+        "value": 0.217,
+        "unit": "GeV",
+        "error_plus": 0.005,
+        "error_minus": 0.005,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_source": {
+          "kind": "user_provided_screenshot",
+          "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+          "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+          "date": "2026-11-19",
+          "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+        }
+      },
+      "f_kstar_t": {
+        "value": 0.185,
+        "unit": "GeV",
+        "error_plus": 0.01,
+        "error_minus": 0.01,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_source": {
+          "kind": "user_provided_screenshot",
+          "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+          "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+          "date": "2026-11-19",
+          "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+        }
+      },
+      "a1l": {
+        "value": 0.03,
+        "unit": "1",
+        "error_plus": 0.02,
+        "error_minus": 0.02
+      },
+      "a2l": {
+        "value": 0.11,
+        "unit": "1",
+        "error_plus": 0.09,
+        "error_minus": 0.09
+      },
+      "a1t": {
+        "value": 0.04,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      },
+      "a2t": {
+        "value": 0.1,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "m_kstar": {
+        "value": 0.896,
+        "unit": "GeV",
+        "source": "PDG"
+      }
+    },
+    "auxiliary": {
+      "t": "2 * x - 1",
+      "c1_half": "t",
+      "c2_half": "(3 * t**2 - 1) / 2",
+      "c3_half": "(5 * t**3 - 3 * t) / 2",
+      "c1_threehalf": "3 * t",
+      "c2_threehalf": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kstar": {
+        "expression": "3 * f_kstar / Sqrt(6) * x * (1 - x) * (1 + a1l * c1_threehalf + a2l * c2_threehalf)",
+        "unit": "GeV",
+        "twist": 2
+      },
+      "phi_kstar_t": {
+        "expression": "3 * f_kstar_t / (2 * Sqrt(6)) * t**2",
+        "unit": "GeV",
+        "twist": 3
+      },
+      "phi_kstar_s": {
+        "expression": "-3 * f_kstar_t / (2 * Sqrt(6)) * t",
+        "unit": "GeV",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Generated charge-state model; original formulas and magnitudes retained. Sign evidence: User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Kstar_zero_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "d"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "s"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "x is the physical quark fraction. Use the existing binding for the whole DA at x or 1-x once.",
+        "Stored moments use the common source convention; stage-five select converts a fresh copy.",
+        "Projector field order and phases remain separate from source-moment signs."
+      ],
+      "fraction_reflection": {
+        "phi_kstar": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kstar_t": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kstar_s": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      },
+      "model_orientation": {
+        "fraction": "x belongs to d; 1-x belongs to anti_s",
+        "source": "Kstar_L_quark_reference_20261119",
+        "odd_moment": "Stored source moments; numerical_conversion selects the target sign only in stage five.",
+        "caveat": "User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+      }
+    },
+    "parameter_update": {
+      "doi": "10.1140/epjc/s10052-025-14130-z",
+      "file": "sources/EPJC85-444(2025).pdf",
+      "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+      "page": 6,
+      "equations": [
+        "51"
+      ],
+      "updated_at": "2026-11-19",
+      "scope": "single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+      "previous_model_source": "10.1103/PhysRevD.76.074018"
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "d",
+        "antiquark": "s"
+      },
+      "moment_orders": {
+        "a1l": 1,
+        "a1t": 1,
+        "a2l": 2,
+        "a2t": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+    },
+    "physical_state": {
+      "quark": "d",
+      "antiquark": "s",
+      "constituents": [
+        "d",
+        "anti_s"
+      ],
+      "coordinate": "quark_fraction",
+      "expansion_variable": "2*x-1",
+      "isospin_approximation": true
+    }
+  },
+  {
+    "name": "Kstar_bar_zero_L",
+    "source": "10.1140/epjc/s10052-025-14130-z; single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x"
+    ],
+    "domain": [
+      "0 < x < 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "f_kstar": {
+        "value": 0.217,
+        "unit": "GeV",
+        "error_plus": 0.005,
+        "error_minus": 0.005,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_source": {
+          "kind": "user_provided_screenshot",
+          "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+          "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+          "date": "2026-11-19",
+          "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+        }
+      },
+      "f_kstar_t": {
+        "value": 0.185,
+        "unit": "GeV",
+        "error_plus": 0.01,
+        "error_minus": 0.01,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_source": {
+          "kind": "user_provided_screenshot",
+          "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+          "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+          "date": "2026-11-19",
+          "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+        }
+      },
+      "a1l": {
+        "value": 0.03,
+        "unit": "1",
+        "error_plus": 0.02,
+        "error_minus": 0.02
+      },
+      "a2l": {
+        "value": 0.11,
+        "unit": "1",
+        "error_plus": 0.09,
+        "error_minus": 0.09
+      },
+      "a1t": {
+        "value": 0.04,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      },
+      "a2t": {
+        "value": 0.1,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "m_kstar": {
+        "value": 0.896,
+        "unit": "GeV",
+        "source": "PDG"
+      }
+    },
+    "auxiliary": {
+      "t": "2 * x - 1",
+      "c1_half": "t",
+      "c2_half": "(3 * t**2 - 1) / 2",
+      "c3_half": "(5 * t**3 - 3 * t) / 2",
+      "c1_threehalf": "3 * t",
+      "c2_threehalf": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kstar": {
+        "expression": "3 * f_kstar / Sqrt(6) * x * (1 - x) * (1 + a1l * c1_threehalf + a2l * c2_threehalf)",
+        "unit": "GeV",
+        "twist": 2
+      },
+      "phi_kstar_t": {
+        "expression": "3 * f_kstar_t / (2 * Sqrt(6)) * t**2",
+        "unit": "GeV",
+        "twist": 3
+      },
+      "phi_kstar_s": {
+        "expression": "-3 * f_kstar_t / (2 * Sqrt(6)) * t",
+        "unit": "GeV",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Generated charge-state model; original formulas and magnitudes retained. Sign evidence: User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Kstar_bar_zero_L",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "s"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "d"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "x is the physical quark fraction. Use the existing binding for the whole DA at x or 1-x once.",
+        "Stored moments use the common source convention; stage-five select converts a fresh copy.",
+        "Projector field order and phases remain separate from source-moment signs."
+      ],
+      "fraction_reflection": {
+        "phi_kstar": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kstar_t": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kstar_s": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      },
+      "model_orientation": {
+        "fraction": "x belongs to s; 1-x belongs to anti_d",
+        "source": "Kstar_L_quark_reference_20261119",
+        "odd_moment": "Stored source moments; numerical_conversion selects the target sign only in stage five.",
+        "caveat": "User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+      }
+    },
+    "parameter_update": {
+      "doi": "10.1140/epjc/s10052-025-14130-z",
+      "file": "sources/EPJC85-444(2025).pdf",
+      "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+      "page": 6,
+      "equations": [
+        "51"
+      ],
+      "updated_at": "2026-11-19",
+      "scope": "single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+      "previous_model_source": "10.1103/PhysRevD.76.074018"
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "s",
+        "antiquark": "d"
+      },
+      "moment_orders": {
+        "a1l": 1,
+        "a1t": 1,
+        "a2l": 2,
+        "a2t": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+    },
+    "physical_state": {
+      "quark": "s",
+      "antiquark": "d",
+      "constituents": [
+        "s",
+        "anti_d"
+      ],
+      "coordinate": "quark_fraction",
+      "expansion_variable": "2*x-1",
+      "isospin_approximation": true
+    }
+  },
+  {
+    "name": "Kstar_minus_T",
+    "source": "10.1140/epjc/s10052-025-14130-z; single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x"
+    ],
+    "domain": [
+      "0 < x < 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "f_kstar": {
+        "value": 0.217,
+        "unit": "GeV",
+        "error_plus": 0.005,
+        "error_minus": 0.005,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_source": {
+          "kind": "user_provided_screenshot",
+          "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+          "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+          "date": "2026-11-19",
+          "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+        }
+      },
+      "f_kstar_t": {
+        "value": 0.185,
+        "unit": "GeV",
+        "error_plus": 0.01,
+        "error_minus": 0.01,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_source": {
+          "kind": "user_provided_screenshot",
+          "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+          "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+          "date": "2026-11-19",
+          "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+        }
+      },
+      "a1l": {
+        "value": 0.03,
+        "unit": "1",
+        "error_plus": 0.02,
+        "error_minus": 0.02
+      },
+      "a2l": {
+        "value": 0.11,
+        "unit": "1",
+        "error_plus": 0.09,
+        "error_minus": 0.09
+      },
+      "a1t": {
+        "value": 0.04,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      },
+      "a2t": {
+        "value": 0.1,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "m_kstar": {
+        "value": 0.896,
+        "unit": "GeV",
+        "source": "PDG"
+      }
+    },
+    "auxiliary": {
+      "t": "2 * x - 1",
+      "c1_half": "t",
+      "c2_half": "(3 * t**2 - 1) / 2",
+      "c3_half": "(5 * t**3 - 3 * t) / 2",
+      "c1_threehalf": "3 * t",
+      "c2_threehalf": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kstar_t": {
+        "expression": "3 * f_kstar_t / Sqrt(6) * x * (1 - x) * (1 + a1t * c1_threehalf + a2t * c2_threehalf)",
+        "unit": "GeV",
+        "twist": 2
+      },
+      "phi_kstar_v": {
+        "expression": "3 * f_kstar / (8 * Sqrt(6)) * (1 + t**2)",
+        "unit": "GeV",
+        "twist": 3
+      },
+      "phi_kstar_a": {
+        "expression": "-3 * f_kstar / (4 * Sqrt(6)) * t",
+        "unit": "GeV",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Generated charge-state model; original formulas and magnitudes retained. Sign evidence: User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Kstar_minus_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "s"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "u"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "x is the physical quark fraction. Use the existing binding for the whole DA at x or 1-x once.",
+        "Stored moments use the common source convention; stage-five select converts a fresh copy.",
+        "Projector field order and phases remain separate from source-moment signs."
+      ],
+      "fraction_reflection": {
+        "phi_kstar_t": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kstar_v": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kstar_a": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      },
+      "model_orientation": {
+        "fraction": "x belongs to s; 1-x belongs to anti_u",
+        "source": "Kstar_T_quark_reference_20261119",
+        "odd_moment": "Stored source moments; numerical_conversion selects the target sign only in stage five.",
+        "caveat": "User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+      }
+    },
+    "parameter_update": {
+      "doi": "10.1140/epjc/s10052-025-14130-z",
+      "file": "sources/EPJC85-444(2025).pdf",
+      "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+      "page": 6,
+      "equations": [
+        "51"
+      ],
+      "updated_at": "2026-11-19",
+      "scope": "single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+      "previous_model_source": "10.1103/PhysRevD.76.074018"
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "moment_orders": {
+        "a1l": 1,
+        "a1t": 1,
+        "a2l": 2,
+        "a2t": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+    },
+    "physical_state": {
+      "quark": "s",
+      "antiquark": "u",
+      "constituents": [
+        "s",
+        "anti_u"
+      ],
+      "coordinate": "quark_fraction",
+      "expansion_variable": "2*x-1",
+      "isospin_approximation": false
+    }
+  },
+  {
+    "name": "Kstar_plus_T",
+    "source": "10.1140/epjc/s10052-025-14130-z; single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x"
+    ],
+    "domain": [
+      "0 < x < 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "f_kstar": {
+        "value": 0.217,
+        "unit": "GeV",
+        "error_plus": 0.005,
+        "error_minus": 0.005,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_source": {
+          "kind": "user_provided_screenshot",
+          "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+          "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+          "date": "2026-11-19",
+          "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+        }
+      },
+      "f_kstar_t": {
+        "value": 0.185,
+        "unit": "GeV",
+        "error_plus": 0.01,
+        "error_minus": 0.01,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_source": {
+          "kind": "user_provided_screenshot",
+          "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+          "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+          "date": "2026-11-19",
+          "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+        }
+      },
+      "a1l": {
+        "value": 0.03,
+        "unit": "1",
+        "error_plus": 0.02,
+        "error_minus": 0.02
+      },
+      "a2l": {
+        "value": 0.11,
+        "unit": "1",
+        "error_plus": 0.09,
+        "error_minus": 0.09
+      },
+      "a1t": {
+        "value": 0.04,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      },
+      "a2t": {
+        "value": 0.1,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "m_kstar": {
+        "value": 0.896,
+        "unit": "GeV",
+        "source": "PDG"
+      }
+    },
+    "auxiliary": {
+      "t": "2 * x - 1",
+      "c1_half": "t",
+      "c2_half": "(3 * t**2 - 1) / 2",
+      "c3_half": "(5 * t**3 - 3 * t) / 2",
+      "c1_threehalf": "3 * t",
+      "c2_threehalf": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kstar_t": {
+        "expression": "3 * f_kstar_t / Sqrt(6) * x * (1 - x) * (1 + a1t * c1_threehalf + a2t * c2_threehalf)",
+        "unit": "GeV",
+        "twist": 2
+      },
+      "phi_kstar_v": {
+        "expression": "3 * f_kstar / (8 * Sqrt(6)) * (1 + t**2)",
+        "unit": "GeV",
+        "twist": 3
+      },
+      "phi_kstar_a": {
+        "expression": "-3 * f_kstar / (4 * Sqrt(6)) * t",
+        "unit": "GeV",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Generated charge-state model; original formulas and magnitudes retained. Sign evidence: User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Kstar_plus_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "u"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "s"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "x is the physical quark fraction. Use the existing binding for the whole DA at x or 1-x once.",
+        "Stored moments use the common source convention; stage-five select converts a fresh copy.",
+        "Projector field order and phases remain separate from source-moment signs."
+      ],
+      "fraction_reflection": {
+        "phi_kstar_t": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kstar_v": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kstar_a": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      },
+      "model_orientation": {
+        "fraction": "x belongs to u; 1-x belongs to anti_s",
+        "source": "Kstar_T_quark_reference_20261119",
+        "odd_moment": "Stored source moments; numerical_conversion selects the target sign only in stage five.",
+        "caveat": "User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+      }
+    },
+    "parameter_update": {
+      "doi": "10.1140/epjc/s10052-025-14130-z",
+      "file": "sources/EPJC85-444(2025).pdf",
+      "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+      "page": 6,
+      "equations": [
+        "51"
+      ],
+      "updated_at": "2026-11-19",
+      "scope": "single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+      "previous_model_source": "10.1103/PhysRevD.76.074018"
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "u",
+        "antiquark": "s"
+      },
+      "moment_orders": {
+        "a1l": 1,
+        "a1t": 1,
+        "a2l": 2,
+        "a2t": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+    },
+    "physical_state": {
+      "quark": "u",
+      "antiquark": "s",
+      "constituents": [
+        "u",
+        "anti_s"
+      ],
+      "coordinate": "quark_fraction",
+      "expansion_variable": "2*x-1",
+      "isospin_approximation": false
+    }
+  },
+  {
+    "name": "Kstar_zero_T",
+    "source": "10.1140/epjc/s10052-025-14130-z; single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x"
+    ],
+    "domain": [
+      "0 < x < 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "f_kstar": {
+        "value": 0.217,
+        "unit": "GeV",
+        "error_plus": 0.005,
+        "error_minus": 0.005,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_source": {
+          "kind": "user_provided_screenshot",
+          "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+          "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+          "date": "2026-11-19",
+          "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+        }
+      },
+      "f_kstar_t": {
+        "value": 0.185,
+        "unit": "GeV",
+        "error_plus": 0.01,
+        "error_minus": 0.01,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_source": {
+          "kind": "user_provided_screenshot",
+          "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+          "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+          "date": "2026-11-19",
+          "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+        }
+      },
+      "a1l": {
+        "value": 0.03,
+        "unit": "1",
+        "error_plus": 0.02,
+        "error_minus": 0.02
+      },
+      "a2l": {
+        "value": 0.11,
+        "unit": "1",
+        "error_plus": 0.09,
+        "error_minus": 0.09
+      },
+      "a1t": {
+        "value": 0.04,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      },
+      "a2t": {
+        "value": 0.1,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "m_kstar": {
+        "value": 0.896,
+        "unit": "GeV",
+        "source": "PDG"
+      }
+    },
+    "auxiliary": {
+      "t": "2 * x - 1",
+      "c1_half": "t",
+      "c2_half": "(3 * t**2 - 1) / 2",
+      "c3_half": "(5 * t**3 - 3 * t) / 2",
+      "c1_threehalf": "3 * t",
+      "c2_threehalf": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kstar_t": {
+        "expression": "3 * f_kstar_t / Sqrt(6) * x * (1 - x) * (1 + a1t * c1_threehalf + a2t * c2_threehalf)",
+        "unit": "GeV",
+        "twist": 2
+      },
+      "phi_kstar_v": {
+        "expression": "3 * f_kstar / (8 * Sqrt(6)) * (1 + t**2)",
+        "unit": "GeV",
+        "twist": 3
+      },
+      "phi_kstar_a": {
+        "expression": "-3 * f_kstar / (4 * Sqrt(6)) * t",
+        "unit": "GeV",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Generated charge-state model; original formulas and magnitudes retained. Sign evidence: User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Kstar_zero_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "d"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "s"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "x is the physical quark fraction. Use the existing binding for the whole DA at x or 1-x once.",
+        "Stored moments use the common source convention; stage-five select converts a fresh copy.",
+        "Projector field order and phases remain separate from source-moment signs."
+      ],
+      "fraction_reflection": {
+        "phi_kstar_t": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kstar_v": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kstar_a": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      },
+      "model_orientation": {
+        "fraction": "x belongs to d; 1-x belongs to anti_s",
+        "source": "Kstar_T_quark_reference_20261119",
+        "odd_moment": "Stored source moments; numerical_conversion selects the target sign only in stage five.",
+        "caveat": "User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+      }
+    },
+    "parameter_update": {
+      "doi": "10.1140/epjc/s10052-025-14130-z",
+      "file": "sources/EPJC85-444(2025).pdf",
+      "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+      "page": 6,
+      "equations": [
+        "51"
+      ],
+      "updated_at": "2026-11-19",
+      "scope": "single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+      "previous_model_source": "10.1103/PhysRevD.76.074018"
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "d",
+        "antiquark": "s"
+      },
+      "moment_orders": {
+        "a1l": 1,
+        "a1t": 1,
+        "a2l": 2,
+        "a2t": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+    },
+    "physical_state": {
+      "quark": "d",
+      "antiquark": "s",
+      "constituents": [
+        "d",
+        "anti_s"
+      ],
+      "coordinate": "quark_fraction",
+      "expansion_variable": "2*x-1",
+      "isospin_approximation": true
+    }
+  },
+  {
+    "name": "Kstar_bar_zero_T",
+    "source": "10.1140/epjc/s10052-025-14130-z; single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+    "scale": {
+      "value": 1,
+      "unit": "GeV",
+      "evolution": "none"
+    },
+    "variables": [
+      "x"
+    ],
+    "domain": [
+      "0 < x < 1"
+    ],
+    "parameters": {
+      "nc": {
+        "value": 3,
+        "unit": "1"
+      },
+      "f_kstar": {
+        "value": 0.217,
+        "unit": "GeV",
+        "error_plus": 0.005,
+        "error_minus": 0.005,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_source": {
+          "kind": "user_provided_screenshot",
+          "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+          "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+          "date": "2026-11-19",
+          "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+        }
+      },
+      "f_kstar_t": {
+        "value": 0.185,
+        "unit": "GeV",
+        "error_plus": 0.01,
+        "error_minus": 0.01,
+        "source": "10.1140/epjc/s10052-025-14130-z",
+        "source_reference": {
+          "doi": "10.1140/epjc/s10052-025-14130-z",
+          "file": "sources/EPJC85-444(2025).pdf",
+          "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+          "page": 6,
+          "equations": [
+            "51"
+          ],
+          "updated_at": "2026-11-19"
+        },
+        "uncertainty_source": {
+          "kind": "user_provided_screenshot",
+          "file": "sources/kstar-decay-constant-errors-2026-11-19.png",
+          "sha256": "23642384aee11e1a38e11cc0d9e7cc24ba46fd1506fce564eaa407e07d8f75b3",
+          "date": "2026-11-19",
+          "qualification": "Uncertainty supplied and explicitly requested by the user; no bibliographic attribution inferred from the screenshot."
+        }
+      },
+      "a1l": {
+        "value": 0.03,
+        "unit": "1",
+        "error_plus": 0.02,
+        "error_minus": 0.02
+      },
+      "a2l": {
+        "value": 0.11,
+        "unit": "1",
+        "error_plus": 0.09,
+        "error_minus": 0.09
+      },
+      "a1t": {
+        "value": 0.04,
+        "unit": "1",
+        "error_plus": 0.03,
+        "error_minus": 0.03
+      },
+      "a2t": {
+        "value": 0.1,
+        "unit": "1",
+        "error_plus": 0.08,
+        "error_minus": 0.08
+      },
+      "m_kstar": {
+        "value": 0.896,
+        "unit": "GeV",
+        "source": "PDG"
+      }
+    },
+    "auxiliary": {
+      "t": "2 * x - 1",
+      "c1_half": "t",
+      "c2_half": "(3 * t**2 - 1) / 2",
+      "c3_half": "(5 * t**3 - 3 * t) / 2",
+      "c1_threehalf": "3 * t",
+      "c2_threehalf": "3 * (5 * t**2 - 1) / 2"
+    },
+    "derived": {},
+    "distributions": {
+      "phi_kstar_t": {
+        "expression": "3 * f_kstar_t / Sqrt(6) * x * (1 - x) * (1 + a1t * c1_threehalf + a2t * c2_threehalf)",
+        "unit": "GeV",
+        "twist": 2
+      },
+      "phi_kstar_v": {
+        "expression": "3 * f_kstar / (8 * Sqrt(6)) * (1 + t**2)",
+        "unit": "GeV",
+        "twist": 3
+      },
+      "phi_kstar_a": {
+        "expression": "-3 * f_kstar / (4 * Sqrt(6)) * t",
+        "unit": "GeV",
+        "twist": 3
+      }
+    },
+    "notes": [
+      "Generated charge-state model; original formulas and magnitudes retained. Sign evidence: User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+    ],
+    "argument_convention": {
+      "schema": "pqcd.nlcda_arguments.v1",
+      "projector_file": "LCDA.cq",
+      "projector_record": "Kstar_bar_zero_T",
+      "field_fractions": [
+        {
+          "field_slot": "f1",
+          "expression": "x",
+          "parton": "quark",
+          "flavor": "s"
+        },
+        {
+          "field_slot": "f2",
+          "expression": "1 - x",
+          "parton": "antiquark",
+          "flavor": "d"
+        }
+      ],
+      "charge_conjugation_same_slots": {
+        "x": "x"
+      },
+      "complex_conjugate_under_C": false,
+      "definition_status": "explicit_library_argument_binding",
+      "notes": [
+        "x is the physical quark fraction. Use the existing binding for the whole DA at x or 1-x once.",
+        "Stored moments use the common source convention; stage-five select converts a fresh copy.",
+        "Projector field order and phases remain separate from source-moment signs."
+      ],
+      "fraction_reflection": {
+        "phi_kstar_t": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": null,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kstar_v": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": 1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        },
+        "phi_kstar_a": {
+          "argument_substitution": {
+            "x": "1 - x"
+          },
+          "exact_model_parity_with_parameters_fixed": -1,
+          "evaluation": "substitute into the complete original model, including auxiliary functions",
+          "qualification": "symbolic identity of this stored model; not a universal charge-conjugation phase"
+        }
+      },
+      "model_orientation": {
+        "fraction": "x belongs to s; 1-x belongs to anti_d",
+        "source": "Kstar_T_quark_reference_20261119",
+        "odd_moment": "Stored source moments; numerical_conversion selects the target sign only in stage five.",
+        "caveat": "User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+      }
+    },
+    "parameter_update": {
+      "doi": "10.1140/epjc/s10052-025-14130-z",
+      "file": "sources/EPJC85-444(2025).pdf",
+      "sha256": "4b3729697e581c97ef9966ca7618f90b1603aa30b39c29fc03de1fd1b7a1e77d",
+      "page": 6,
+      "equations": [
+        "51"
+      ],
+      "updated_at": "2026-11-19",
+      "scope": "single-vector decay constants only; existing Gegenbauer moments and scalar/projector conventions retained",
+      "previous_model_source": "10.1103/PhysRevD.76.074018"
+    },
+    "numerical_conversion": {
+      "enabled": true,
+      "processor": "source_moments_v1",
+      "reference": {
+        "quark": "s",
+        "antiquark": "u"
+      },
+      "target": {
+        "quark": "s",
+        "antiquark": "d"
+      },
+      "moment_orders": {
+        "a1l": 1,
+        "a1t": 1,
+        "a2l": 2,
+        "a2t": 2
+      },
+      "parameter_convention": "raw_source_reference",
+      "evidence": "User-approved K-/K*- s-quark reference, t=2*x-1; sign.pdf supplies relative flavor/fraction rules. Single-meson model, values and errors restored from the supplied PQCD-Master-1.0.2 BM/PM/VM files (2026-11-20). K raw a1=+0.33 is already aligned: no legacy -1 pre-alignment. Target flavor conversion runs once on a fresh selection; whole-DA fraction binding remains separate."
+    },
+    "physical_state": {
+      "quark": "s",
+      "antiquark": "d",
+      "constituents": [
+        "s",
+        "anti_d"
+      ],
+      "coordinate": "quark_fraction",
+      "expansion_variable": "2*x-1",
+      "isospin_approximation": true
+    }
+  }
+]

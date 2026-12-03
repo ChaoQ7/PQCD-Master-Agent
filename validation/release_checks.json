@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "date": "2026-11-23",
+  "core_comparison": {
+    "reference": "PQCD-Plugin-Windows-x64-20261122.zip",
+    "identical_files": 213,
+    "status": "passed"
+  },
+  "interactive_tests": {
+    "tests": 15,
+    "passed": 15,
+    "includes": [
+      "strategy question and answer before computing",
+      "EOF and resume preserve pending question",
+      "actual SDK against local HTTP fixture",
+      "TeX compiler test",
+      "credentials excluded from compute workers"
+    ],
+    "external_model_requests": 0
+  },
+  "packaging_checks": {
+    "bundle": "PQCD-Standalone-Agent-macOS-20261123",
+    "python_syntax": "passed",
+    "shell_syntax": "passed",
+    "startup_check": "passed",
+    "cli_help": "passed",
+    "standalone_setup_does_not_register_host_plugin": "passed",
+    "private_data_excluded": true,
+    "developer_paths_only_in_inherited_source_provenance": [
+      "library/lcda/MANIFEST.json",
+      "resources/configs/numerical_sources.json",
+      "tools/numeric_evaluate/wilson/profile.json"
+    ],
+    "windows_check_scope": "static; no Windows execution"
+  },
+  "scope": "Packaging and launch/interaction checks on macOS; no new decay integration and no Windows machine execution"
+}

@@ -1,0 +1,28 @@
+{
+  "symbol_engine": "native",
+  "algebra_backend": "helicity",
+  "max_plan_attempts": 3,
+  "llm_timeout_seconds": 600,
+  "math_timeout_seconds": 600,
+  "require_distinct_models": true,
+  "skills_config": "resources/configs/skills.json",
+  "backend_capabilities": "resources/configs/backend_capabilities.json",
+  "stages": {
+    "planner": "AI_A",
+    "spec_check": "fixed_python",
+    "specification_review": "AI_B",
+    "build": "fixed_indexed_graph_builder",
+    "algebra": "fixed_backend_dispatch",
+    "fourier": "fixed_backend_dispatch",
+    "assembly": "fixed_backend_dispatch",
+    "verify": "fixed_validation_dispatch",
+    "formula_review": "AI_B",
+    "repair": "AI_A",
+    "engine_review": "AI_B",
+    "manual_review": "human",
+    "numerical_backend": "deferred_C++",
+    "amplitude": "fixed_backend_dispatch"
+  },
+  "max_repair_attempts": 3,
+  "max_verification_rounds": 3
+}
